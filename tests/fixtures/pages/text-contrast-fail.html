@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrast: failing</title>
+<style>
+  body { margin: 0; padding: 1rem; font: 16px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #ffffff; }
+  /* Planted defect: light grey text on white, about 2.3:1. */
+  .hint { color: #aaaaaa; }
+</style>
+</head>
+<body>
+  <h1>Account settings</h1>
+  <p>Change how your account looks and who can see it.</p>
+  <p class="hint" id="save-hint">Changes are saved when you leave the page.</p>
+</body>
+</html>

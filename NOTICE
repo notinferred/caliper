@@ -1,0 +1,4 @@
+caliper
+Copyright 2026 Dan
+
+The overall architecture of this library (strategy, design and protocol layers; a four-phase flow; benchmarks checked by audit gates) follows the pattern of aaron-he-zhu/aaron-marketing-skills (https://github.com/aaron-he-zhu/aaron-marketing-skills), licensed under the Apache License 2.0. No text or code was taken from it.

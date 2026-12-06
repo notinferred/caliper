@@ -1,0 +1,21 @@
+{
+  "name": "caliper",
+  "version": "0.1.0",
+  "private": true,
+  "description": "UI/UX design skills for Claude Code, with benchmark-backed audit gates",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test --test-concurrency=4 \"tests/**/*.test.mjs\"",
+    "generate": "node scripts/generate.mjs",
+    "tools:install": "node scripts/tools-install.mjs"
+  },
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.65.2"
+  }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflow: passing</title>
+<style>
+  body { margin: 0; padding: 1rem; font: 16px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #ffffff; }
+  main { max-width: 40rem; }
+  img { max-width: 100%; height: auto; }
+  /* A wide table scrolls inside its own box, which WCAG allows. */
+  .table-scroll { overflow-x: auto; }
+  table { width: 900px; border-collapse: collapse; }
+</style>
+</head>
+<body>
+  <main>
+    <h1>Monthly report</h1>
+    <p>Text wraps to the width of the screen, so nothing needs sideways scrolling.</p>
+    <div class="table-scroll">
+      <table><tr><th>Month</th><th>Visits</th><th>Sign-ups</th></tr><tr><td>March</td><td>1200</td><td>48</td></tr></table>
+    </div>
+  </main>
+</body>
+</html>

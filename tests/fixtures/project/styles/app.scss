@@ -1,0 +1,7 @@
+$radius: 4px;
+/* A comment with #ffffff should not count. */
+.card {
+  color: var(--color-text);
+  padding: 12px;
+  border-color: #cccccc;
+}

@@ -1,0 +1,11 @@
+# Dependencies and the local browser for the measuring checks
+node_modules/
+.tools/
+
+# Eval results: every run writes a timestamped folder of local records here
+evals/results/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
