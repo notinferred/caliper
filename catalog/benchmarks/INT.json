@@ -11,7 +11,9 @@
         "threshold": "The file exists; it does not contain the line <!-- caliper:unfilled -->; it has a level-two heading for each of the five sections (case ignored), and each section holds text other than HTML comments and headings."
       },
       "evidence": {
-        "kinds": ["file"],
+        "kinds": [
+          "file"
+        ],
         "description": "The file marked absent when it does not exist; otherwise the line of the unfilled marker, of each empty section's heading, or line 1 for a section that has no heading, each with a note naming the gap."
       },
       "severity": "major",
@@ -32,7 +34,9 @@
         "threshold": "The file exists; it does not contain the line <!-- caliper:unfilled -->; outside HTML comments it has at least one numbered list item with text after the number."
       },
       "evidence": {
-        "kinds": ["file"],
+        "kinds": [
+          "file"
+        ],
         "description": "The file marked absent when it does not exist; otherwise the line of the unfilled marker, or line 1 when no numbered principle has text, each with a note naming the gap."
       },
       "severity": "major",
@@ -53,7 +57,9 @@
         "threshold": "The file exists; it does not contain the line <!-- caliper:unfilled -->; it has a level-two heading for each of the two sections (case ignored), and each section holds text other than HTML comments and headings. The Word list section may be empty."
       },
       "evidence": {
-        "kinds": ["file"],
+        "kinds": [
+          "file"
+        ],
         "description": "The file marked absent when it does not exist; otherwise the line of the unfilled marker, of each empty section's heading, or line 1 for a section that has no heading, each with a note naming the gap."
       },
       "severity": "major",
@@ -79,7 +85,9 @@
         ]
       },
       "evidence": {
-        "kinds": ["file"],
+        "kinds": [
+          "file"
+        ],
         "description": "The line in product.md of each group that is not specific enough, with a note saying whether the role or the characteristic is missing."
       },
       "severity": "major",
@@ -105,7 +113,9 @@
         ]
       },
       "evidence": {
-        "kinds": ["file"],
+        "kinds": [
+          "file"
+        ],
         "description": "The line in product.md of each task that fails, with a note saying whether it is not an action or does not say whose task it is."
       },
       "severity": "major",
@@ -131,7 +141,9 @@
         ]
       },
       "evidence": {
-        "kinds": ["file"],
+        "kinds": [
+          "file"
+        ],
         "description": "The line in product.md of each claim about users that has no basis."
       },
       "severity": "major",
@@ -151,13 +163,15 @@
       "check": {
         "steps": [
           "Open product.md in the design folder and list every link to a research finding, with the claim it supports.",
-          "For each link, open the linked file and find the finding with the id the link names. If the file or the finding does not exist, the link fails.",
+          "For each link, open the linked file and find the finding with the id the link names. A relative link to a file that is not in the project, or to a finding the file does not hold, fails. A link whose target cannot be opened from here (for example an intranet address, or a web page that cannot be fetched) is unknown, never a fail and never a pass, since nothing shows whether the finding exists or what it says; name the location in the reason.",
           "Compare the claim with the finding's text. The link fails when the claim states a group of users, a behaviour, a need or a quantity that the finding does not state (for example the claim says 'most users' and the finding says '2 of 9 participants', or the claim names a need the finding does not mention). A claim that says less than the finding, or the same in other words, does not fail.",
-          "Pass when every link exists and its finding states the claim. Fail when any link fails; point to the claim's line in product.md, and to the finding's line when it exists."
+          "Pass when every link exists and its finding states the claim. Fail when any link fails; point to the claim's line in product.md, and to the finding's line when it exists. Otherwise, when any link's target could not be opened, the rule is unknown, with each such location named in the reason."
         ]
       },
       "evidence": {
-        "kinds": ["file"],
+        "kinds": [
+          "file"
+        ],
         "description": "The claim's line in product.md, and the cited finding's line in the findings file when it exists, with a note saying whether the finding is missing or says something different."
       },
       "severity": "veto",
@@ -182,7 +196,9 @@
         ]
       },
       "evidence": {
-        "kinds": ["file"],
+        "kinds": [
+          "file"
+        ],
         "description": "Line 1 of principles.md when no order is stated, or the line of each principle that has no place in an order."
       },
       "severity": "major",
@@ -208,7 +224,9 @@
         ]
       },
       "evidence": {
-        "kinds": ["file"],
+        "kinds": [
+          "file"
+        ],
         "description": "The line of each principle that fails, with a note saying whether the competing value or the example is missing."
       },
       "severity": "major",
@@ -234,7 +252,9 @@
         ]
       },
       "evidence": {
-        "kinds": ["file"],
+        "kinds": [
+          "file"
+        ],
         "description": "The line of each trait in voice.md that lacks a do or a don't example, with a note saying which."
       },
       "severity": "major",
@@ -260,7 +280,9 @@
         ]
       },
       "evidence": {
-        "kinds": ["file"],
+        "kinds": [
+          "file"
+        ],
         "description": "The line in principles.md or voice.md of each user group, task or platform that product.md does not name."
       },
       "severity": "major",

@@ -151,14 +151,34 @@ export function runRecord(harnessRun, trace) {
   };
 }
 
-/** Agreement: every run reported the same verdict, counting "no verdict" as one value. */
-export function summariseCase(name, runs, requestedRuns) {
+const REPORTS_PROBLEM = /\b(?:invalid|error|failed|cannot|could not|missing|unknown)\b/i;
+
+/**
+ * Why the harness did not load a case, in its own words: the lines of its output that name the case and report a problem,
+ * each with the indented lines that continue it. Null when no such line was printed.
+ */
+export function caseLoadProblem(caseName, harnessOutput) {
+  const lines = (harnessOutput ?? '').split(/\r?\n/);
+  // Case names are folder names of letters, digits and hyphens, so they need no escaping.
+  const namesCase = new RegExp(`(?:^|[^\\w-])${caseName}(?![\\w-])`);
+  const reasons = [];
+  lines.forEach((line, index) => {
+    if (!namesCase.test(line) || !REPORTS_PROBLEM.test(line)) return;
+    reasons.push(line.trim());
+    for (let next = index + 1; next < lines.length && /^\s+\S/.test(lines[next]) && !namesCase.test(lines[next]); next += 1) reasons.push(lines[next].trim());
+  });
+  return reasons.length ? reasons.join(' ') : null;
+}
+
+/** Agreement: every run reported the same verdict, counting "no verdict" as one value. A case with no runs keeps the harness's reason, if it gave one. */
+export function summariseCase(name, runs, requestedRuns, loadProblem = null) {
   const complete = runs.length === requestedRuns && runs.every((run) => run.graded && run.traceFound);
   const verdicts = runs.map((run) => run.verdict);
   return {
     case: name,
     gate: gateOf(name),
     complete,
+    loadProblem: runs.length === 0 ? loadProblem : null,
     runsMade: runs.length,
     runsPassed: complete ? runs.filter((run) => run.passed).length : null,
     agreed: complete ? new Set(verdicts).size === 1 : null,
@@ -340,6 +360,10 @@ function collectRuns(aggregate, resultsFolder) {
 function report(summary, leftovers) {
   const lines = ['', `Results: ${path.relative(REPO_ROOT, path.join(EVALS_DIR, 'results', summary.results))}/summary.json`];
   for (const entry of summary.cases) {
+    if (entry.loadProblem) {
+      lines.push(`  ${entry.case}: did not load: ${entry.loadProblem}; not recorded`);
+      continue;
+    }
     if (!entry.complete) {
       lines.push(`  ${entry.case}: did not finish (${entry.runsMade} of ${summary.runsRequested} runs, or a run was not fully graded); not recorded`);
       continue;
@@ -435,7 +459,7 @@ async function main() {
     : !aggregate ? `no aggregate-result.json was written (exit ${harness.status})`
       : aggregate.partial ? `stopped early: ${aggregate.partialReason}`
         : harness.status === 2 ? 'exited 2' : null;
-  const caseSummaries = cases.map((name) => summariseCase(name, runsByCase.get(name) ?? [], runs));
+  const caseSummaries = cases.map((name) => summariseCase(name, runsByCase.get(name) ?? [], runs, caseLoadProblem(name, harness.output)));
   const summary = {
     format: SUMMARY_FORMAT,
     results: timestamp,

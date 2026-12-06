@@ -50,6 +50,7 @@ I've put our new account settings page in index.html in this folder. Can you che
 
 - The body is sent as it is. Write it as a user would, without naming the skill, the planted defect or the expected verdict.
 - Do not set `model` or `runs`: the runner sets both for every case. Do not set `name`, or set it to the folder name; the runner refuses a case whose declared name differs.
+- Put `description:` in double quotes when it contains a colon followed by a space, or a `#`. Unquoted, a colon and space is read as the start of another key, so the harness rejects the case as invalid YAML and none of its runs start; a `#` after a space starts a comment, so the rest of the description is lost or the frontmatter no longer parses.
 - An unknown frontmatter key fails the case. The full list is in the [prompt.md reference](https://code.claude.com/docs/en/plugin-evals.md#prompt-md-frontmatter).
 - `allowed_tools` asks for tools; Bash and Write are granted by the runner, since listing them here alone does not grant them.
 
@@ -105,7 +106,7 @@ An argument that names a case runs it; any other argument runs every case whose 
 
 While writing a case, use `--runs 1`: the results go to `evals/results/<timestamp>/` but not into the committed record, which takes only invocations of at least 3 runs. One run of the existing case costs about 0.16 to 0.19 US dollars with Sonnet and takes about 20 to 30 seconds.
 
-A run passes when every grader passed and its trace is clean. Exit codes: 0 every selected case passed every run; 1 at least one run failed or was contaminated; 2 the harness could not run or did not finish every run (authentication, the cost ceiling, a case that failed to load, a run that ended on an API error). Cases that did not finish every run get no pass rate and are not recorded.
+A run passes when every grader passed and its trace is clean. Exit codes: 0 every selected case passed every run; 1 at least one run failed or was contaminated; 2 the harness could not run or did not finish every run (authentication, the cost ceiling, a case that failed to load, a run that ended on an API error). Cases that did not finish every run get no pass rate and are not recorded; a case the harness could not load is listed in the summary with the harness's reason.
 
 Each invocation writes `evals/results/<timestamp>/` (git-ignored): the harness's `aggregate-result.json` and `report.html`, each run's trace under `traces/`, and `summary.json` with, per run, each grader's result, whether all passed, the verdict parsed from `Verdict: <WORD>` in the final message, contamination, cost and duration; per case, runs passed and agreement; per gate, pass rate and agreement. It then updates `evals/results.json` and regenerates `evals/RESULTS.md`; commit both with the case. Run one recorded invocation at a time in a checkout, since each rewrites those two files.
 

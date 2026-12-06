@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: accessibility-audit-zoom-locked
+context:
+  scaffold_script: scaffold.sh

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   gateOf, selectCases, parseVerdict, readTrace, finalMessage, findContamination, runRecord,
-  summariseCase, summariseGates, exitCodeFor, mergeIntoLedger, renderResultsPage,
+  summariseCase, summariseGates, exitCodeFor, mergeIntoLedger, renderResultsPage, caseLoadProblem,
 } from '../scripts/eval-run.mjs';
 import { REPO } from './helpers.mjs';
 
@@ -121,6 +121,25 @@ test('summariseCase: pass count and agreement; incomplete cases report no rate',
   const gates = summariseGates([agreed, split, short]);
   assert.deepEqual(gates.map(({ gate, cases, runs, runsPassed, casesAgreed }) => ({ gate, cases, runs, runsPassed, casesAgreed })),
     [{ gate: 'interface-audit', cases: 2, runs: 6, runsPassed: 4, casesAgreed: 1 }]);
+});
+
+test('caseLoadProblem: keeps the harness lines that name the case and report a problem', () => {
+  const output = [
+    'Running 2 cases',
+    'evals/design-quick/prompt.md: invalid YAML in frontmatter: Nested mappings are not allowed',
+    '    at line 2, column 30',
+    'design-quick-link run 1 passed',
+  ].join('\n');
+  assert.equal(caseLoadProblem('design-quick', output),
+    'evals/design-quick/prompt.md: invalid YAML in frontmatter: Nested mappings are not allowed at line 2, column 30');
+  assert.equal(caseLoadProblem('design-quick-link', output), null);
+  assert.equal(caseLoadProblem('design-other', output), null);
+
+  const notLoaded = summariseCase('design-quick', [], 1, caseLoadProblem('design-quick', output));
+  assert.equal(notLoaded.complete, false);
+  assert.match(notLoaded.loadProblem, /invalid YAML/);
+  const trace = readTrace(fakeTrace([], 'Verdict: FIX'));
+  assert.equal(summariseCase('a-audit-x', [runRecord(harnessRun([true]), trace)], 1, 'error').loadProblem, null);
 });
 
 test('exitCodeFor: 0 all passed, 1 a run failed, 2 not finished', () => {

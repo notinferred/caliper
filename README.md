@@ -11,7 +11,7 @@ Generated from `catalog/skills.json`.
 <!-- caliper:generated skills -->
 | ID | Skill | Layer | Phase | Status | Use when | Produces |
 |---|---|---|---|---|---|---|
-| INT-1 | `research-synthesis` | INT | Discover | v1 | Raw interview notes, support tickets or session notes need turning into findings | A findings file in design/research/, each finding tied to the verbatim quotes it rests on and where each came from, written after the user says yes |
+| INT-1 | `research-synthesis` | INT | Discover | v1 | Raw interview notes or transcripts, session notes, support tickets or survey comments need turning into findings, or someone asks what people said in them | A findings file in design/research/, each finding tied to the verbatim quotes it rests on and where each came from, written after the user says yes |
 | INT-2 | `product-context` | INT | Define | v1 | There is no product context file, or it is out of date | design/product.md |
 | INT-3 | `design-principles` | INT | Define | v1 | Trade-offs keep being settled case by case | design/principles.md, with the order in which principles win conflicts |
 | INT-4 | `voice-and-tone` | INT | Define | v1 | Interface copy sounds inconsistent | design/voice.md, with do and don't examples |

@@ -16,13 +16,12 @@ The front door. It reads a design request, picks the one skill that should start
 
 1. Read `${CLAUDE_PLUGIN_ROOT}/skills/design/references/routing.md`.
 2. Decide whether the request is a small change. It is small only when all of these hold: it changes something that already exists in the code; it points at one component, one piece of copy or one style property (a colour, a size, a gap); it adds no screen, component, field, step or token; and the edit stays inside that one component's files and styles. Changing the value of a shared token is not small, since it changes every place the token is used. If any condition fails, it is a larger request.
-3. Small change: quick mode. Start `build-ui` with the request and these limits: make the one change, reuse existing tokens, run only the measured checks on what changed, report them as scoped to the change. Quick mode never reports `SHIP` or any verdict for a layer, because it did not check the layer; say which gate would.
+3. Small change: quick mode. Hand off to `build-ui` as in step 6, with the request and these limits: make the one change, reuse existing tokens, run only the measured checks on what changed, report them as scoped to the change. Start no gate. Quick mode never reports `SHIP` or any verdict for a layer, because it did not check the layer; say which gate would.
 4. Larger request: pick the phase, then the layer, then the one row of the routing table that matches both. Take the smallest useful path: the one skill that starts the work, not a chain. If the design folder does not exist and the chosen skill writes to it, start `design-setup` first and say why.
 5. Ask the user only when two rows remain and the answer decides between them. Ask one short question in plain words about their goal (for example "Do you want this decided and written down, or built now?"), never a list of skill names.
-6. Hand off: say in one line which skill you are starting and why, then follow that skill. Route only to skills in the table.
+6. Hand off: say in one line which skill you are starting and why, then invoke that skill with the Skill tool, passing the request, and follow it. Do not do its work from the router: only the invoked skill loads its own steps and references. Route only to skills in the table.
 7. If no row fits, say plainly that caliper has no skill for it, as the table's last section says.
 
 ## References
 
 - `${CLAUDE_PLUGIN_ROOT}/skills/design/references/routing.md`: always, at step 1.
-- `${CLAUDE_PLUGIN_ROOT}/skills/build-ui/references/scoped-checks.md`: in quick mode, for which checks touch what changed.

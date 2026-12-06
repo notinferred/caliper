@@ -17,7 +17,7 @@ The gate for the Interface layer: how a page looks at rest. It checks one target
 1. Read `${CLAUDE_PLUGIN_ROOT}/references/audit-procedure.md` and follow it, with gate `interface-audit`, benchmark `${CLAUDE_PLUGIN_ROOT}/references/benchmarks/INF.md`, PLUGIN = `${CLAUDE_PLUGIN_ROOT}` and DATA = `${CLAUDE_PLUGIN_DATA}`.
 2. If the user did not name a page, ask which one. One audit covers one page; for several pages, run one audit each.
 3. For every judged rule that needs a screenshot, take it at 1280 CSS pixels wide unless the rule says otherwise, adding `--full-page` when the rule asks for the full page, and look at it before deciding. The token rules (INF-012, INF-013) read the project source, so pass the project root as `--source` even when the target is a URL.
-4. Report as the procedure says. Name the most important failure first in plain words (for example "the grey hint text is too faint to read"), then the details.
+4. Report as the procedure says: the `Verdict:` and `Coverage:` lines come first, copied exactly as the script printed them. Right after them, name the most important failure in plain words (for example "the grey hint text is too faint to read"), then the details.
 
 ## References
 

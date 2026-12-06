@@ -269,28 +269,29 @@ Every field that asks for information about the user carries the autocomplete va
 When an input error is detected automatically, the field in error is identified and the error is described in text.
 
 - **Method:** judged, in these steps:
-  1. In the source, find every place the page checks input automatically: required fields, format checks, the browser's own constraint validation, and errors returned by the server.
-  2. For each, find what the user sees when the check fails: render the error state if a screenshot can be taken of it, otherwise read the code that renders it.
+  1. Decide from the page's markup and the source alone whether any input is checked automatically. It is when a field in a form without `novalidate` has `required`, `pattern`, `min`, `max`, `minlength` or a `type` the browser checks (such as `email`, `url`, `number` or `date`); when a script tests a field's value or validity before or after sending (an empty-value test, a regular expression, `checkValidity()`, `validity`); or when the source holds error text about a field's value, including text shown for an error the server returns about a field. A `maxlength` alone stops typing at the limit and reports no error, so it does not count. A message for a failure that is not about the input, such as the network or the server being unavailable, is not an input error and does not count. Server code counts only when it is in the source given; do not assume checks you cannot see. If nothing shows input being checked, the rule is n/a: WCAG 3.3.1 applies only if an input error is automatically detected.
+  2. For each check found, find what the user sees when it fails: render the error state if a screenshot can be taken of it, otherwise read the code that renders it.
   3. Pass when every detected error is shown as text that names or sits with the field in error and says what is wrong. Fail when an error is shown only by colour, an icon or a border, when a general message does not say which field is wrong, or when the input is rejected with no message.
 - **Evidence:** file or screenshot or selector pointer. The file and line where the error is shown, or a screenshot region of the error state, or the selector of the field.
 - **Severity:** major
 - **Quality:** accessibility
 - **Source:** [WCAG 2.2, Success Criterion 3.3.1 Error Identification, Level A](https://www.w3.org/TR/WCAG22/#error-identification). The wording of error messages is judged by the Content layer; this rule checks that the field is identified and a text description exists.
-- **Applies:** always, except it is n/a when: The page checks no user input automatically, on the page or on the server.
+- **Applies:** always, except it is n/a when: Neither the page's markup, its scripts nor any error text in its source shows user input being checked: no constraint the browser enforces with an error (`required`, `pattern`, `min`, `max`, `minlength`, a checked `type`) outside a `novalidate` form, no script that tests a field's value, and no message about a field's value. A message for a failure that is not about the input, such as a network or server error, does not count.
 
 ## ACT-019
 
 A submission that commits the user legally or financially, changes or deletes their stored data, or submits test answers can be reversed, is checked for errors with a chance to correct them, or can be reviewed and corrected before it is final.
 
 - **Method:** judged, in these steps:
-  1. List the actions on the page that cause a legal commitment or financial transaction, modify or delete data the user controls in a stored system, or submit test responses.
-  2. For each, find at least one of: a way to reverse it after submission (cancel the order, restore from deleted); a check of the entered data with the chance to correct errors before it is accepted; or a step where the user reviews, confirms and can correct everything before it is final.
-  3. Pass when every listed action has at least one. Fail when any has none.
+  1. From the page's markup and scripts, list every action that sends data to be stored or acted on, and put each in one group. Legal or financial: it places an order, pays, books, signs, subscribes or otherwise binds the user. Deletes stored data: it deletes a record, file, account or saved item the user can view and change, or replaces or clears many items at once. Test: it submits answers to a test or exam. Simple creation or editing: it saves a new item, or saves changes to one item, and deletes nothing. The last group is outside WCAG 3.3.4: its Understanding document says the intent is to prevent mass loss of data, not to require a confirmation for each save or for the simple creation or editing of documents and records. If every action is in the last group, or there is none, the rule is n/a.
+  2. For each action in the other groups, look for at least one of the three ways the criterion can be met, using what the page and its source show. Reversible: a control or a stated means to undo, cancel or restore after submission, such as an Undo control in the code, a link to a deleted-items view, or text on the page giving a period in which an order can be cancelled. Checked: the code checks the entered data for input errors before it is accepted and leaves the entries in place to correct. Confirmed: before the submission is final, the code shows what will be submitted and lets the user confirm or go back and correct it, such as a review step, a confirmation dialog that runs before the request is sent, or a checkbox that must be ticked before the submit button works.
+  3. If the page shows none of the three for an action, it has none; do not assume a server or another page provides one. Only when the page's own text or code says the action can be undone or is confirmed somewhere that is not in the source (for example 'You can restore it from Trash', with no Trash page given), leave the rule unknown and ask the user for that page, or how the action is undone.
+  4. Pass when every action in the other groups has at least one. Fail when any has none, pointing to its control and the code that sends it.
 - **Evidence:** file or selector or screenshot pointer. The action's control (selector or file and line) and what happens when it is used.
 - **Severity:** major
 - **Quality:** accessibility
 - **Source:** [WCAG 2.2, Success Criterion 3.3.4 Error Prevention (Legal, Financial, Data), Level AA](https://www.w3.org/TR/WCAG22/#error-prevention-legal-financial-data)
-- **Applies:** always, except it is n/a when: The page causes no legal commitment or financial transaction, modifies or deletes no stored data the user controls, and submits no test responses.
+- **Applies:** always, except it is n/a when: The page has no action that causes a legal commitment or financial transaction, deletes stored data the user controls or replaces many items at once, or submits test responses; an action that only saves a new item or saves changes to one item counts as none of these.
 
 ## ACT-020
 

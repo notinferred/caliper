@@ -106,9 +106,9 @@ Every research finding that product.md cites exists where its link points and st
 
 - **Method:** judged, in these steps:
   1. Open product.md in the design folder and list every link to a research finding, with the claim it supports.
-  2. For each link, open the linked file and find the finding with the id the link names. If the file or the finding does not exist, the link fails.
+  2. For each link, open the linked file and find the finding with the id the link names. A relative link to a file that is not in the project, or to a finding the file does not hold, fails. A link whose target cannot be opened from here (for example an intranet address, or a web page that cannot be fetched) is unknown, never a fail and never a pass, since nothing shows whether the finding exists or what it says; name the location in the reason.
   3. Compare the claim with the finding's text. The link fails when the claim states a group of users, a behaviour, a need or a quantity that the finding does not state (for example the claim says 'most users' and the finding says '2 of 9 participants', or the claim names a need the finding does not mention). A claim that says less than the finding, or the same in other words, does not fail.
-  4. Pass when every link exists and its finding states the claim. Fail when any link fails; point to the claim's line in product.md, and to the finding's line when it exists.
+  4. Pass when every link exists and its finding states the claim. Fail when any link fails; point to the claim's line in product.md, and to the finding's line when it exists. Otherwise, when any link's target could not be opened, the rule is unknown, with each such location named in the reason.
 - **Evidence:** file pointer. The claim's line in product.md, and the cited finding's line in the findings file when it exists, with a note saying whether the finding is missing or says something different.
 - **Severity:** veto
 - **Quality:** none

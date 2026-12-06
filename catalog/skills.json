@@ -2,7 +2,7 @@
   "skills": [
     {
       "id": "INT-1", "name": "research-synthesis", "layer": "INT", "phase": "Discover", "status": "v1",
-      "trigger": "Raw interview notes, support tickets or session notes need turning into findings",
+      "trigger": "Raw interview notes or transcripts, session notes, support tickets or survey comments need turning into findings, or someone asks what people said in them",
       "input": "Interview or session notes, support tickets, survey comments", "output": "A findings file in design/research/, each finding tied to the verbatim quotes it rests on and where each came from, written after the user says yes",
       "warrant": { "basis": "requested", "detail": "Teams collect research notes and ask for them to be turned into findings they can act on." }
     },

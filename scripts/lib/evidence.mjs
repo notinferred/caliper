@@ -6,14 +6,23 @@ import { POINTER_KINDS, STATES } from './vocabulary.mjs';
 const isText = (value) => typeof value === 'string' && value.trim().length > 0;
 const isPositiveInteger = (value) => Number.isInteger(value) && value > 0;
 
+const POINTER_URL_PROTOCOLS = ['http:', 'https:', 'file:'];
+// A shell variable left unexpanded, such as $URL or ${URL}, means the pointer was never filled in.
+const SHELL_VARIABLE = /\$(\{[A-Za-z_][A-Za-z0-9_]*\}|[A-Za-z_][A-Za-z0-9_]*)/;
+
 function isUrl(value) {
   if (!isText(value)) return false;
   try {
-    new URL(value);
-    return true;
+    return POINTER_URL_PROTOCOLS.includes(new URL(value).protocol);
   } catch {
     return false;
   }
+}
+
+function unexpandedVariableProblems(pointer) {
+  return Object.entries(pointer)
+    .filter(([, value]) => typeof value === 'string' && SHELL_VARIABLE.test(value))
+    .map(([field, value]) => `"${field}" holds an unexpanded shell variable (${value.match(SHELL_VARIABLE)[0]})`);
 }
 
 function resolveInProject(filePath, projectRoot) {
@@ -39,6 +48,8 @@ function isRegion(region) {
 export function validatePointer(pointer, { projectRoot } = {}) {
   const problems = [];
   if (!pointer || typeof pointer !== 'object') return ['pointer is not an object'];
+  problems.push(...unexpandedVariableProblems(pointer));
+  if ('url' in pointer && !isUrl(pointer.url)) problems.push('"url" must be an absolute http:, https: or file: URL');
   switch (pointer.kind) {
     case 'file':
       // A required file that does not exist has no line to point to; "absent": true says so, and is checked.
@@ -54,12 +65,12 @@ export function validatePointer(pointer, { projectRoot } = {}) {
       break;
     case 'selector':
       if (!isText(pointer.selector)) problems.push('selector pointer needs "selector"');
-      if (!isUrl(pointer.url)) problems.push('selector pointer needs "url", the page it was found on');
+      if (!('url' in pointer)) problems.push('selector pointer needs "url", the page it was found on');
       break;
     case 'measurement': {
       if (!(isText(pointer.value) || typeof pointer.value === 'number')) problems.push('measurement pointer needs "value"');
       if (!isText(pointer.threshold)) problems.push('measurement pointer needs "threshold"');
-      const onPage = isText(pointer.selector) && isUrl(pointer.url);
+      const onPage = isText(pointer.selector) && 'url' in pointer;
       const inFile = isText(pointer.path) && isPositiveInteger(pointer.line);
       if (!onPage && !inFile) problems.push('measurement pointer needs "selector" and "url", or "path" and "line"');
       if (inFile && projectRoot) checkFileAndLine(pointer.path, pointer.line, projectRoot, problems);

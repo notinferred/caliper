@@ -19,7 +19,7 @@ The gate for the Interaction layer: how a page responds. It checks one target pa
 3. Before judging, read the measured findings in `measured.json`. ACT-007 uses the tab order in the values of ACT-001; do not rerun the walk yourself.
 4. Most judged rules apply only when the page has the feature they cover (time limits, audio, gestures, sign-in, status messages). Decide applicability from the source first; record `n/a` with the reason only under the rule's stated condition, and `unknown` when the source needed is not available.
 5. Judged rules about behaviour are decided by reading the code that handles events, as each rule's steps say. Do not click, submit or type into the page: on a live site that can change real data.
-6. Report as the procedure says. Name the most important failure first in plain words (for example "the delete button cannot be reached with the keyboard"), then the details.
+6. Report as the procedure says: the `Verdict:` and `Coverage:` lines come first, copied exactly as the script printed them. Right after them, name the most important failure in plain words (for example "the delete button cannot be reached with the keyboard"), then the details.
 
 ## References
 

@@ -17,6 +17,8 @@ A pointer is a JSON object with a `kind` and the fields of that kind. Any pointe
 
 - A `fail` with no pointers.
 - A pointer missing a required field, of an unknown kind, or of a kind the rule does not accept.
+- A `url` that is not an absolute `http:`, `https:` or `file:` URL, on any pointer kind. A relative path or a bare file name cannot be opened by someone reading the audit later.
+- A pointer field that holds an unexpanded shell variable, such as `$U` or `${PAGE}`. It means the findings file was written without the variable being filled in, so the pointer leads nowhere. Write the value itself.
 - A `file` pointer whose file does not exist, or whose line is past the end of the file; an `absent` file pointer whose file does exist.
 - A `screenshot` pointer whose image file does not exist.
 - A judged `pass` on a veto or major rule without `inspected`: one sentence saying what was looked at (for example "Screenshot at 1280 px; the h1 is the largest and darkest element").

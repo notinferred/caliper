@@ -25,6 +25,20 @@ test('each pointer kind accepts its required fields and rejects missing ones', (
   assert.ok(validatePointer('src/a.css:3').length, 'free text');
 });
 
+test('a url must be an absolute http, https or file URL', () => {
+  assert.deepEqual(validatePointer({ kind: 'selector', selector: '#x', url: 'https://example.com/a' }), []);
+  assert.match(validatePointer({ kind: 'selector', selector: '#x', url: 'index.html' }).join(), /absolute http:, https: or file: URL/);
+  assert.match(validatePointer({ kind: 'selector', selector: '#x', url: 'javascript:void(0)' }).join(), /absolute http:, https: or file: URL/);
+  assert.match(validatePointer({ kind: 'measurement', value: 3, threshold: 'at most 2', path: 'a.css', line: 1, url: 'a.html' }).join(), /absolute/);
+});
+
+test('a pointer field holding an unexpanded shell variable is rejected', () => {
+  assert.match(validatePointer({ kind: 'selector', selector: '#x', url: '$U' }).join(), /unexpanded shell variable \(\$U\)/);
+  assert.match(validatePointer({ kind: 'selector', selector: '#x', url: 'file://${PAGE}' }).join(), /unexpanded shell variable \(\$\{PAGE\}\)/);
+  assert.match(validatePointer({ kind: 'screenshot', path: '$WORK/shot.png', region: 'top' }).join(), /"path" holds an unexpanded shell variable/);
+  assert.deepEqual(validatePointer({ kind: 'selector', selector: 'a[href$="signup"]', url: 'http://h/', note: 'Costs $5 a month.' }), []);
+});
+
 test('pointers are verified against the project when it is given', (t) => {
   const project = tempFolder(t);
   writeFileSync(path.join(project, 'a.css'), 'one\ntwo\nthree');

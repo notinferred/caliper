@@ -32,13 +32,13 @@ Below, `PLUGIN` is the plugin folder and `DATA` the plugin data folder, both giv
    node "PLUGIN/scripts/measure/screenshot.mjs" --target "<target>" --out "<design folder>/audits/<gate>/screenshots/<name>.png" --width 1280 --tools-dir "DATA/tools"
    ```
    and look at it with the Read tool. Decide `pass`, `fail`, `n/a` (only under the rule's stated condition) or `unknown`. Write every finding to `<work>/judged.json` in the format in `evidence.md`.
-5. **Check, then assemble.** Run the assembly once with `--dry-run`:
+5. **Check, then assemble.** Always run the assembly first with `--dry-run`. It validates the judged findings and prints any it rejects, without saving anything, so you can fix a finding before the audit is written; skipping it saves a rejected finding as `unknown` and can leave the verdict UNDECIDED for want of one corrected pointer:
    ```
    node "PLUGIN/scripts/audit.mjs" --gate <gate> --project "<project root>" --target "<target>" --measured "<work>/measured.json" --judged "<work>/judged.json" --dry-run
    ```
    The dry run exits with the same code as the real run (0 SHIP, 1 FIX or BLOCK, 2 UNDECIDED), so run the two as separate commands, not joined with `&&`. If a warning says a judged finding was rejected, fix the finding (usually a missing or wrong pointer) if you can support it, or set it to `unknown` with the reason. Do not change a finding's state to get past the validator. Then run the same command without `--dry-run`. It writes `<date>-<slug>.json` and `.md` to `<design folder>/audits/<gate>/` and prints the verdict and coverage line.
-6. **Report.** Reply with, in this order:
-   - the `Verdict:` line and the `Coverage:` line exactly as the script printed them;
+6. **Report.** The first two lines of the reply are the `Verdict:` line and the `Coverage:` line, copied character for character from the script's output: nothing before them, not even a summary sentence, and nothing shortened, reworded or left out, including the reasons given for unknown rules. People and tools compare these lines across runs, so any change to them reads as a different result. Then, in this order:
+   - a plain sentence naming the most important failure, if the gate's skill asks for one;
    - **Measured** findings, then **Judged** findings: failures first, each with rule id, severity, statement and its evidence; then unknowns with their reasons; passes in one line;
    - excepted rules and any rejected or expired exceptions;
    - the paths of the saved audit and report.

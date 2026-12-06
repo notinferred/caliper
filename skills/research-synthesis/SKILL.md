@@ -1,6 +1,6 @@
 ---
 name: research-synthesis
-description: "Use when someone has interview notes, usability session notes, support tickets, survey comments or other raw research and asks to synthesise it, pull out findings or themes, or say what users told us; produces a findings file in the design folder in which every finding is tied to verbatim quotes and where each came from, written after the user says yes. Not for writing the product brief from findings, use product-context."
+description: "Use when someone has interview notes or transcripts, usability session notes, support tickets, survey comments or other raw research and asks to synthesise it, pull out findings or themes, or asks what people said, what users told us or what came out of the interviews; produces a findings file in the design folder in which every finding is tied to verbatim quotes and where each came from, written after the user says yes. Not for writing the product brief from findings, use product-context."
 ---
 
 Turns raw research into findings the rest of the work can cite. Every finding rests on quotes copied exactly from the material, each with where it came from, so anyone can check it; nothing is invented, merged into a composite quote or stated more strongly than the material supports. `product.md` links to these findings, and `intent-audit` follows those links, so a finding that the material does not support would put every later decision on a false basis.

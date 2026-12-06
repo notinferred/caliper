@@ -18,7 +18,7 @@ The gate for the Structure layer: what a page contains, how it is outlined, and 
 2. If the user did not name a page, ask which one. Then ask for the site's home page and one other page of the same site that shares its navigation and help, at the same width. Say why: STR-010, STR-011 and STR-012 compare pages, and without them those rules stay unknown and the verdict will be UNDECIDED. Never mark them pass from one page.
 3. When judging, use the headings and landmarks the runner recorded in `measured.json` (the values of STR-003 and STR-006) as the page's code outline. Use the map and flows, when present, to tell which pages are steps in a process (STR-010, STR-015) and which navigation is the main one (STR-013, STR-014); the rendered page, not the map, decides each rule.
 4. For evidence on another page, give that page's own URL in selector pointers, and save its screenshots under the same screenshots folder.
-5. Report as the procedure says. Name the most important failure first in plain words (for example "the menu has no landmark, and nothing lets keyboard users skip it"), then the details. If rules stayed unknown for want of other pages, say which pages would decide them.
+5. Report as the procedure says: the `Verdict:` and `Coverage:` lines come first, copied exactly as the script printed them. Right after them, name the most important failure in plain words (for example "the menu has no landmark, and nothing lets keyboard users skip it"), then the details. If rules stayed unknown for want of other pages, say which pages would decide them.
 
 ## References
 
