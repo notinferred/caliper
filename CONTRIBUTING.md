@@ -155,37 +155,15 @@ Naming: skills are named after what they produce, lowercase with hyphens; gates 
 
 ## Add an eval case
 
-Evals run the plugin in fresh Claude Code sessions with `claude plugin eval` (see the [plugin evals documentation](https://code.claude.com/docs/en/plugin-evals.md)). They cost money and are run by hand, never in CI. Results go to `evals/results/`, which git ignores.
+Evals run the plugin in fresh Claude Code sessions with `claude plugin eval`. They cost money and are run by hand, never in CI. [evals/README.md](evals/README.md) is the guide: what a case is, how the answer is kept from the gate, the exact files of a case, how to run and how to read the results.
 
-One case per folder: `evals/<case>/`.
-
-```
-evals/interface-audit-contrast/
-├── prompt.md        # frontmatter: limits and tools; body: what a user would type, without naming the skill
-├── case.yaml        # schema_version, name, context.scaffold_script
-├── scaffold.sh      # writes the fixture page into the empty workspace (runs only with --scaffold)
-└── graders/
-    ├── verdict.md              # regex on the final message: the expected verdict
-    ├── skill-fired.md          # tool_used: the gate's skill was invoked
-    └── measured-by-script.md   # tool_used: Bash ran scripts/measure/run.mjs
-```
-
-- The expected verdict lives only in a grader. The agent cannot read the eval folder, so the prompt and fixture must not state it.
-- Each run starts in an empty folder. Write the fixture there with a scaffold script (inline content, as in the existing case), so the page is inside the workspace the agent may read and the browser may open. `context.add_dirs` has not been tried for pages yet.
-- Use an HTML file as the target, not a folder: a folder is served on 127.0.0.1, and the macOS sandbox around eval runs refuses to open a port.
-- Shell commands in a run are sandboxed. The measuring scripts cope with this (Chromium falls back to single-process mode when the sandbox refuses its normal start), but `node` must be reachable: if `node` on your PATH is a version-manager shim under your home folder (fnm, nvm), the sandbox can refuse it. Put the real Node folder first on PATH for the run, as below.
-- Gate cases need Bash (for the scripts) and Write (for the findings file). Grant them on the command line; listing them in `allowed_tools` alone does not grant them.
-- Grade the verdict with a `regex` grader on `last_message`, such as `Verdict:\**\s*\**\s*FIX\b`. It costs nothing and gives the same answer every time.
-
-Run one case once while iterating, then three times before trusting a result:
+Run every case through the runner, never with `claude plugin eval` directly:
 
 ```
-PATH="$(dirname "$(realpath "$(command -v node)")"):$PATH" \
-claude plugin eval . --case <case> --model <model> --runs 1 --ablation none \
-  --scaffold --trust-plugin --allow-tools Bash Write --no-publish --max-cost-usd 3
+npm run eval -- <case or prefix> --model <model> --max-cost-usd <usd> [--runs 1]
 ```
 
-One run of the existing case took about 20 seconds and cost about 0.13 US dollars with Sonnet.
+The runner (`scripts/eval-run.mjs`) loads a copy of the plugin without `tests/`, the git history or earlier results, puts the real Node folder first on PATH (the session's sandbox refuses version-manager shims under the home folder), checks every run's trace for attempts to reach the eval cases, and writes the committed record, `evals/results.json` and `evals/RESULTS.md`. A direct `claude plugin eval .` loads the whole repository as the plugin and records nothing.
 
 ## Style
 

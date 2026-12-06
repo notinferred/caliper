@@ -12,6 +12,7 @@
     "check": "node scripts/check.mjs",
     "test": "node --test --test-concurrency=4 \"tests/**/*.test.mjs\"",
     "generate": "node scripts/generate.mjs",
+    "eval": "node scripts/eval-run.mjs",
     "tools:install": "node scripts/tools-install.mjs"
   },
   "dependencies": {
