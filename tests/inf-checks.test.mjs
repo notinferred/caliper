@@ -119,6 +119,9 @@ test('field-boundary-contrast reports the best ratio of a pale field and exempts
   const page = path.join(tempFolder(t), 'plain.html');
   writeFileSync(page, '<!doctype html><html lang="en"><title>Plain</title><label>Name <input></label><label><input type="checkbox"> Updates</label></html>');
   assert.equal(measure(t, page, 'INF-009').findings[0].state, 'n/a');
+  const native = path.join(tempFolder(t), 'native.html');
+  writeFileSync(native, '<!doctype html><html lang="en"><title>Native</title><style>body { color: #1a1a1a; } input { background: #fff; border: 1px solid #767676; }</style><label><input type="checkbox"> Updates</label><label><input type="radio" name="r"> One</label></html>');
+  assert.equal(measure(t, native, 'INF-009').findings[0].state, 'n/a', 'a native checkbox or radio is exempt even when a broad rule sets its border and background');
 });
 
 test('token-use passes a project that writes values through its tokens and fails one-off literals with file and line', async () => {

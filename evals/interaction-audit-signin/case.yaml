@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: interaction-audit-signin
+context:
+  scaffold_script: scaffold.sh

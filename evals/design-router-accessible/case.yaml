@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: design-router-accessible
+context:
+  scaffold_script: scaffold.sh

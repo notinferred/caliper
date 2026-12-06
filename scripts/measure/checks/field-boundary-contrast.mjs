@@ -72,7 +72,12 @@ function measureFields(selectorFor) {
     blank.body.append(plain);
     const mine = getComputedStyle(field);
     const theirs = blank.defaultView.getComputedStyle(plain);
-    const same = BOUNDARY_PROPERTIES.every((property) => mine.getPropertyValue(property) === theirs.getPropertyValue(property));
+    // A checkbox or radio button left in its native appearance is painted by the browser, which ignores the page's border and background.
+    const native = field.tagName === 'INPUT' && ['checkbox', 'radio'].includes(field.type) && mine.appearance !== 'none';
+    const compared = native ? BOUNDARY_PROPERTIES.filter((property) => !/^(border-|background-)/.test(property)) : BOUNDARY_PROPERTIES;
+    // An outline or border colour follows the text colour by default, and is not drawn while its line style is none.
+    const undrawn = (property) => property.endsWith('-color') && [mine, theirs].every((style) => style.getPropertyValue(property.replace(/-color$/, '-style')) === 'none');
+    const same = compared.every((property) => undrawn(property) || mine.getPropertyValue(property) === theirs.getPropertyValue(property));
     plain.remove();
     return same;
   };

@@ -1,6 +1,6 @@
 ---
 name: content-audit
-description: "Use when someone asks to check, review or audit the words on a page or screen, including alt text, link text, button labels, error messages, the page language, captions, or whether the copy follows voice.md and is ready to ship; produces a verdict (SHIP, FIX, BLOCK or UNDECIDED) with measured and judged findings, saved under design/audits. Not for writing or rewriting the copy, use ux-writing; not for whether errors appear and are announced, use interaction-audit."
+description: "Use when someone asks to check, review or audit the content or words on a page or screen, including images and their alt text, link text, button labels, error messages, the page language, captions, or whether the copy follows voice.md and is ready to ship; produces a verdict (SHIP, FIX, BLOCK or UNDECIDED) with measured and judged findings, saved under design/audits. Not for writing or rewriting the copy, use ux-writing; not for whether errors appear and are announced, use interaction-audit."
 ---
 
 The gate for the Content layer: what the interface says. It checks one target page against every Content rule: text alternatives, link and button names, language, captions and media alternatives, instructions, headings and labels, error messages, terminology and the project's own voice. A script measures what can be measured and lists candidates for the rules you judge; you judge the rest, with evidence for every failure; the scripts then give one verdict from fixed rules.
@@ -21,7 +21,7 @@ The gate for the Content layer: what the interface says. It checks one target pa
 5. For error messages (CON-016, CON-017), look in the source as well as the rendered page, since most messages appear only after an action. Point to the file and line.
 6. CON-020 applies only when `voice.md` exists and is filled in; otherwise mark it `n/a` with that reason.
 7. If CON-008 is `unknown` because a video has no captions track, say in the report that a person must confirm whether it has captions in the picture or no sound; do not judge it yourself.
-8. Report as the procedure says. Name the most important failure first in plain words (for example "the search button has no name, so a screen reader announces only 'button'"), then the details.
+8. Report as the procedure says: the `Verdict:` and `Coverage:` lines come first, copied exactly as the script printed them. Right after them, name the most important failure in plain words (for example "the search button has no name, so a screen reader announces only 'button'"), then the details.
 
 ## References
 
