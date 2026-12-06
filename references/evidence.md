@@ -8,7 +8,7 @@ A pointer is a JSON object with a `kind` and the fields of that kind. Any pointe
 
 | Kind | Fields | Example |
 |---|---|---|
-| `file` | `path` (relative to the project root), `line` (from 1) | `{ "kind": "file", "path": "src/Button.tsx", "line": 14 }` |
+| `file` | `path` (relative to the project root), `line` (from 1); or, for a required file that does not exist, `path` and `"absent": true` with no line | `{ "kind": "file", "path": "src/Button.tsx", "line": 14 }`, `{ "kind": "file", "path": "design/product.md", "absent": true }` |
 | `selector` | `selector` (CSS selector), `url` (the page it was found on) | `{ "kind": "selector", "selector": "header .promo", "url": "http://localhost:3000/" }` |
 | `measurement` | `value`, `threshold`, and either `selector` + `url` or `path` + `line` | `{ "kind": "measurement", "value": "2.3:1", "threshold": "4.5:1", "selector": "#hint", "url": "http://localhost:3000/" }` |
 | `screenshot` | `path` (an image file in the project), `region` (where: a description, or `{ "x", "y", "width", "height" }` in CSS pixels) | `{ "kind": "screenshot", "path": "design/audits/interface-audit/screenshots/home-1280.png", "region": "the orange banner across the top" }` |
@@ -17,10 +17,10 @@ A pointer is a JSON object with a `kind` and the fields of that kind. Any pointe
 
 - A `fail` with no pointers.
 - A pointer missing a required field, of an unknown kind, or of a kind the rule does not accept.
-- A `file` pointer whose file does not exist, or whose line is past the end of the file.
+- A `file` pointer whose file does not exist, or whose line is past the end of the file; an `absent` file pointer whose file does exist.
 - A `screenshot` pointer whose image file does not exist.
 - A judged `pass` on a veto or major rule without `inspected`: one sentence saying what was looked at (for example "Screenshot at 1280 px; the h1 is the largest and darkest element").
-- An `n/a` on a rule with no `applies_when` condition, or without a `reason`.
+- An `n/a` on a rule with no `not_applicable_when` condition, or without a `reason`.
 - A judged finding for a measured rule: measured rules take their state only from the measuring runner.
 
 Selectors and URLs cannot be checked without the page, so write them exactly as found. Take screenshots with `scripts/measure/screenshot.mjs` and save them under the gate's audits folder, since the saved audit keeps pointing to them.

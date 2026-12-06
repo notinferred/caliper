@@ -77,7 +77,7 @@ export function slugForTarget(target) {
 
 export function describePointer(pointer) {
   switch (pointer.kind) {
-    case 'file': return `\`${pointer.path}:${pointer.line}\``;
+    case 'file': return pointer.absent === true ? `\`${pointer.path}\` (absent)` : `\`${pointer.path}:${pointer.line}\``;
     case 'selector': return `\`${pointer.selector}\` on ${pointer.url}`;
     case 'measurement': {
       const where = pointer.selector ? `\`${pointer.selector}\`` : `\`${pointer.path}:${pointer.line}\``;

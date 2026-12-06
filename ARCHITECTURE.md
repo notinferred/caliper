@@ -144,13 +144,13 @@ Each skill needs a trigger, an input, an output, and a reason it earns a place (
 
 | Gate | Benchmark | Main sources of items |
 |---|---|---|
-| `intent-audit` | INT | Internal: completeness, specificity, traceability to research |
-| `structure-audit` | STR | Nielsen's heuristics 2, 4, 6; WCAG 2.2 (page titles, headings, multiple ways, consistent navigation) |
-| `interface-audit` | INF | WCAG 2.2 (contrast, reflow, text spacing, resize); Gestalt principles; the project's own tokens |
-| `interaction-audit` | ACT | WCAG 2.2 (keyboard, focus, target size, error identification); Nielsen 1, 3, 5, 9 |
-| `content-audit` | CON | WCAG 2.2 (labels, link purpose, alternative text); Nielsen 2, 9; the project's `voice.md` |
-| `accessibility-audit` | View: every item tagged accessibility | WCAG 2.2 A and AA |
-| `release-audit` | DEL plus all of the above | Core Web Vitals; drift between spec and build |
+| `intent-audit` | INT | ISO 9241-210:2019 (users, tasks and context of use); caliper conventions for principles, voice and traceability to research |
+| `structure-audit` | STR | WCAG 2.2 (page titled, info and relationships, bypass blocks, meaningful sequence, multiple ways, consistent navigation, consistent help); axe-core and WAI-ARIA Authoring Practices best practice (heading outline, landmarks); Nielsen heuristic 2; caliper conventions (navigation shown, a way back and out of a task) |
+| `interface-audit` | INF | WCAG 2.2 (contrast, reflow, resize text, text spacing, orientation, use of colour, non-text contrast, images of text); GOV.UK Design System (primary action); caliper conventions (visual hierarchy, grouping by proximity, use of the project's tokens) |
+| `interaction-audit` | ACT | WCAG 2.2 (keyboard, focus, target size, pointer and motion input, name, role and value, input purpose, errors, authentication, timing, movement, audio and flashing, status messages); Nielsen heuristics 1, 3, 5, 9 |
+| `content-audit` | CON | WCAG 2.2 (text alternatives, link and button names, link purpose, language, captions and media alternatives, headings and labels, error suggestion); Nielsen heuristics 2, 4, 9; the project's `voice.md` |
+| `accessibility-audit` | View: every item tagged accessibility | WCAG 2.2 A and AA, plus three best-practice rules (axe-core, WAI-ARIA Authoring Practices) that are minor and never block |
+| `release-audit` | DEL plus all of the above | web.dev Core Web Vitals; Chrome Lighthouse best practices; W3C ACT rule b4f0c3 (zoom); caliper conventions (failed requests, broken images, build matches the specs on file) |
 
 ## 4. Protocol layer
 
@@ -164,9 +164,13 @@ Files in the user's project, in a `design/` folder at the top level. The files a
 | `inventory/` | Tokens and components found in the code | The inventory script only | Interface skills, `build-ui`, gates |
 | `decisions.md` | Dated design decisions with reason and alternatives | Any skill, by appending | All |
 | `exceptions.md` | Benchmark items the owner has accepted as failing, with reason and expiry (section 6) | Proposed by a gate; written only when the user says yes | Gates |
+| `research/` | Findings, each tied to verbatim quotes | `research-synthesis`, when the user says yes | `product-context`, `information-architecture`, `intent-audit` |
+| `structure/` | `map.md` (site or app map) and `flows/` (one flow per task) | `information-architecture`, `user-flows`, when the user says yes | Later Define skills, `build-ui`, `structure-audit`, `release-audit` |
+| `interface/` | `layouts/` (screen layouts) and `components/` (component specs) | `visual-layout`, `component-spec`, when the user says yes | Interaction skills, `build-ui`, `release-audit` |
+| `interaction/` | `states/`, `forms/` and `keyboard/` specs | `state-design`, `form-design`, `keyboard-and-focus`, when the user says yes | `build-ui`, `interaction-audit`, `release-audit` |
 | `audits/` | Saved audits with every item state | Gates only | `release-audit`, later runs |
 
-**Approval rule.** Changes to `product.md`, `principles.md`, `voice.md` and `exceptions.md` are shown to the user as a proposal and written only when the user says yes. Reason: these files set the rules every later skill follows, so a silent change would change all later work. `decisions.md` is append-only and any skill may append. Only gates write to `audits/`, so an audit always comes from a check and not from an edit.
+**Approval rule.** Changes to `product.md`, `principles.md`, `voice.md` and `exceptions.md` are shown to the user as a proposal and written only when the user says yes. Reason: these files set the rules every later skill follows, so a silent change would change all later work. `decisions.md` is append-only and any skill may append. Only gates write to `audits/`, so an audit always comes from a check and not from an edit. Findings and specs (`research/`, `structure/`, `interface/`, `interaction/`) are also written only when the user says yes, since later skills treat them as decided; the specs are what `release-audit` checks the built page against (rule DEL-008).
 
 If a project already keeps this information elsewhere (a `DESIGN.md`, a tokens file), the protocol file points to it and does not copy it.
 
@@ -184,7 +188,7 @@ One catalog per layer is the single source; the readable benchmark file and the 
 | Severity | `veto`, `major` or `minor` |
 | Quality | `accessibility`, `performance` or none |
 | Source | The standard and clause, with its URL |
-| Applies when | The condition under which the item can be not applicable |
+| Not applicable when | The only condition under which the item may be `n/a` (field `not_applicable_when`); left out when the item always applies |
 
 No item states a number that its source does not state.
 

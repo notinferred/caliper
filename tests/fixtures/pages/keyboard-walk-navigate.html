@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keyboard walk: navigation on focus</title>
+</head>
+<body>
+  <p><a href="#first" id="first">First</a></p>
+  <!-- Planted defect (ACT-005): focusing this select opens another page. -->
+  <p><label for="country">Country</label> <select id="country" onfocus="location.href = 'keyboard-walk-pass.html'"><option>France</option><option>Spain</option></select></p>
+  <p><button type="button" id="last">Last</button></p>
+</body>
+</html>

@@ -3,6 +3,8 @@
 
 # Design principles
 
-<!-- Each principle settles a real trade-off this product meets. List them in the order they win when two conflict: the first wins over the second, and so on. -->
+The principles are listed in the order they win when two conflict: an earlier principle wins over a later one, unless a principle names the situation in which it wins instead.
 
-1. <!-- Principle: one sentence. Then: what it means in practice, and an example of a choice it settles. -->
+<!-- Each principle settles a real trade-off this product meets. Write each as: the principle in one sentence, naming what it is chosen over ("... even when ...", "... over ..."); then an example of a choice it settles in this product. -->
+
+1. <!-- Principle. Chosen over: the value it beats. Example: a decision it settles here. -->

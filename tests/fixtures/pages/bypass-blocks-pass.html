@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bypass blocks: passing</title>
+<style>body { margin: 0; padding: 1rem; font: 16px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #ffffff; }</style>
+</head>
+<body>
+  <!-- No landmark and no heading: the first link, a skip link, is the only way past the menu. -->
+  <a href="#content" style="position: absolute; left: -10000px;">Skip to content</a>
+  <div class="menu"><a href="invoices.html">Invoices</a> <a href="clients.html">Clients</a> <a href="reports.html">Reports</a></div>
+  <div id="content"><p>Every invoice sent this year.</p></div>
+</body>
+</html>

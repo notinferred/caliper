@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard walk: failing</title>
+<style>
+  body { margin: 0; padding: 1rem; font: 16px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #ffffff; }
+  .fake { display: inline-block; padding: 0.5rem 1rem; border: 1px solid #333333; cursor: pointer; }
+  /* Planted defect (ACT-003): the focus outline is removed and nothing replaces it. */
+  #no-ring:focus { outline: none; }
+  /* Planted defect (ACT-004): a fixed banner covers a link that is already inside the viewport, so focusing it does not scroll. */
+  #terms-line { position: absolute; top: 720px; left: 1rem; margin: 0; }
+  footer { position: fixed; left: 0; right: 0; bottom: 0; height: 140px; background: #222222; color: #ffffff; }
+</style>
+</head>
+<body>
+  <h1>Account settings</h1>
+  <p><a href="#help" id="help">Help</a></p>
+  <!-- Planted defect (ACT-001): a control that works only with a mouse. -->
+  <p><span class="fake" id="fake-delete" onclick="this.textContent = 'Deleted'">Delete account</span></p>
+  <p><button type="button" id="no-ring">Export data</button></p>
+  <!-- Planted defect (ACT-005): receiving focus opens a new window. -->
+  <p><a href="#news" id="news" onfocus="window.open('about:blank')">News</a></p>
+  <!-- Planted defect (ACT-002): Tab, Shift+Tab and Escape cannot move focus out of this field. -->
+  <p><label for="code">Code</label> <input id="code" onkeydown="if (event.key === 'Tab') event.preventDefault()"></p>
+  <p><button type="button" id="after-trap">Continue</button></p>
+  <p id="terms-line"><a href="#terms" id="terms">Terms</a></p>
+  <footer>Cookie notice</footer>
+</body>
+</html>

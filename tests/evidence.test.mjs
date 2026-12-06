@@ -7,7 +7,7 @@ import { tempFolder } from './helpers.mjs';
 
 const measuredRule = { id: 'INF-001', severity: 'major', evidence: { kinds: ['measurement'] } };
 const judgedRule = { id: 'INF-003', severity: 'major', evidence: { kinds: ['screenshot', 'selector', 'file'] } };
-const judgedRuleWithCondition = { ...judgedRule, applies_when: 'The page is blank.' };
+const judgedRuleWithCondition = { ...judgedRule, not_applicable_when: 'The page is blank.' };
 
 test('each pointer kind accepts its required fields and rejects missing ones', () => {
   assert.deepEqual(validatePointer({ kind: 'file', path: 'a.css', line: 3 }), []);

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List and table markup: failing</title>
+<style>body { margin: 0; padding: 1rem; font: 16px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #ffffff; }</style>
+</head>
+<body>
+  <main>
+    <h1>Plan comparison</h1>
+    <ul><li>Monthly billing</li></ul>
+    <!-- Planted defect: a list item outside any ul or ol. -->
+    <li id="stray-item">Cancel at any time</li>
+  </main>
+</body>
+</html>

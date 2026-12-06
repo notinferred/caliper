@@ -41,6 +41,13 @@ export function validatePointer(pointer, { projectRoot } = {}) {
   if (!pointer || typeof pointer !== 'object') return ['pointer is not an object'];
   switch (pointer.kind) {
     case 'file':
+      // A required file that does not exist has no line to point to; "absent": true says so, and is checked.
+      if (pointer.absent === true) {
+        if (!isText(pointer.path)) problems.push('file pointer needs "path"');
+        if ('line' in pointer) problems.push('an absent-file pointer has no "line"');
+        if (!problems.length && projectRoot && existsSync(resolveInProject(pointer.path, projectRoot))) problems.push(`file is not absent: ${pointer.path}`);
+        break;
+      }
       if (!isText(pointer.path)) problems.push('file pointer needs "path"');
       if (!isPositiveInteger(pointer.line)) problems.push('file pointer needs "line", a whole number from 1');
       if (!problems.length && projectRoot) checkFileAndLine(pointer.path, pointer.line, projectRoot, problems);
@@ -91,7 +98,7 @@ export function validateFinding(finding, rule, { projectRoot, method } = {}) {
     problems.push(`a judged pass on a ${rule.severity} rule must say what was inspected ("inspected")`);
   }
   if (finding.state === 'n/a') {
-    if (!rule.applies_when) problems.push(`${rule.id} always applies, so it cannot be n/a`);
+    if (!rule.not_applicable_when) problems.push(`${rule.id} always applies, so it cannot be n/a`);
     if (!isText(finding.reason)) problems.push('n/a needs a "reason" saying why the rule does not apply');
   }
   return problems;

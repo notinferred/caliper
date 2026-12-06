@@ -1,0 +1,5 @@
+/* Planted defects: a one-off colour (line 3) and a one-off padding (line 4). */
+.card {
+  color: #222222;
+  padding: 13px;
+}

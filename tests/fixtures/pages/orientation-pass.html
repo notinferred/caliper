@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orientation: passing</title>
+<style>
+  body { margin: 0; padding: 1rem; font: 16px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #ffffff; }
+  /* Layout may change with orientation as long as all content stays: here the two panels sit side by side in landscape. */
+  .panels { display: grid; gap: 1rem; }
+  @media (orientation: landscape) { .panels { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+  <main>
+    <h1>Boarding pass</h1>
+    <div class="panels">
+      <section><h2>Flight</h2><p>Departs 09:40 from gate 12.</p></section>
+      <section><h2>Seat</h2><p>Row 14, seat C.</p></section>
+    </div>
+  </main>
+</body>
+</html>

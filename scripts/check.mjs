@@ -10,6 +10,7 @@ import { findDrift } from './generate.mjs';
 import { loadChecks } from './measure/run.mjs';
 import { EXIT } from './lib/vocabulary.mjs';
 import { isMainModule } from './lib/cli.mjs';
+import { checkWcagCoverage } from './wcag-coverage.mjs';
 
 const HELP = `Usage: node scripts/check.mjs [--allow-missing] [--skip-tests]
 
@@ -85,6 +86,8 @@ async function staticChecks({ allowMissing }) {
   } catch (error) {
     record('Measuring check registry', [`could not load the checks: ${error.message}`]);
   }
+  const wcag = checkWcagCoverage({ allowMissing });
+  record('WCAG 2.2 A/AA coverage', wcag.problems, wcag.notes);
   try {
     record('Generated files match catalogs', findDrift().map((file) => `${file} is out of date; run npm run generate`));
   } catch (error) {

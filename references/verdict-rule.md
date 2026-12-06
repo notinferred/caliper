@@ -11,7 +11,7 @@ Every rule a gate checks ends in exactly one state.
 | `pass` | The rule's statement is true for the target, shown by a measurement or by a judged finding that says what was inspected |
 | `fail` | The statement is false, and at least one evidence pointer shows where (see `evidence.md`) |
 | `unknown` | Not decided: the check could not run, nobody judged the rule, or the finding was rejected for missing or broken evidence |
-| `n/a` | The rule does not apply. Allowed only when the rule has an `applies_when` condition and the finding says why it holds |
+| `n/a` | The rule does not apply. Allowed only when the rule has a `not_applicable_when` condition and the finding says why it holds |
 
 There is no partial state and no score. If a rule cannot be decided as pass or fail, it is `unknown`, never a guess.
 

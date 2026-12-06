@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broken images: passing</title>
+<style>
+  body { margin: 0; padding: 1rem; font: 16px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #ffffff; }
+  .spacer { height: 2000px; }
+</style>
+</head>
+<body>
+  <!-- Every image decodes: an inline PNG, an inline SVG with no intrinsic size, and a lazy image far down the page. -->
+  <h1>Gallery</h1>
+  <img id="pixel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==" alt="A grey square" width="40" height="40">
+  <img id="icon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10'/%3E%3C/svg%3E" alt="A black square" style="width:40px">
+  <div class="spacer"></div>
+  <img id="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==" alt="A grey square further down" width="40" height="40" loading="lazy">
+</body>
+</html>

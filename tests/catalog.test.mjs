@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { validateRule, validateSkillEntry, loadBenchmarks, loadSkillCatalog, loadGates, rulesForGate } from '../scripts/lib/catalog.mjs';
-import { REPO } from './helpers.mjs';
+import { FIXTURES } from './helpers.mjs';
 
-const validRule = () => JSON.parse(readFileSync(path.join(REPO, 'catalog', 'benchmarks', 'INF.json'), 'utf8')).rules[0];
+// The first rule of the fixture catalog: a valid measured rule that does not change when the real catalogs do.
+const validRule = () => JSON.parse(readFileSync(path.join(FIXTURES, 'catalog', 'benchmarks', 'INF.json'), 'utf8')).rules[0];
 
 test('the repository catalogs are valid', () => {
   assert.deepEqual(loadBenchmarks().problems, []);

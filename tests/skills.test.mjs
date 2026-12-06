@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdirSync } from 'node:fs';
 import path from 'node:path';
+import { tempFolder } from './helpers.mjs';
 import { parseSkillFile, descriptionProblems, bodyProblems, lintSkill, skillFolders, skillCatalogProblems, SKILLS_DIR } from '../scripts/lib/skills.mjs';
 
 const goodBody = `
@@ -53,15 +55,18 @@ test('the body must have purpose, Contract, Steps and References in order', () =
   assert.match(bodyProblems(goodBody.replace('Does one thing, for a reason.', 'One.\n\nTwo.')).join(), /one paragraph/);
 });
 
-test('v1 skills without a folder fail unless explicitly allowed', () => {
+test('v1 skills without a folder fail unless explicitly allowed', (t) => {
+  // A fixture skills folder, so the test does not depend on which skills the repository has written.
+  const skillsDir = tempFolder(t);
+  for (const folder of ['interface-audit', 'design-setup']) mkdirSync(path.join(skillsDir, folder));
   const catalog = [
     { name: 'interface-audit', status: 'v1' },
     { name: 'design-setup', status: 'v1' },
     { name: 'not-written-yet', status: 'v1' },
   ];
-  assert.match(skillCatalogProblems(catalog).problems.join(), /not-written-yet/);
-  const allowed = skillCatalogProblems(catalog, { allowMissing: true });
+  assert.match(skillCatalogProblems(catalog, { skillsDir }).problems.join(), /not-written-yet/);
+  const allowed = skillCatalogProblems(catalog, { allowMissing: true, skillsDir });
   assert.deepEqual(allowed.problems, []);
   assert.match(allowed.notes.join(), /not-written-yet/);
-  assert.match(skillCatalogProblems([{ name: 'design-setup', status: 'v1' }]).problems.join(), /skills\/interface-audit has no entry/);
+  assert.match(skillCatalogProblems([{ name: 'design-setup', status: 'v1' }], { skillsDir }).problems.join(), /skills\/interface-audit has no entry/);
 });

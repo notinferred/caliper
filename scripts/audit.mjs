@@ -3,7 +3,7 @@
 import { parseArgs } from 'node:util';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { loadBenchmarks, findGate, rulesForGate, catalogVersion } from './lib/catalog.mjs';
+import { CATALOG_DIR, loadBenchmarks, findGate, rulesForGate, catalogVersion } from './lib/catalog.mjs';
 import { decideRules, renderReport, slugForTarget, AUDIT_FORMAT } from './lib/audit.mjs';
 import { parseExceptions } from './lib/exceptions.mjs';
 import { resolveDesignDir, readIntent } from './lib/project.mjs';
@@ -47,10 +47,10 @@ function freeBaseName(folder, base) {
   return name;
 }
 
-export function buildAudit({ gateName, projectRoot, target, measuredFile, judgedFile, date }) {
-  const { rules: catalogRules, problems } = loadBenchmarks();
+export function buildAudit({ gateName, projectRoot, target, measuredFile, judgedFile, date, catalogDir = CATALOG_DIR }) {
+  const { rules: catalogRules, problems } = loadBenchmarks(catalogDir);
   if (problems.length) throw new Error(`catalog problems:\n${problems.join('\n')}`);
-  const gate = findGate(gateName);
+  const gate = findGate(gateName, catalogDir);
   if (!gate) throw new Error(`no gate named ${gateName} in catalog/gates.json`);
   const rules = rulesForGate(gate, catalogRules);
   if (!rules.length) throw new Error(`gate ${gateName} has no rules yet, so it cannot give a verdict`);
@@ -79,7 +79,7 @@ export function buildAudit({ gateName, projectRoot, target, measuredFile, judged
     target: displayTarget,
     date,
     createdAt: new Date().toISOString(),
-    catalog: catalogVersion(),
+    catalog: catalogVersion(catalogDir),
     intent: readIntent(designDir.absolute, projectRoot),
     measurement: measured ? { exitCode: measured.exitCode, measuredAt: measured.measuredAt, tools: measured.tools, problems: measured.problems } : null,
     exceptions: parsedExceptions.entries.map(({ rule, scope, reason, approvedBy, expires }) => ({ rule, scope, reason, approvedBy, expires })),

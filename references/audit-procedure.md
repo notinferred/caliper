@@ -17,14 +17,16 @@ Below, `PLUGIN` is the plugin folder and `DATA` the plugin data folder, both giv
 1. **Resolve paths.**
    - Project root: the current working folder, unless the user named another.
    - Design folder: the folder named by `designDir` in `caliper.json` at the project root, if that file exists; otherwise `design/`. It may not exist yet; the gate still works.
-   - Target: the URL, HTML file or folder the user named. If none was named, ask which page to audit. If the page needs a development server that is not running, ask the user to start it, or start it yourself only with their agreement and stop it at the end.
+   - Target: for a gate that audits a page, the URL, HTML file or folder the user named. If none was named, ask which page to audit. If the page needs a development server that is not running, ask the user to start it, or start it yourself only with their agreement and stop it at the end. For a gate that audits files rather than a page (`intent-audit`), the gate's skill names the target; there is no page to ask for.
    - Working folder: create one for the findings files with `mktemp -d "${TMPDIR:-/tmp}/caliper.XXXXXX"` (a bare `mktemp -d` on macOS ignores `TMPDIR`, which a sandbox may require).
 2. **Read Intent.** Read `product.md`, `principles.md` and `voice.md` from the design folder if they exist. Use them as context for judged rules (for example, which action is primary). `scripts/audit.mjs` records which versions were read; if none exist it records "no intent on file", and the report says so.
 3. **Measure.** Run:
    ```
    node "PLUGIN/scripts/measure/run.mjs" --target "<target>" --gate <gate> --out "<work>/measured.json" --tools-dir "DATA/tools" --source "<project root>"
    ```
-   Exit 0 or 1: measured. Exit 2: some rules could not be measured; the message says why. A folder target is served on 127.0.0.1 for the run; if a sandbox refuses that (`listen EPERM`), use the HTML file itself or the URL of a server that is already running. If the tools are missing, tell the user the install command the message names (or offer to run it) and carry on: those rules stay `unknown`.
+   Exit 0 or 1: measured. Exit 2: some rules could not be measured; the message says why.
+   - Rules decided from the page open the target in a headless browser: a URL as given, an HTML file directly, and a folder served on 127.0.0.1 for the length of the run (its `index.html` is opened). If a sandbox refuses the server (`listen EPERM`), use the HTML file itself or the URL of a server that is already running. If the browser tools are missing, tell the user the install command the message names (or offer to run it) and carry on: those rules stay `unknown`.
+   - Rules decided from source files read the `--source` folder only. A gate whose measured rules are all of this kind (`intent-audit`) opens no browser and starts no server, so the browser tools are not needed and the target is only recorded in the audit.
 4. **Judge.** Take the gate's judged rules in id order, from `PLUGIN/references/benchmarks/<LAYER>.md`. For each, follow its steps exactly. When a step needs a screenshot, take it with:
    ```
    node "PLUGIN/scripts/measure/screenshot.mjs" --target "<target>" --out "<design folder>/audits/<gate>/screenshots/<name>.png" --width 1280 --tools-dir "DATA/tools"

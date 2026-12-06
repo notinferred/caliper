@@ -3,7 +3,7 @@
     {
       "id": "INT-1", "name": "research-synthesis", "layer": "INT", "phase": "Discover", "status": "v1",
       "trigger": "Raw interview notes, support tickets or session notes need turning into findings",
-      "input": "The raw material", "output": "Findings, each tied to the source quotes it rests on",
+      "input": "Interview or session notes, support tickets, survey comments", "output": "A findings file in design/research/, each finding tied to the verbatim quotes it rests on and where each came from, written after the user says yes",
       "warrant": { "basis": "requested", "detail": "Teams collect research notes and ask for them to be turned into findings they can act on." }
     },
     {
@@ -27,7 +27,7 @@
     {
       "id": "INT-5", "name": "intent-audit", "layer": "INT", "phase": "Verify", "status": "v1",
       "trigger": "Before design work starts on a new product or feature",
-      "input": "The three Intent files", "output": "Verdict on the Intent benchmark",
+      "input": "The three Intent files", "output": "Verdict on the Intent benchmark, saved under design/audits/intent-audit/",
       "warrant": { "basis": "requested", "detail": "People ask whether the product brief is complete enough to design from before they start." }
     },
     {
@@ -39,20 +39,20 @@
     {
       "id": "STR-1", "name": "information-architecture", "layer": "STR", "phase": "Define", "status": "v1",
       "trigger": "Sections, navigation or naming need designing or reworking",
-      "input": "A content list and design/product.md", "output": "A site or app map and a navigation model",
+      "input": "A content list, or the existing product's pages and menus, and design/product.md", "output": "design/structure/map.md: a site or app map with one home per item and a navigation model",
       "warrant": { "basis": "requested", "detail": "People ask how to organise and name the sections of a site or app." }
     },
     {
       "id": "STR-2", "name": "user-flows", "layer": "STR", "phase": "Define", "status": "v1",
       "trigger": "A task spans several screens",
-      "input": "The task and the map", "output": "A flow with entry point, steps, decisions and error paths",
+      "input": "The task, design/product.md and the map", "output": "One file per task in design/structure/flows/: entry points, steps, decisions, error paths, ways back and out, and the end",
       "warrant": { "basis": "requested", "detail": "People ask for the screens and steps of a task to be laid out before building them." }
     },
     {
       "id": "STR-3", "name": "structure-audit", "layer": "STR", "phase": "Verify", "status": "v1",
-      "trigger": "Navigation or a flow needs checking",
-      "input": "The map, the flows, or the running product", "output": "Verdict on the Structure benchmark",
-      "warrant": { "basis": "standard", "detail": "WCAG 2.2 sets requirements on page titles, headings, multiple ways to find pages and consistent navigation." }
+      "trigger": "A page's outline, navigation or wayfinding needs checking",
+      "input": "A rendered page; the home page and another page of the same site for the rules that compare pages; the map and flows as context", "output": "Verdict on the Structure benchmark",
+      "warrant": { "basis": "standard", "detail": "WCAG 2.2 sets requirements on page titles, headings and structure, reading order, bypassing repeated blocks, multiple ways to find pages, and consistent navigation and help." }
     },
     {
       "id": "STR-4", "name": "findability-test", "layer": "STR", "phase": "Discover", "status": "later",
@@ -69,19 +69,19 @@
     {
       "id": "INF-2", "name": "design-tokens", "layer": "INF", "phase": "Define", "status": "v1",
       "trigger": "Colours, type and spacing need a system",
-      "input": "The inventory and design/principles.md", "output": "A token set",
+      "input": "The inventory and design/principles.md", "output": "A proposed token set, written to the project's token file after the user says yes",
       "warrant": { "basis": "requested", "detail": "People ask for a consistent set of colour, type and spacing values." }
     },
     {
       "id": "INF-3", "name": "visual-layout", "layer": "INF", "phase": "Define", "status": "v1",
       "trigger": "A screen needs its hierarchy, grid and spacing decided",
-      "input": "An outline of the screen and the tokens", "output": "A layout spec or the edited screen",
+      "input": "An outline of the screen and the tokens", "output": "A layout spec for one screen in design/interface/layouts, written after the user says yes",
       "warrant": { "basis": "requested", "detail": "People ask for help laying out a screen." }
     },
     {
       "id": "INF-4", "name": "component-spec", "layer": "INF", "phase": "Define", "status": "v1",
       "trigger": "A component is new or used inconsistently",
-      "input": "The component and the inventory", "output": "Anatomy, variants, states and semantics of the component",
+      "input": "The component and the inventory", "output": "A spec of the component's anatomy, variants, states, semantics and token values in design/interface/components, written after the user says yes",
       "warrant": { "basis": "requested", "detail": "People ask for a component to be specified before it is built or rebuilt." }
     },
     {
@@ -93,19 +93,19 @@
     {
       "id": "ACT-1", "name": "state-design", "layer": "ACT", "phase": "Define", "status": "v1",
       "trigger": "A screen handles only the happy path",
-      "input": "The screen or component", "output": "Loading, empty, error, success and disabled states",
+      "input": "The screen or component", "output": "A state spec in design/interaction/states: loading, empty, error, success, partial and disabled states, what triggers each, and how people recover",
       "warrant": { "basis": "requested", "detail": "People ask what a screen should show while loading, when empty and when something goes wrong." }
     },
     {
       "id": "ACT-2", "name": "form-design", "layer": "ACT", "phase": "Define", "status": "v1",
       "trigger": "A form is being designed, or people abandon it",
-      "input": "The fields and their rules", "output": "Field order, validation timing and error recovery",
+      "input": "The fields and their rules", "output": "A form spec in design/interaction/forms: field order, labels, autocomplete purposes, validation timing, error display and recovery",
       "warrant": { "basis": "requested", "detail": "People ask for help designing forms and fixing ones that people give up on." }
     },
     {
       "id": "ACT-3", "name": "keyboard-and-focus", "layer": "ACT", "phase": "Define", "status": "v1",
       "trigger": "Anything interactive beyond plain links and buttons",
-      "input": "The component or flow", "output": "Tab order, focus movement and key bindings",
+      "input": "The component or flow", "output": "A keyboard and focus spec in design/interaction/keyboard: tab order, where focus moves on each event, and key bindings",
       "warrant": { "basis": "standard", "detail": "WCAG 2.2 requires keyboard operation, no keyboard traps, a meaningful focus order and visible focus." }
     },
     {

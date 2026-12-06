@@ -21,14 +21,26 @@ The design folder is `design/` at the project root. If the project already uses 
 | `voice.md` | Voice, tone and word list | `voice-and-tone` | Yes |
 | `decisions.md` | Dated design decisions, with reason and alternatives | Any skill, by appending | No; append only |
 | `exceptions.md` | Rules the owner accepts as failing, with reason and expiry | Proposed by a gate | Yes |
+| `research/` | Findings files, `<YYYY-MM-DD>-<topic>.md`, each finding tied to verbatim quotes | `research-synthesis` | Yes; never overwritten, a later synthesis adds a new file |
+| `structure/map.md` | The site or app map and navigation model | `information-architecture` | Yes |
+| `structure/flows/` | One flow per task, `<task>.md` | `user-flows` | Yes |
+| `interface/layouts/` | One layout spec per screen, `<screen>.md` | `visual-layout` | Yes |
+| `interface/components/` | One component spec per component, `<component>.md` | `component-spec` | Yes |
+| `interaction/states/` | One state spec per screen or component | `state-design` | Yes |
+| `interaction/forms/` | One form spec per form, `<form>.md` | `form-design` | Yes |
+| `interaction/keyboard/` | One keyboard and focus spec per component or flow | `keyboard-and-focus` | Yes |
 | `inventory/` | Tokens and components found in the code | `scripts/inventory.mjs` only | No; never hand-edited |
 | `audits/<gate>/` | Saved audits, one JSON and one Markdown report each, plus screenshots | Gates only, through `scripts/audit.mjs` | No; never hand-edited |
+
+The files under `structure/`, `interface/` and `interaction/` are the specs on file: what was decided for a page, a flow or a component before it was built. `release-audit` checks the built page against every spec on file for it (rule DEL-008), and `build-ui` reads them before changing the code they cover. Findings in `research/` are evidence for `product.md`, not specs.
 
 If the project already keeps this information elsewhere, such as a `DESIGN.md` or a tokens file, the shared file points to it ("Colours and spacing: see `src/styles/tokens.css`") and does not copy it, so there is one source.
 
 ## Approval rule
 
 Changes to `product.md`, `principles.md`, `voice.md` and `exceptions.md` are shown to the user as a proposal, and written only after the user says yes. Show the change as the exact text to add or replace. These files set the rules every later skill follows, so a silent change would change all later work.
+
+The findings in `research/` and the specs under `structure/`, `interface/` and `interaction/` follow the same rule: the owner skill shows the exact text and writes it only after the user says yes. Later skills and gates treat them as decided, so they should hold only what the user has agreed to.
 
 `decisions.md` is append-only: add a new entry at the end, never edit or delete an earlier one. The inventory and audits are produced by scripts, so the code and the checks stay their source.
 

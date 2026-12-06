@@ -4,7 +4,7 @@ import { rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { findDrift, benchmarkMarkdown, generatedFiles } from '../scripts/generate.mjs';
 import { loadBenchmarks } from '../scripts/lib/catalog.mjs';
-import { REPO, runScript } from './helpers.mjs';
+import { FIXTURES, REPO, runScript } from './helpers.mjs';
 
 test('generated files in the repository match the catalogs', () => {
   assert.deepEqual(findDrift(), []);
@@ -15,7 +15,7 @@ test('generation is deterministic', () => {
 });
 
 test('a benchmark file shows every rule with its full definition', () => {
-  const { catalogs } = loadBenchmarks();
+  const { catalogs } = loadBenchmarks(path.join(FIXTURES, 'catalog'));
   const { layer, catalog } = catalogs.find((entry) => entry.layer === 'INF');
   const markdown = benchmarkMarkdown(layer, catalog.rules);
   for (const rule of catalog.rules) {

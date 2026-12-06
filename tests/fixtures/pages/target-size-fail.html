@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Target size: failing</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; }
+  /* Planted defect: 16 by 16 px buttons 2 px apart, so they are too small and too close. */
+  .icons button { width: 16px; height: 16px; padding: 0; margin: 0 2px 0 0; }
+</style>
+</head>
+<body>
+  <div class="icons"><button type="button" id="edit" aria-label="Edit"></button><button type="button" id="remove" aria-label="Remove"></button></div>
+</body>
+</html>

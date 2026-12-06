@@ -37,7 +37,7 @@ Every rule names a real source, and states no number its source does not state. 
 Rules live in one catalog per layer, `catalog/benchmarks/<LAYER>.json` (`INT`, `STR`, `INF`, `ACT`, `CON`, `DEL`). The catalog is the single source; never edit `references/benchmarks/*.md` or the README tables by hand.
 
 1. Take the next unused number in the layer. Ids are never reused: to remove a rule, add `"retired": { "on": "YYYY-MM-DD", "reason": "…" }` and leave it in place.
-2. Write the rule. Every field is required except `applies_when`, `retired` and `source.note`:
+2. Write the rule. Every field is required except `not_applicable_when`, `retired` and `source.note`:
 
 ```json
 {
@@ -72,7 +72,7 @@ Rules live in one catalog per layer, `catalog/benchmarks/<LAYER>.json` (`INT`, `
 | `severity` | `veto` (must not ship; cannot be excepted), `major` (must be fixed or excepted before `SHIP`), `minor` (reported, never blocks) |
 | `quality` | `"accessibility"`, `"performance"` or `null` |
 | `source` | `{ "name", "clause", "url", "note"? }`. `clause` may be `""` when the source has none; `url` must be https |
-| `applies_when` | Optional. The only condition under which the rule may be `n/a`. Leave it out when the rule always applies |
+| `not_applicable_when` | Optional. The only condition under which the rule may be `n/a`, written as that condition ("The page has no form field."), never as the condition under which the rule applies. Leave it out when the rule always applies |
 
 3. Run `npm run generate`, then `npm run check`.
 
@@ -104,6 +104,8 @@ export async function run({ url, openPage }) {
   ];
 }
 ```
+
+A check that reports elements it finds itself, rather than through axe-core, names them with `evaluateWithSelector` from `scripts/measure/page-selector.mjs`, so every check writes selectors the same way.
 
 The runner validates what a check returns: a `fail` without valid evidence, or a missing result, becomes `unknown`. A check that throws or takes longer than 60 seconds leaves its rules `unknown`. Return `unknown` with a reason whenever the measurement cannot decide (axe-core's "incomplete" results, for example); never return `pass` for something not measured.
 

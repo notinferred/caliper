@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Main landmark: failing</title>
+<style>body { margin: 0; padding: 1rem; font: 16px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #ffffff; }</style>
+</head>
+<body>
+  <header><p>Acme Billing</p></header>
+  <nav aria-label="Main"><a href="invoices.html">Invoices</a></nav>
+  <!-- Planted defect: the main content sits in a plain div, so the page has no main landmark. -->
+  <div class="content"><h1>Invoices</h1><p>Every invoice sent this year.</p></div>
+</body>
+</html>

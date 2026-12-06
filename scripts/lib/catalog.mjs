@@ -10,7 +10,6 @@ import {
 
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const CATALOG_DIR = path.join(REPO_ROOT, 'catalog');
-export const BENCHMARK_DIR = path.join(CATALOG_DIR, 'benchmarks');
 
 export function readJson(file) {
   return JSON.parse(readFileSync(file, 'utf8'));
@@ -31,7 +30,7 @@ function unknownKeys(object, allowed) {
   return Object.keys(object).filter((key) => !allowed.includes(key));
 }
 
-const RULE_KEYS = ['id', 'statement', 'method', 'check', 'evidence', 'severity', 'quality', 'source', 'applies_when', 'retired'];
+const RULE_KEYS = ['id', 'statement', 'method', 'check', 'evidence', 'severity', 'quality', 'source', 'not_applicable_when', 'retired'];
 
 // Returns a list of problems; an empty list means the rule is valid.
 export function validateRule(rule, layer) {
@@ -83,7 +82,7 @@ export function validateRule(rule, layer) {
     if ('note' in source && !isText(source.note)) problem('source.note, when present, must be text');
   }
 
-  if ('applies_when' in rule && !isText(rule.applies_when)) problem('applies_when, when present, must be text');
+  if ('not_applicable_when' in rule && !isText(rule.not_applicable_when)) problem('not_applicable_when, when present, must be text');
   if ('retired' in rule) {
     const retired = rule.retired;
     if (!retired || !isValidIsoDate(retired.on) || !isText(retired.reason)) problem('retired must be { "on": "YYYY-MM-DD", "reason": "..." }');
@@ -91,18 +90,19 @@ export function validateRule(rule, layer) {
   return problems;
 }
 
-export function benchmarkFiles() {
-  if (!existsSync(BENCHMARK_DIR)) return [];
-  return readdirSync(BENCHMARK_DIR).filter((name) => name.endsWith('.json')).sort();
+export function benchmarkFiles(catalogDir = CATALOG_DIR) {
+  const benchmarkDir = path.join(catalogDir, 'benchmarks');
+  if (!existsSync(benchmarkDir)) return [];
+  return readdirSync(benchmarkDir).filter((name) => name.endsWith('.json')).sort();
 }
 
-// Loads every layer catalog; returns { catalogs, rules, problems }.
-export function loadBenchmarks() {
+// Loads every layer catalog; returns { catalogs, rules, problems }. Tests pass a fixture catalogDir.
+export function loadBenchmarks(catalogDir = CATALOG_DIR) {
   const catalogs = [];
   const problems = [];
-  for (const fileName of benchmarkFiles()) {
+  for (const fileName of benchmarkFiles(catalogDir)) {
     const layer = fileName.replace(/\.json$/, '');
-    const file = path.join(BENCHMARK_DIR, fileName);
+    const file = path.join(catalogDir, 'benchmarks', fileName);
     let catalog;
     try {
       catalog = readJson(file);
@@ -138,13 +138,13 @@ export function activeRules(rules) {
 }
 
 // A content hash of every catalog file, so an audit records exactly which rule text it used.
-export function catalogVersion() {
+export function catalogVersion(catalogDir = CATALOG_DIR) {
   const hash = createHash('sha256');
   for (const name of ['skills.json', 'gates.json']) {
-    const file = path.join(CATALOG_DIR, name);
+    const file = path.join(catalogDir, name);
     if (existsSync(file)) hash.update(name).update(readFileSync(file));
   }
-  for (const name of benchmarkFiles()) hash.update(name).update(readFileSync(path.join(BENCHMARK_DIR, name)));
+  for (const name of benchmarkFiles(catalogDir)) hash.update(name).update(readFileSync(path.join(catalogDir, 'benchmarks', name)));
   const manifest = readJson(path.join(REPO_ROOT, '.claude-plugin', 'plugin.json'));
   return { plugin: manifest.version, hash: `sha256:${hash.digest('hex').slice(0, 16)}` };
 }
@@ -197,8 +197,8 @@ export function loadSkillCatalog() {
   return { skills, problems };
 }
 
-export function loadGates() {
-  const file = path.join(CATALOG_DIR, 'gates.json');
+export function loadGates(catalogDir = CATALOG_DIR) {
+  const file = path.join(catalogDir, 'gates.json');
   const problems = [];
   let gates = [];
   try {
@@ -236,7 +236,7 @@ export function rulesForGate(gate, rules) {
   return activeRules(rules).filter((rule) => all || layers.includes(rule.id.slice(0, 3)) || (rule.quality && quality.includes(rule.quality)));
 }
 
-export function findGate(name) {
-  const { gates } = loadGates();
+export function findGate(name, catalogDir = CATALOG_DIR) {
+  const { gates } = loadGates(catalogDir);
   return gates.find((gate) => gate.name === name);
 }

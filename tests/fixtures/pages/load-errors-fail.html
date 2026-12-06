@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Load errors: failing</title>
+<!-- Planted defect 1: a stylesheet in the page's own folder that does not exist. -->
+<link rel="stylesheet" href="load-errors-missing-styles.css">
+</head>
+<body>
+  <h1>Settings</h1>
+  <p id="status">Loading…</p>
+  <script>
+    // Planted defect 2: a call to a function that was never defined, uncaught.
+    renderSettingsPanel();
+  </script>
+</body>
+</html>

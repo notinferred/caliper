@@ -1,6 +1,6 @@
 ---
 name: interface-audit
-description: "Use when someone asks to check, review or audit how a page or screen looks, including text contrast, layout on small screens, visual hierarchy, or whether its visual design is ready to ship; produces a verdict (SHIP, FIX, BLOCK or UNDECIDED) with measured and judged findings, saved under design/audits. Not for a check of keyboard use, forms and behaviour, use interaction-audit."
+description: "Use when someone asks to check, review or audit how a page or screen looks, including text contrast, layout on small screens, zoom and text spacing, colour use, visual hierarchy, use of the design tokens, or whether its visual design is ready to ship; produces a verdict (SHIP, FIX, BLOCK or UNDECIDED) with measured and judged findings, saved under design/audits. Not for a check of keyboard use, forms and behaviour, use interaction-audit; not for a list of the values the code uses, use design-inventory."
 ---
 
 The gate for the Interface layer: how a page looks at rest. It checks one target page against every Interface rule. A script measures what can be measured, such as contrast and reflow; you judge the rest, with evidence for every failure; the scripts then give one verdict from fixed rules. The result is saved, so it can be recomputed and compared later.
@@ -16,7 +16,7 @@ The gate for the Interface layer: how a page looks at rest. It checks one target
 
 1. Read `${CLAUDE_PLUGIN_ROOT}/references/audit-procedure.md` and follow it, with gate `interface-audit`, benchmark `${CLAUDE_PLUGIN_ROOT}/references/benchmarks/INF.md`, PLUGIN = `${CLAUDE_PLUGIN_ROOT}` and DATA = `${CLAUDE_PLUGIN_DATA}`.
 2. If the user did not name a page, ask which one. One audit covers one page; for several pages, run one audit each.
-3. For every judged rule that needs a screenshot, take it at 1280 CSS pixels wide unless the rule says otherwise, and look at it before deciding.
+3. For every judged rule that needs a screenshot, take it at 1280 CSS pixels wide unless the rule says otherwise, adding `--full-page` when the rule asks for the full page, and look at it before deciding. The token rules (INF-012, INF-013) read the project source, so pass the project root as `--source` even when the target is a URL.
 4. Report as the procedure says. Name the most important failure first in plain words (for example "the grey hint text is too faint to read"), then the details.
 
 ## References

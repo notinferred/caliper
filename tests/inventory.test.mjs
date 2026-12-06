@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { buildInventory, scanFile, componentFor } from '../scripts/inventory.mjs';
 import { FIXTURES, runScript, tempFolder } from './helpers.mjs';
@@ -57,4 +57,23 @@ test('inventory.mjs writes inventory.json and a README into the design folder, w
   assert.match(readFileSync(path.join(out, 'README.md'), 'utf8'), /Do not edit/);
   runScript('scripts/inventory.mjs', ['--source', projectDir, '--out', out]);
   assert.equal(readFileSync(path.join(out, 'inventory.json'), 'utf8'), first, 'a second run on unchanged code gives the same file');
+});
+
+test('a literal records the CSS property it sets, from declarations, style attributes and Tailwind spacing utilities', () => {
+  const css = scanFile('a.css', '.x { margin: 8px; box-shadow: 0 1px 2px #000 } @media (min-width: 768px) {');
+  assert.deepEqual(css.literals.map((literal) => `${literal.value}:${literal.property}`), ['#000:box-shadow', '8px:margin', '1px:box-shadow', '2px:box-shadow', '768px:null']);
+  const markup = scanFile('a.tsx', '<div className="md:px-[13px] -mt-[4px] w-[20px] gap-x-[3px]" style="padding: 2rem">');
+  assert.deepEqual(markup.literals.map((literal) => `${literal.value}:${literal.property}`), ['2rem:padding', '13px:padding', '4px:margin', '20px:null', '3px:gap']);
+});
+
+test('a var() fallback is not a literal, and minified files are not scanned', (t) => {
+  const { literals } = scanFile('a.css', '.x { color: var(--text, rgb(0 0 0)); padding: var(--space-2, 8px); }');
+  assert.deepEqual(literals, []);
+  const dir = tempFolder(t);
+  writeFileSync(path.join(dir, 'vendor.min.css'), '.a{color:#123456}');
+  writeFileSync(path.join(dir, 'app.css'), '@import "tailwindcss";\n.a { color: #654321; }');
+  const inventory = buildInventory(dir);
+  assert.deepEqual(inventory.literals.map((literal) => literal.value), ['#654321']);
+  assert.equal(inventory.tailwind, true);
+  assert.equal(buildInventory(projectDir).tailwind, true, 'a tailwind.config file counts');
 });

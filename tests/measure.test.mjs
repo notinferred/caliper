@@ -8,6 +8,8 @@ import { FIXTURES, REPO, runScript, tempFolder } from './helpers.mjs';
 
 const checks = await loadChecks();
 const pages = path.join(FIXTURES, 'pages');
+const sources = path.join(FIXTURES, 'source');
+const browserCheckNames = new Set(checks.filter((check) => check.needs === 'browser').map((check) => check.name));
 
 function measure(t, args) {
   const out = path.join(tempFolder(t), 'measured.json');
@@ -55,8 +57,9 @@ test('reflow reports the element that overflows, and allows a table that scrolls
 test('a folder target is served for the run, and the run ends', (t) => {
   const site = tempFolder(t);
   copyFileSync(path.join(pages, 'reflow-fail.html'), path.join(site, 'index.html'));
-  const run = measure(t, ['--target', site, '--gate', 'interface-audit']);
-  assert.equal(run.status, 1);
+  // With a source folder too, every measured rule of the gate can be decided, so the run exits 1, not 2.
+  const run = measure(t, ['--target', site, '--gate', 'interface-audit', '--source', path.join(sources, 'token-use-pass')]);
+  assert.equal(run.status, 1, run.findings.filter((finding) => finding.state === 'unknown').map((finding) => `${finding.rule}: ${finding.reason}`).join('; '));
   assert.match(run.findings.find((finding) => finding.rule === 'INF-002').evidence[0].url, /^http:\/\/127\.0\.0\.1:\d+\/$/);
 });
 
@@ -64,10 +67,11 @@ test('an unreachable page exits 2 and leaves every measured rule unknown', (t) =
   const run = measure(t, ['--target', 'http://127.0.0.1:9/', '--gate', 'interface-audit']);
   assert.equal(run.status, 2);
   assert.ok(run.findings.length > 0);
-  for (const finding of run.findings) {
-    assert.equal(finding.state, 'unknown');
-    assert.match(finding.reason, /unreachable/);
-  }
+  for (const finding of run.findings) assert.equal(finding.state, 'unknown');
+  // Only browser checks need the page; checks that read source files are unknown for their own reason.
+  const browserFindings = run.findings.filter((finding) => browserCheckNames.has(finding.check));
+  assert.ok(browserFindings.length > 0);
+  for (const finding of browserFindings) assert.match(finding.reason, /unreachable/);
 });
 
 test('a missing target file exits 2', (t) => {

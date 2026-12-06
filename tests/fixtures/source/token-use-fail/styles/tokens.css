@@ -1,0 +1,5 @@
+/* Failing fixture for token-use: the project defines tokens, but the files below bypass them. */
+:root {
+  --color-text: #1a1a1a;
+  --space-4: 1rem;
+}

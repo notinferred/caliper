@@ -72,10 +72,11 @@ async function measure({ target, rules, sourceDir, toolsDir }) {
       if (launched.browser) {
         tools = launched.versions;
         // One page for the whole run: in single-process mode Chromium supports only one browser context.
-        const page = await (await launched.browser.newContext()).newPage();
+        const browserContext = await launched.browser.newContext();
+        const page = await browserContext.newPage();
         const reachable = await checkReachable(page, opened.url);
         if (reachable !== true) problems.push(`page unreachable: ${reachable}`);
-        else findings.push(...(await runBrowserChecks(forBrowser, { page, axeSource: launched.axeSource }, opened.url)));
+        else findings.push(...(await runBrowserChecks(forBrowser, { browserContext, page, axeSource: launched.axeSource }, opened.url)));
       }
     } finally {
       await launched.browser?.close();
@@ -109,7 +110,8 @@ async function checkReachable(page, url) {
   }
 }
 
-async function runBrowserChecks(plan, { page, axeSource }, url) {
+async function runBrowserChecks(plan, { browserContext, page: firstPage, axeSource }, url) {
+  let page = firstPage;
   const findings = [];
   const byCheck = new Map();
   for (const { rule, check } of plan) {
@@ -122,28 +124,36 @@ async function runBrowserChecks(plan, { page, axeSource }, url) {
     await page.goto(url, { waitUntil: 'load', timeout: 30000 });
     return page;
   };
+  // A check that timed out may still be driving its page, so the checks after it get a new page.
+  const replacePage = async () => {
+    await page.close().catch(() => {});
+    page = await browserContext.newPage();
+  };
   for (const [check, rules] of byCheck) {
-    findings.push(...(await runChecked(check, rules, { url, openPage, axeSource, rules })));
+    findings.push(...(await runChecked(check, rules, { url, openPage, axeSource, rules }, { onTimeout: replacePage })));
   }
   return findings;
 }
 
 const CHECK_TIMEOUT_MS = 60000;
 
+class CheckTimeout extends Error {}
+
 function withTimeout(promise, milliseconds, message) {
   let timer;
   const timeout = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error(message)), milliseconds);
+    timer = setTimeout(() => reject(new CheckTimeout(message)), milliseconds);
   });
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }
 
 // Runs one check and keeps only well-formed findings for the rules it was asked about; anything else becomes unknown.
-async function runChecked(check, rules, context) {
+async function runChecked(check, rules, context, { onTimeout } = {}) {
   let results;
   try {
     results = await withTimeout(check.run(context), CHECK_TIMEOUT_MS, `no result within ${CHECK_TIMEOUT_MS / 1000} seconds`);
   } catch (error) {
+    if (error instanceof CheckTimeout) await onTimeout?.();
     return rules.map((rule) => unknown(rule, check.name, `check ${check.name} failed: ${error.message.split('\n')[0]}`));
   }
   return rules.map((rule) => {

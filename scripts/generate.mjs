@@ -55,7 +55,7 @@ export function benchmarkMarkdown(layer, rules) {
       `- **Severity:** ${rule.severity}`,
       `- **Quality:** ${rule.quality ?? 'none'}`,
       `- **Source:** ${sourceLink(rule.source)}${rule.source.note ? `. ${rule.source.note}` : ''}`,
-      `- **Applies:** ${rule.applies_when ? `always, except it is n/a when: ${rule.applies_when}` : 'always; this rule is never n/a'}`,
+      `- **Applies:** ${rule.not_applicable_when ? `always, except it is n/a when: ${rule.not_applicable_when}` : 'always; this rule is never n/a'}`,
     );
   }
   return `${lines.join('\n')}\n`;

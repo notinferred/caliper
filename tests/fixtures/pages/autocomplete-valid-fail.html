@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Autocomplete values: failing</title>
+</head>
+<body>
+  <form>
+    <p><label for="name">Full name</label> <input id="name" autocomplete="name"></p>
+    <!-- Planted defect: "e-mail" is not an autofill token, so the field's purpose cannot be determined. -->
+    <p><label for="email">Email</label> <input id="email" type="email" autocomplete="e-mail"></p>
+  </form>
+</body>
+</html>

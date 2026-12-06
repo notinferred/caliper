@@ -103,19 +103,19 @@ export function lintSkill(folder) {
   return { problems: problems.map(at), warnings };
 }
 
-export function skillFolders() {
-  if (!existsSync(SKILLS_DIR)) return [];
-  return readdirSync(SKILLS_DIR, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
+export function skillFolders(skillsDir = SKILLS_DIR) {
+  if (!existsSync(skillsDir)) return [];
+  return readdirSync(skillsDir, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
 }
 
 /**
  * Compares skill folders with the skill catalog. A v1 skill without a folder is an error unless allowMissing is set,
  * which is only for the build while skills are still being written.
  */
-export function skillCatalogProblems(catalogSkills, { allowMissing = false } = {}) {
+export function skillCatalogProblems(catalogSkills, { allowMissing = false, skillsDir = SKILLS_DIR } = {}) {
   const problems = [];
   const notes = [];
-  const folders = new Set(skillFolders());
+  const folders = new Set(skillFolders(skillsDir));
   const byName = new Map(catalogSkills.map((skill) => [skill.name, skill]));
   for (const folder of folders) {
     const entry = byName.get(folder);

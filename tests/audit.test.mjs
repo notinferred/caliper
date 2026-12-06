@@ -1,14 +1,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { decideRules, slugForTarget } from '../scripts/lib/audit.mjs';
 import { buildAudit } from '../scripts/audit.mjs';
 import { loadBenchmarks } from '../scripts/lib/catalog.mjs';
-import { runScript, tempFolder } from './helpers.mjs';
+import { FIXTURES, REPO, runScript, tempFolder } from './helpers.mjs';
 
-const { rules: catalogRules } = loadBenchmarks();
-const interfaceRules = catalogRules.filter((rule) => rule.id.startsWith('INF-'));
+// A fixture catalog (two measured major rules and one judged minor rule), so these tests do not depend on the real catalogs' size.
+const FIXTURE_CATALOG = path.join(FIXTURES, 'catalog');
+const { rules: interfaceRules } = loadBenchmarks(FIXTURE_CATALOG);
+
+// A copy of the scripts whose catalog is the fixture catalog, for running audit.mjs and verdict.mjs as commands.
+function scriptsWithFixtureCatalog(t) {
+  const root = tempFolder(t);
+  for (const folder of ['scripts', '.claude-plugin']) cpSync(path.join(REPO, folder), path.join(root, folder), { recursive: true });
+  cpSync(FIXTURE_CATALOG, path.join(root, 'catalog'), { recursive: true });
+  return root;
+}
 const contrastFail = {
   rule: 'INF-001', state: 'fail', method: 'measured', check: 'text-contrast', values: {},
   evidence: [{ kind: 'measurement', value: '2.32:1', threshold: '4.5:1', selector: '#save-hint', url: 'http://localhost:3000/' }],
@@ -60,7 +69,7 @@ test('an unjudged rule is unknown with the reason "not judged"', () => {
 
 test('an audit records rule states, catalog version, intent, exceptions and verdict', (t) => {
   const setup = project(t, { exceptions: ['| INF-001 | http://localhost:3000/* | Fixing next sprint | Owner | 2027-01-31 |'] });
-  const { audit, result } = buildAudit({ gateName: 'interface-audit', projectRoot: setup.root, measuredFile: setup.measuredPath, judgedFile: setup.judgedPath, date: '2026-12-06' });
+  const { audit, result } = buildAudit({ gateName: 'interface-audit', projectRoot: setup.root, measuredFile: setup.measuredPath, judgedFile: setup.judgedPath, date: '2026-12-06', catalogDir: FIXTURE_CATALOG });
   assert.equal(audit.format, 'caliper-audit/1');
   assert.equal(audit.target, 'http://localhost:3000/');
   assert.match(audit.catalog.hash, /^sha256:/);
@@ -73,33 +82,34 @@ test('an audit records rule states, catalog version, intent, exceptions and verd
 
 test('the audit refuses measured findings for a different target', (t) => {
   const setup = project(t);
-  assert.throws(() => buildAudit({ gateName: 'interface-audit', projectRoot: setup.root, target: 'http://localhost:3000/other', measuredFile: setup.measuredPath, date: '2026-12-06' }), /measured findings are for/);
+  assert.throws(() => buildAudit({ gateName: 'interface-audit', projectRoot: setup.root, target: 'http://localhost:3000/other', measuredFile: setup.measuredPath, date: '2026-12-06', catalogDir: FIXTURE_CATALOG }), /measured findings are for/);
 });
 
 test('a gate with no rules yet cannot give a verdict', (t) => {
   const setup = project(t);
-  assert.throws(() => buildAudit({ gateName: 'structure-audit', projectRoot: setup.root, target: setup.target, date: '2026-12-06' }), /no rules yet/);
+  assert.throws(() => buildAudit({ gateName: 'structure-audit', projectRoot: setup.root, target: setup.target, date: '2026-12-06', catalogDir: FIXTURE_CATALOG }), /no rules yet/);
 });
 
 test('audit.mjs writes the JSON and report, and verdict.mjs recomputes the same verdict', (t) => {
   const setup = project(t);
+  const scripts = { root: scriptsWithFixtureCatalog(t) };
   const args = ['--gate', 'interface-audit', '--project', setup.root, '--measured', setup.measuredPath, '--judged', setup.judgedPath, '--date', '2026-12-06'];
-  const dryRun = runScript('scripts/audit.mjs', [...args, '--dry-run']);
-  assert.equal(dryRun.status, 1);
+  const dryRun = runScript('scripts/audit.mjs', [...args, '--dry-run'], scripts);
+  assert.equal(dryRun.status, 1, dryRun.stderr);
   assert.match(dryRun.stdout, /Dry run: nothing written/);
 
-  const run = runScript('scripts/audit.mjs', args);
+  const run = runScript('scripts/audit.mjs', args, scripts);
   assert.equal(run.status, 1, run.stderr);
   assert.match(run.stdout, /^Verdict: FIX\nCoverage: 3 of 3 rules checked \(2 measured, 1 judged\); none unknown; intent: no intent on file\./);
   const folder = path.join(setup.root, 'design', 'audits', 'interface-audit');
   assert.deepEqual(readdirSync(folder).sort(), ['2026-12-06-localhost.json', '2026-12-06-localhost.md']);
   assert.match(readFileSync(path.join(folder, '2026-12-06-localhost.md'), 'utf8'), /\*\*Verdict: FIX\*\*/);
 
-  const second = runScript('scripts/audit.mjs', args);
+  const second = runScript('scripts/audit.mjs', args, scripts);
   assert.equal(second.status, 1);
   assert.ok(readdirSync(folder).includes('2026-12-06-localhost-2.json'), 'a second audit never overwrites the first');
 
-  const recomputed = runScript('scripts/verdict.mjs', [path.join(folder, '2026-12-06-localhost.json')]);
+  const recomputed = runScript('scripts/verdict.mjs', [path.join(folder, '2026-12-06-localhost.json')], scripts);
   assert.equal(recomputed.status, 1);
   assert.match(recomputed.stdout, /^Verdict: FIX/);
 });

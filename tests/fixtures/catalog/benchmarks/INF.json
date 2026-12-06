@@ -1,0 +1,37 @@
+{
+  "layer": "INF",
+  "title": "Interface",
+  "rules": [
+    {
+      "id": "INF-001",
+      "statement": "All visible text has enough contrast with its background.",
+      "method": "measured",
+      "check": { "name": "text-contrast", "threshold": "Fixture rule for the audit tests: a measured major rule." },
+      "evidence": { "kinds": ["measurement"], "description": "Selector, measured ratio and required ratio." },
+      "severity": "major",
+      "quality": "accessibility",
+      "source": { "name": "WCAG 2.2", "clause": "Success Criterion 1.4.3 Contrast (Minimum), Level AA", "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum" }
+    },
+    {
+      "id": "INF-002",
+      "statement": "At a viewport 320 CSS pixels wide the page does not scroll sideways.",
+      "method": "measured",
+      "check": { "name": "reflow", "threshold": "Fixture rule for the audit tests: a second measured major rule." },
+      "evidence": { "kinds": ["measurement"], "description": "Selector and how far it extends." },
+      "severity": "major",
+      "quality": "accessibility",
+      "source": { "name": "WCAG 2.2", "clause": "Success Criterion 1.4.10 Reflow, Level AA", "url": "https://www.w3.org/TR/WCAG22/#reflow" }
+    },
+    {
+      "id": "INF-003",
+      "statement": "The most visually prominent element on the page is its main heading or its primary action.",
+      "method": "judged",
+      "check": { "steps": ["Fixture rule for the audit tests: a judged minor rule.", "Pass when the main heading draws the eye first; fail otherwise."] },
+      "evidence": { "kinds": ["screenshot", "selector"], "description": "The screenshot region of the element that draws the eye first." },
+      "severity": "minor",
+      "quality": null,
+      "source": { "name": "caliper, judged convention", "clause": "", "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/" },
+      "not_applicable_when": "The page shows a single message with nothing else to rank."
+    }
+  ]
+}

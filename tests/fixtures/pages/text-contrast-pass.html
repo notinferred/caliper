@@ -7,11 +7,14 @@
 <style>
   body { margin: 0; padding: 1rem; font: 16px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #ffffff; }
   .muted { color: #595959; }
+  /* White text over a dark gradient: axe-core cannot decide it, and every pixel behind the text gives more than 4.5:1. */
+  .hero { padding: 1rem; color: #ffffff; background: linear-gradient(90deg, #0b2545, #13315c); }
   .button { display: inline-block; padding: 0.5rem 1rem; color: #ffffff; background: #1f5fbf; text-decoration: none; }
 </style>
 </head>
 <body>
   <h1>Account settings</h1>
+  <p class="hero" id="hero">Your plan renews on 1 March.</p>
   <p>Change how your account looks and who can see it.</p>
   <p class="muted">Last saved two minutes ago.</p>
   <a class="button" href="#save">Save changes</a>
