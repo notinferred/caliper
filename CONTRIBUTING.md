@@ -60,7 +60,7 @@ The description decides when Claude loads the skill, so write the triggers as pe
 
 ## Paths in skills
 
-Claude Code replaces `${CLAUDE_PLUGIN_ROOT}` with the plugin's folder inside `SKILL.md` and command files, not inside reference files and not in the Bash tool's environment. Write plugin paths in full in `SKILL.md`, and wrap them in double quotes inside a shell command (`node "${CLAUDE_PLUGIN_ROOT}/protocol/setup/scripts/setup.mjs" …`). Never write state into the plugin folder; it is replaced on every update. Files the skills write go in the user's project, as `protocol/references/shared-files.md` describes, and owner-approved files are written only after the user says yes.
+Claude Code replaces `${CLAUDE_PLUGIN_ROOT}` with the plugin's folder inside `SKILL.md` and command files, not inside reference files and not in the Bash tool's environment. Write plugin paths in full in `SKILL.md`, and wrap them in double quotes inside a shell command (`cp "${CLAUDE_PLUGIN_ROOT}/protocol/templates/product.md" …`). Never write state into the plugin folder; it is replaced on every update. Files the skills write go in the user's project, as `protocol/references/shared-files.md` describes, and owner-approved files are written only after the user says yes.
 
 ## What `npm run check` enforces
 

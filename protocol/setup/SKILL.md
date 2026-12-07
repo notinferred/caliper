@@ -18,9 +18,7 @@ Creates the shared design folder that every other caliper skill reads and writes
 2. If that folder exists, look inside. If it holds caliper files (any file or folder that `shared-files.md` lists), it is caliper's: plan to add only what is missing. If it holds anything else, it belongs to something else: ask the user for another folder name, suggesting `docs/design`, and plan to record it in `caliper.json` as `{ "designDir": "<folder>" }`.
 3. Look for design sources the project already has, without opening large files: a `DESIGN.md` or style guide, token files (`tokens.json`, `*.tokens.json`, `tokens.css`, `_variables.scss`), a Tailwind config or a CSS `@theme` block, and a Storybook folder.
 4. Show the plan in one short list: the folder, each file to create, each file already present (left untouched), the existing sources to point to, and `caliper.json` if needed. Ask for a yes. Change nothing before it.
-5. On yes, create the missing files. The script copies only templates that are not there yet, and writes `caliper.json` when the folder is not `design/`:
-   `node "${CLAUDE_PLUGIN_ROOT}/protocol/setup/scripts/setup.mjs" --project "<project root>" --design-dir "<design folder>"`
-   Then list the existing sources under "Existing design sources" in `product.md`, as links with one line each on what they hold.
+5. On yes, create the missing files yourself. For each file under `${CLAUDE_PLUGIN_ROOT}/protocol/templates/`, sub-folders included, look at the same relative path inside the design folder: if nothing is there, copy the template to it; if a file is there, leave it exactly as it is. When the design folder is not `design/` and the project has no `caliper.json`, write one at the project root holding `{ "designDir": "<folder>" }`. Then list the existing sources under "Existing design sources" in `product.md`, as links with one line each on what they hold.
 6. Report what was created, what was left untouched and what was pointed to. Say that the owner fills in `product.md` by hand next. Do not commit; the user decides when.
 
 ## References

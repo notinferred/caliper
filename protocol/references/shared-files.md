@@ -10,7 +10,7 @@ The design folder is `design/` at the project root. If the project already uses 
 { "designDir": "docs/product-design" }
 ```
 
-`caliper.json` is caliper's settings file in a user's project, and it holds only this one field. Every skill and script looks for it first and falls back to `design/`. The path is relative to the project root and must stay inside the project.
+`caliper.json` is caliper's settings file in a user's project, and it holds only this one field. Every skill looks for it first and falls back to `design/`. The path is relative to the project root and must stay inside the project.
 
 ## The files
 
