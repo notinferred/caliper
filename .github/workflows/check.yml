@@ -1,4 +1,4 @@
-# Runs the same automated checks as `npm run check` locally. Scripted only: no model calls, no secrets.
+# Runs the same check as `npm run check` locally. Scripted only: no model calls, no secrets, no dependencies to install.
 name: check
 
 on:
@@ -12,20 +12,10 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: npm
-      - run: npm ci
-      - name: Cache Chromium
-        uses: actions/cache@v6
-        with:
-          path: .tools/browsers
-          key: chromium-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      # Installs into .tools/browsers, where the checks look, as on a local machine.
-      - name: Install Chromium and the libraries it needs
-        run: npm run tools:install -- --with-deps
       - run: npm run check

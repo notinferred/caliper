@@ -1,132 +1,227 @@
 #!/usr/bin/env node
-// Runs every automated check: catalogs, skills, generated files, check registry, then the test suite. No model calls.
-import { parseArgs } from 'node:util';
-import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+// Checks that the library's layout, skill files, commands and manifest agree with each other. No model, no network.
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { REPO_ROOT, loadBenchmarks, loadSkillCatalog, loadGates, activeRules } from './lib/catalog.mjs';
-import { lintSkill, skillFolders, skillCatalogProblems, SKILLS_DIR } from './lib/skills.mjs';
-import { findDrift } from './generate.mjs';
-import { loadChecks } from './measure/run.mjs';
-import { EXIT } from './lib/vocabulary.mjs';
-import { isMainModule } from './lib/cli.mjs';
-import { checkWcagCoverage } from './wcag-coverage.mjs';
+import { fileURLToPath } from 'node:url';
 
-const HELP = `Usage: node scripts/check.mjs [--allow-missing] [--skip-tests]
+export const DISCIPLINES = ['product', 'design', 'architecture', 'engineering', 'writing', 'operations', 'moments'];
+// Only Design's phases are decided; a discipline's phases are added here when it is built.
+export const PHASES = { design: ['understand', 'specify', 'produce', 'evaluate'] };
+export const PROTOCOL = 'protocol';
+const DISCIPLINE_LABELS = ['Product', 'Design', 'Architecture', 'Engineering', 'Writing', 'Operations', 'Moments'];
+const SKIPPED_FOLDERS = new Set(['.git', 'node_modules', 'tests']);
+const PLUGIN_PATH = /\$\{CLAUDE_PLUGIN_ROOT\}\/([^\s`"')]+)/g;
 
-Runs every automated check of the repository, then the test suite (npm test).
-
-  --allow-missing  Allow v1 skills in catalog/skills.json that have no folder yet (only while the build is in progress)
-  --skip-tests     Run the static checks only
-  --help           Show this help
-
-Exit codes: 0 all checks passed; 1 at least one failed; 2 a check could not run.`;
-
-const FIXTURE_PAGES = path.join(REPO_ROOT, 'tests', 'fixtures', 'pages');
-const FIXTURE_SOURCES = path.join(REPO_ROOT, 'tests', 'fixtures', 'source');
-
-export async function checkRegistryProblems(rules) {
-  const problems = [];
-  const checks = await loadChecks();
-  const measured = activeRules(rules).filter((rule) => rule.method === 'measured');
-  for (const check of checks) {
-    const at = `scripts/measure/checks/${check.file}`;
-    if (typeof check.name !== 'string' || `${check.name}.mjs` !== check.file) problems.push(`${at}: must export name equal to its file name`);
-    if (!Array.isArray(check.rules) || !check.rules.length) problems.push(`${at}: must export rules, the ids it decides`);
-    if (!['browser', 'source'].includes(check.needs)) problems.push(`${at}: must export needs, "browser" or "source"`);
-    if (typeof check.run !== 'function') problems.push(`${at}: must export an async run function`);
-    for (const id of check.rules ?? []) {
-      const rule = measured.find((candidate) => candidate.id === id);
-      if (!rule) problems.push(`${at}: decides ${id}, which is not an active measured rule`);
-      else if (rule.check.name !== check.name) problems.push(`${at}: decides ${id}, but ${id}'s check.name is ${rule.check.name}`);
-    }
-    const fixtures = check.needs === 'source'
-      ? [path.join(FIXTURE_SOURCES, `${check.name}-pass`), path.join(FIXTURE_SOURCES, `${check.name}-fail`)]
-      : [path.join(FIXTURE_PAGES, `${check.name}-pass.html`), path.join(FIXTURE_PAGES, `${check.name}-fail.html`)];
-    for (const fixture of fixtures) if (!existsSync(fixture)) problems.push(`${at}: fixture ${path.relative(REPO_ROOT, fixture)} is missing`);
+export function parseFrontmatter(text) {
+  const match = /^---\n([\s\S]*?)\n---\n/.exec(text);
+  if (!match) return null;
+  const fields = {};
+  for (const line of match[1].split('\n')) {
+    const pair = /^([a-z-]+):\s*(.*)$/.exec(line);
+    if (!pair) continue;
+    let value = pair[2].trim();
+    if (value.startsWith('"') && value.endsWith('"')) value = value.slice(1, -1).replace(/\\"/g, '"');
+    fields[pair[1]] = value;
   }
-  for (const rule of measured) {
-    if (!checks.some((check) => check.name === rule.check.name && check.rules?.includes(rule.id))) {
-      problems.push(`${rule.id} is measured by "${rule.check.name}", but no module in scripts/measure/checks/ decides it`);
+  return fields;
+}
+
+/** Every SKILL.md under the root, as { file, folder, name } with paths relative to the root. */
+export function findSkills(root) {
+  const skills = [];
+  const walk = (relative) => {
+    for (const entry of readdirSync(path.join(root, relative), { withFileTypes: true })) {
+      const next = relative ? `${relative}/${entry.name}` : entry.name;
+      if (entry.isDirectory() && !SKIPPED_FOLDERS.has(entry.name)) walk(next);
+      else if (entry.name === 'SKILL.md') skills.push({ file: next, folder: relative, name: path.posix.basename(relative) });
     }
+  };
+  walk('');
+  return skills.sort((a, b) => a.file.localeCompare(b.file));
+}
+
+/** The skill's location: { discipline, phase } for a phase folder, { protocol: true } for protocol/, or null. */
+export function skillLocation(folder) {
+  const parts = folder.split('/');
+  if (parts.length === 2 && parts[0] === PROTOCOL) return { protocol: true };
+  if (parts.length === 3 && (PHASES[parts[0]] ?? []).includes(parts[1])) return { discipline: parts[0], phase: parts[1] };
+  return null;
+}
+
+export function checkLocations(skills) {
+  return skills
+    .filter((skill) => !skillLocation(skill.folder))
+    .map((skill) => `${skill.file}: a skill must sit in <discipline>/<phase>/<skill>/ (phases: ${JSON.stringify(PHASES)}) or in ${PROTOCOL}/<skill>/`);
+}
+
+/**
+ * Checks the description pattern "Use when ...; produces .... Not for ..., use <skill>."
+ * A "Not for" clause may instead point at a discipline or a phase, for a near-miss no built skill covers.
+ */
+export function checkDescription(description, skillNames) {
+  const problems = [];
+  if (!description.startsWith('Use when ')) problems.push('description must start with "Use when "');
+  if (!description.includes('; produces ')) problems.push('description must say "; produces " after the triggers');
+  const notFor = description.indexOf('. Not for ');
+  if (notFor === -1) {
+    problems.push('description must have a ". Not for ..." sentence naming the closest near-miss');
+  } else {
+    const allPhases = Object.values(PHASES).flat();
+    const clauses = description.slice(notFor + 2).split(/;\s*(?=not for )/i);
+    for (const clause of clauses) {
+      const pointsAtSkill = /, use [a-z0-9-]+\.?$/.test(clause.trim());
+      const pointsElsewhere = DISCIPLINE_LABELS.some((label) => clause.includes(label)) || allPhases.some((phase) => clause.includes(`${phase} phase`));
+      if (!pointsAtSkill && !pointsElsewhere) problems.push(`"${clause.trim()}" must end with ", use <skill>" or name the discipline or phase that owns it`);
+    }
+  }
+  for (const [, name] of description.matchAll(/, use ([a-z0-9]+(?:-[a-z0-9]+)*)/g)) {
+    if (!skillNames.has(name)) problems.push(`description names "${name}", which is not a skill`);
   }
   return problems;
 }
 
-function gateSkillProblems(skills, gates) {
+export function checkSkillFile(root, skill, skillNames) {
+  const text = readFileSync(path.join(root, skill.file), 'utf8');
+  const fields = parseFrontmatter(text);
+  if (!fields) return [`${skill.file}: no frontmatter block`];
   const problems = [];
-  const gateNames = new Set(gates.map((gate) => gate.name));
-  for (const skill of skills.filter((entry) => entry.name.endsWith('-audit'))) {
-    if (!gateNames.has(skill.name)) problems.push(`catalog/skills.json lists gate ${skill.name}, but catalog/gates.json does not define it`);
+  if (!fields.name) problems.push('no name in frontmatter');
+  else if (fields.name !== skill.name) problems.push(`name "${fields.name}" must equal its folder "${skill.name}"`);
+  if (!fields.description) problems.push('no description in frontmatter');
+  else problems.push(...checkDescription(fields.description, skillNames));
+  return problems.map((problem) => `${skill.file}: ${problem}`);
+}
+
+/** Files a Markdown file points at: ${CLAUDE_PLUGIN_ROOT}/... paths, and references/... paths relative to its own folder. */
+export function referencedFiles(text) {
+  const fromRoot = [...text.matchAll(PLUGIN_PATH)].map((match) => match[1].replace(/[.,;:]+$/, ''));
+  const local = [...text.matchAll(/`(references\/[^`\s]+)`/g)].map((match) => match[1]);
+  return { fromRoot, local };
+}
+
+export function checkReferences(root, file) {
+  const { fromRoot, local } = referencedFiles(readFileSync(path.join(root, file), 'utf8'));
+  const missing = [
+    ...fromRoot.filter((target) => !existsSync(path.join(root, target))),
+    ...local.filter((target) => !existsSync(path.join(root, path.dirname(file), target))),
+  ];
+  return missing.map((target) => `${file}: points at ${target}, which does not exist`);
+}
+
+function markdownFiles(root, folder) {
+  const files = [];
+  for (const entry of readdirSync(path.join(root, folder), { withFileTypes: true })) {
+    const next = `${folder}/${entry.name}`;
+    if (entry.isDirectory()) files.push(...markdownFiles(root, next));
+    else if (entry.name.endsWith('.md')) files.push(next);
   }
-  for (const gate of gates) {
-    if (!skills.some((skill) => skill.name === gate.name)) problems.push(`catalog/gates.json defines ${gate.name}, but catalog/skills.json has no skill of that name`);
+  return files;
+}
+
+/** Rows of every Markdown table in the text whose header starts with the given column, as arrays of trimmed cells. */
+export function tableRows(text, firstColumn) {
+  const rows = [];
+  let inTable = false;
+  for (const line of text.split('\n')) {
+    if (!line.startsWith('|')) {
+      inTable = false;
+      continue;
+    }
+    const cells = line.split('|').slice(1, -1).map((cell) => cell.trim());
+    if (cells[0] === firstColumn) inTable = true;
+    else if (inTable && !/^-+$/.test(cells[0])) rows.push(cells);
+  }
+  return rows;
+}
+
+export function checkDesignCommand(text, skills) {
+  const problems = [];
+  const listed = tableRows(text, 'Phase').map(([phase, skill]) => `${phase}/${skill}`);
+  const expected = skills.filter((skill) => skillLocation(skill.folder)?.discipline === 'design').map((skill) => `${skillLocation(skill.folder).phase}/${skill.name}`);
+  for (const entry of listed) if (!expected.includes(entry)) problems.push(`commands/design.md routes to ${entry}, which is not a skill in design/`);
+  for (const entry of expected) if (!listed.includes(entry)) problems.push(`commands/design.md leaves out ${entry}`);
+  return problems;
+}
+
+export function checkAutoCommand(text, skills) {
+  const problems = [];
+  const rows = tableRows(text, 'Folder');
+  const built = new Set(skills.map((skill) => skillLocation(skill.folder)?.discipline).filter(Boolean));
+  const listed = rows.map(([folder]) => folder);
+  for (const folder of listed) if (!DISCIPLINES.includes(folder)) problems.push(`commands/auto.md lists "${folder}", which is not a discipline folder`);
+  for (const folder of DISCIPLINES) if (!listed.includes(folder)) problems.push(`commands/auto.md leaves out ${folder}`);
+  for (const [folder, , status] of rows) {
+    if (!DISCIPLINES.includes(folder)) continue;
+    const hasSkills = built.has(folder);
+    // A discipline with skills may be a skeleton or fully built; the check can tell only whether skills exist.
+    const allowed = hasSkills ? ['skeleton', 'built'] : ['not built'];
+    if (!allowed.includes(status)) problems.push(`commands/auto.md marks ${folder} "${status}"; it ${hasSkills ? 'has skills, so it is "skeleton" or "built"' : 'has no skills, so it is "not built"'}`);
   }
   return problems;
 }
 
-async function staticChecks({ allowMissing }) {
-  const results = [];
-  const record = (name, problems, notes = []) => results.push({ name, problems, notes });
-
-  const benchmarks = loadBenchmarks();
-  record(`Benchmark catalogs (${benchmarks.rules.length} rules)`, benchmarks.problems);
-  const skills = loadSkillCatalog();
-  record(`Skill catalog (${skills.skills.length} skills)`, skills.problems);
-  const gates = loadGates();
-  record(`Gates (${gates.gates.length})`, [...gates.problems, ...gateSkillProblems(skills.skills, gates.gates)]);
-
-  const folders = skillFolders();
-  const lint = folders.map((folder) => lintSkill(path.join(SKILLS_DIR, folder)));
-  const coverage = skillCatalogProblems(skills.skills, { allowMissing });
-  record(`Skill files (${folders.length})`, [...lint.flatMap((entry) => entry.problems), ...coverage.problems], [...lint.flatMap((entry) => entry.warnings), ...coverage.notes]);
-
-  try {
-    record('Measuring check registry', await checkRegistryProblems(benchmarks.rules));
-  } catch (error) {
-    record('Measuring check registry', [`could not load the checks: ${error.message}`]);
-  }
-  const wcag = checkWcagCoverage({ allowMissing });
-  record('WCAG 2.2 A/AA coverage', wcag.problems, wcag.notes);
-  try {
-    record('Generated files match catalogs', findDrift().map((file) => `${file} is out of date; run npm run generate`));
-  } catch (error) {
-    record('Generated files match catalogs', [`could not generate: ${error.message}`]);
-  }
-  return results;
+export function checkSkillMentions(file, text, skillNames) {
+  return [...text.matchAll(/caliper:([a-z0-9]+(?:-[a-z0-9]+)*)/g)]
+    .map((match) => match[1])
+    .filter((name) => !skillNames.has(name))
+    .map((name) => `${file}: names caliper:${name}, which is not a skill`);
 }
 
-async function main() {
-  let values;
-  try {
-    ({ values } = parseArgs({ options: { 'allow-missing': { type: 'boolean' }, 'skip-tests': { type: 'boolean' }, help: { type: 'boolean' } } }));
-  } catch (error) {
-    console.error(`${error.message}\n\n${HELP}`);
-    return EXIT.COULD_NOT_RUN;
-  }
-  if (values.help) {
-    console.log(HELP);
-    return EXIT.OK;
-  }
-
-  const results = await staticChecks({ allowMissing: values['allow-missing'] });
-  let failed = false;
-  for (const { name, problems, notes } of results) {
-    console.log(`${problems.length ? 'FAIL' : 'ok  '} ${name}`);
-    for (const problem of problems) console.log(`     - ${problem}`);
-    for (const note of notes) console.log(`     note: ${note}`);
-    failed ||= problems.length > 0;
-  }
-  if (!values['skip-tests']) {
-    console.log('\nTests (npm test):');
-    const test = spawnSync('npm', ['test', '--silent'], { cwd: REPO_ROOT, stdio: 'inherit', shell: process.platform === 'win32' });
-    if (test.status !== 0) failed = true;
-    console.log(`${test.status === 0 ? 'ok  ' : 'FAIL'} Tests`);
-  }
-  console.log(failed ? '\nChecks failed.' : '\nAll checks passed.');
-  return failed ? EXIT.FAILURES : EXIT.OK;
+export function checkReadmes(root) {
+  return DISCIPLINES
+    .filter((folder) => !existsSync(path.join(root, folder, 'README.md')))
+    .map((folder) => `${folder}/README.md is missing: every discipline folder needs one`);
 }
 
-if (isMainModule(import.meta.url)) {
-  process.exitCode = await main();
+/** The manifest must list exactly the phase folders that hold skills, plus protocol/. */
+export function checkManifest(manifest, skills) {
+  const normalise = (entry) => `./${entry.replace(/^\.\//, '').replace(/\/$/, '')}/`;
+  const listed = [manifest.skills ?? []].flat().map(normalise).sort();
+  const expected = [...new Set(skills.map((skill) => {
+    const where = skillLocation(skill.folder);
+    if (!where) return null;
+    return where.protocol ? `./${PROTOCOL}/` : `./${where.discipline}/${where.phase}/`;
+  }).filter(Boolean))].sort();
+  const problems = [];
+  for (const entry of listed) if (!expected.includes(entry)) problems.push(`plugin.json lists ${entry} under skills, but it holds no skill`);
+  for (const entry of expected) if (!listed.includes(entry)) problems.push(`plugin.json does not list ${entry} under skills, so its skills would not load`);
+  return problems;
+}
+
+export function runChecks(root) {
+  const skills = findSkills(root);
+  const skillNames = new Set(skills.map((skill) => skill.name));
+  const problems = [...checkLocations(skills), ...checkReadmes(root)];
+  for (const skill of skills) {
+    problems.push(...checkSkillFile(root, skill, skillNames));
+    for (const file of markdownFiles(root, skill.folder)) problems.push(...checkReferences(root, file));
+  }
+  const seen = new Map();
+  for (const skill of skills) {
+    if (seen.has(skill.name)) problems.push(`${skill.file}: the name "${skill.name}" is also used by ${seen.get(skill.name)}`);
+    seen.set(skill.name, skill.file);
+  }
+  for (const command of ['design', 'auto']) {
+    const file = `commands/${command}.md`;
+    if (!existsSync(path.join(root, file))) {
+      problems.push(`${file} is missing`);
+      continue;
+    }
+    const text = readFileSync(path.join(root, file), 'utf8');
+    problems.push(...checkReferences(root, file), ...checkSkillMentions(file, text, skillNames));
+    problems.push(...(command === 'design' ? checkDesignCommand(text, skills) : checkAutoCommand(text, skills)));
+  }
+  const manifestFile = path.join(root, '.claude-plugin', 'plugin.json');
+  if (!existsSync(manifestFile)) problems.push('.claude-plugin/plugin.json is missing');
+  else problems.push(...checkManifest(JSON.parse(readFileSync(manifestFile, 'utf8')), skills));
+  return { skills, problems };
+}
+
+const isMain = process.argv[1] && statSync(process.argv[1]).isFile() && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const { skills, problems } = runChecks(root);
+  for (const problem of problems) console.error(`✗ ${problem}`);
+  console.log(problems.length ? `${problems.length} problem(s) in ${skills.length} skills.` : `✓ ${skills.length} skills, both commands, the manifest and the discipline folders agree.`);
+  process.exitCode = problems.length ? 1 : 0;
 }

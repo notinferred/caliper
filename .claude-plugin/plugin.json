@@ -1,10 +1,21 @@
 {
   "name": "caliper",
   "version": "0.1.0",
-  "description": "UI/UX design skills with audit gates that measure what a script can measure and require evidence for everything else",
+  "description": "Skills for making software products, organised by discipline; the Design discipline is built first",
   "author": {
     "name": "Dan"
   },
   "license": "Apache-2.0",
-  "keywords": ["design", "ui", "ux", "accessibility", "audit", "wcag"]
+  "keywords": [
+    "design",
+    "ux",
+    "product",
+    "skills"
+  ],
+  "skills": [
+    "./design/understand/",
+    "./design/produce/",
+    "./design/evaluate/",
+    "./protocol/"
+  ]
 }

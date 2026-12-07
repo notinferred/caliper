@@ -1,8 +1,6 @@
-# Dependencies and the local browser for the measuring checks
 node_modules/
-.tools/
 
-# Eval results: every run writes a timestamped folder of local records here
+# Local records from the evals of the superseded design (tag v0.1-web-audit); delete when no longer wanted
 evals/results/
 
 # Operating system files

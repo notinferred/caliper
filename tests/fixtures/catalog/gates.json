@@ -1,6 +1,0 @@
-{
-  "gates": [
-    { "name": "interface-audit", "description": "Every Interface rule of the fixture catalog.", "select": { "layers": ["INF"] } },
-    { "name": "structure-audit", "description": "A gate whose layer has no rules in the fixture catalog.", "select": { "layers": ["STR"] } }
-  ]
-}

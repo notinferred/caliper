@@ -1,0 +1,54 @@
+# Design
+
+Design (DIS-02 in [`TAXONOMY.md`](../TAXONOMY.md)) decides how people experience and use the product: what they perceive and do at each point, and how the interface responds. It covers any interface a person operates directly: screens, voice, command lines, kiosks, printed forms, physical controls.
+
+It does not decide which users and problems to serve or which needs come first (Product), the code that renders the interface (Engineering), help and reference content people read to learn (Writing), or interfaces called by code, such as APIs (Architecture). The taxonomy's border rules say where each of those lines falls.
+
+Design reads the product brief before it produces anything. Until the Product discipline exists, the owner fills in that brief by hand, from [`protocol/templates/product.md`](../protocol/templates/product.md).
+
+## Phases
+
+Design has four phases, taken from the four design activities of ISO 9241-210 (clauses 7.2 to 7.5). The standard calls them iterative: work moves back and forth between them, and a phase can be entered at any point.
+
+| Phase | Folder | What it does | Skills |
+|---|---|---|---|
+| Understand the context of use | `understand/` | Learns who uses the product, for what tasks, with what equipment and where | `research-synthesis` |
+| Specify the user requirements | `specify/` | States what the interface must let people do | none yet |
+| Produce design solutions | `produce/` | Makes the design: structure, flows, layout, components, states, forms, keyboard behaviour, tokens, principles, voice and interface words | `information-architecture`, `user-flows`, `visual-layout`, `component-spec`, `state-design`, `form-design`, `keyboard-and-focus`, `design-tokens`, `design-principles`, `voice-and-tone`, `ux-writing` |
+| Evaluate the design | `evaluate/` | Judges whether the design works for the people who use it | `design-audit` (the gate) |
+
+Each phase answers for one principle of the proposed framework: understand for Fit, specify for Achievable, produce for Clear, evaluate for Evidenced. Today only produce has skills that serve its principle, and they were written for web pages. Understand's one skill does a different job (findings for the product brief, not a description of the context of use); specify has no skill, only a [README](specify/README.md); evaluate has the gate, which judges Evidenced but cannot make it true, and no skill yet for trying the design with people.
+
+The skills in `understand/` and `produce/` were moved from the superseded web audit design (tag `v0.1-web-audit`) with only the edits needed to stop them pointing at removed things. They still assume web interfaces in places and need rework to fit any interface (ROADMAP.md, next work).
+
+## What is wrong with each moved skill
+
+Common to all: they read "the three Intent files" and record their git hashes; five describe their reference files' checks as anticipating "the rule" each one serves, meaning the removed rule catalogs; `component-spec-format.md` cites "the Interaction layer's focus rules" and `message-patterns.md` cites "the Content benchmark". Placements marked open are questions for the owner (ROADMAP.md, group 4).
+
+| Skill | Phase | Main thing wrong as it stands |
+|---|---|---|
+| `research-synthesis` | understand | Its findings feed the product brief (Product's), not a description of the context of use; placement open |
+| `information-architecture` | produce | Framed as a site or app map built from pages, routes and menus, with WCAG web criteria as checks; does not fit a voice menu, a command tree or a printed form |
+| `user-flows` | produce | Treats each step as a screen; needs steps that are a spoken turn, a command or a page of a form |
+| `visual-layout` | produce | Screen-only by nature (320 CSS pixels, grid, tokens); needs a decision whether it stays a skill for screens or becomes one for how anything perceivable is arranged |
+| `component-spec` | produce | Built on native HTML elements, WAI-ARIA patterns, hover states and WCAG contrast thresholds |
+| `state-design` | produce | Sound in substance, but described in screen terms (spinners, screen reader live regions); needs progress and failure for a command line or a voice interface |
+| `form-design` | produce | Web forms only (WCAG autocomplete tokens, target size in CSS pixels); printed forms and spoken data entry are not covered |
+| `keyboard-and-focus` | produce | Entirely about web widgets (native HTML elements, WAI-ARIA Authoring Practices); for any interface it becomes how people operate it with the input methods they have, or stays a screen-only skill |
+| `design-tokens` | produce | Reads and writes CSS, Sass or Tailwind code, which sits on the Design and Engineering border (recommended rule); contrast ratios applied as pass-or-fail thresholds |
+| `design-principles` | produce | Placement open; its name collides with the framework's principles |
+| `voice-and-tone` | produce | Placement open; it gathers sample copy from emails, which are Writing's (D47) |
+| `ux-writing` | produce | Edits strings in the source code directly, and its rules are web-specific (`aria-label`, alt text); it covers only the words people act on, and must leave explanatory text to Writing (D41) |
+
+## Framework and gate
+
+The framework is in [`FRAMEWORK.md`](FRAMEWORK.md): one named set of general principles, one per phase, each with its reason. The gate, [`evaluate/design-audit/`](evaluate/design-audit/), judges a design by applying those principles and their reasons to the case in front of it, and gives one of the verdicts SHIP, FIX, BLOCK or UNDECIDED.
+
+Both are a proposal the owner has not ratified. Read them there; this page does not restate them.
+
+## How to use it
+
+- `/caliper:design [phase] <request>` picks the skill that fits within Design, inferring the phase when none is given.
+- `/caliper:auto <request>` first decides which discipline owns the request, and hands Design's requests to the same routing.
+- Each skill can also be run directly, as `/caliper:<skill>`, and loads on its own when a request matches its description.
+- `/caliper:setup` creates the shared records in a project (see [`protocol/`](../protocol/)).

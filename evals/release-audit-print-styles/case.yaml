@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: release-audit-print-styles
-context:
-  scaffold_script: scaffold.sh
