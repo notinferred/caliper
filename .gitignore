@@ -1,9 +1,9 @@
 node_modules/
 
-# Local records from the evals of the superseded design (tag v0.1-web-audit); delete when no longer wanted
-evals/results/
-
 # Operating system files
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Notes kept on this computer only
+local/

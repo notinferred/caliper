@@ -81,6 +81,8 @@ In order. Each item needs the owner where it says so.
 
 ## Then: Product
 
+Before building any new discipline, read `studies/aaron-marketing-skills-study.md`: it records how each part of Aaron's library is built (phases, skill files, benchmarks, auditors, shared records, checks), which is the pattern every discipline here follows.
+
 **What it is.** DIS-01: what to build, for whom and why; the strategy level the others inherit from (D30).
 
 **Why it is next.** The owner chose it (D31). Design already depends on it: until it exists, the owner fills the product brief by hand, and the border between Product and Design is decided but rests on no source.
