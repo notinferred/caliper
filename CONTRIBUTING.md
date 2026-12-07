@@ -31,6 +31,7 @@ commands/design.md               /caliper:design [phase] <request>
 commands/auto.md                 /caliper:auto <request>
 scripts/check.mjs, tests/        the check and its unit tests
 taxonomy/                        the evidence reports and sorting test behind TAXONOMY.md
+studies/                         what was read before the library was designed, including the study of the library whose pattern it follows
 .claude/CLAUDE.md                what a Claude Code session in this repository loads first
 TAXONOMY.md ARCHITECTURE.md DECISIONS.md ROADMAP.md
                                  what each discipline owns, how the library is built, what is decided, what is next

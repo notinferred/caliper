@@ -83,7 +83,7 @@ The manifest, `.claude-plugin/plugin.json`, lists every folder that holds skills
 
 `npm run check` (`scripts/check.mjs`, tested by `tests/check.test.mjs`) reads files only: no model, no network, no dependencies. It checks skill frontmatter and description pattern, that every skill sits in a Design phase folder or in `protocol/`, that every file a skill or command points to exists, that the two command tables match the skills and discipline folders (a discipline with skills is marked "skeleton" or "built", one without is "not built"), that every discipline folder has a README, and that the manifest lists exactly the folders that hold skills. CONTRIBUTING.md has the full list. GitHub Actions runs the same command on every pull request. `claude plugin validate . --strict` checks the manifest; run it before a pull request.
 
-The `taxonomy/` folder holds the evidence reports and the sorting test behind TAXONOMY.md.
+The `taxonomy/` folder holds the evidence reports and the sorting test behind TAXONOMY.md. The `studies/` folder holds what was read before the library was designed: the study of Aaron's library, surveys of five design-skill libraries, notes on the plugin formats, and the lead's record of the owner's decisions on 7 December 2026.
 
 ## 8. Mapping to Aaron's library
 
