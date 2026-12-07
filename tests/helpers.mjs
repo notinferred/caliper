@@ -19,6 +19,15 @@ export function tempFolder(t) {
   return folder;
 }
 
+// Each finding that did not pass, with its reason and evidence, so a failed assertion can be diagnosed from the log alone.
+export function describeFindings(findings) {
+  const lines = findings.filter((finding) => finding.state !== 'pass').flatMap((finding) => [
+    `${finding.rule} ${finding.state}${finding.reason ? `: ${finding.reason}` : ''}`,
+    ...finding.evidence.map((pointer) => `  ${pointer.selector}: ${pointer.value} (threshold: ${pointer.threshold})${pointer.note ? `; ${pointer.note}` : ''}`),
+  ]);
+  return lines.length ? lines.join('\n') : 'every finding passed';
+}
+
 // A minimal saved audit; each rule is [id, severity, state, method?].
 export function auditWith(rules, extra = {}) {
   return {

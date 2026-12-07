@@ -4,7 +4,7 @@ import { cpSync, copyFileSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { loadChecks } from '../scripts/measure/run.mjs';
 import { validatePointer } from '../scripts/lib/evidence.mjs';
-import { FIXTURES, REPO, runScript, tempFolder } from './helpers.mjs';
+import { FIXTURES, REPO, describeFindings, runScript, tempFolder } from './helpers.mjs';
 
 const checks = await loadChecks();
 const pages = path.join(FIXTURES, 'pages');
@@ -23,16 +23,16 @@ for (const check of checks.filter((entry) => entry.needs === 'browser')) {
 
   test(`${check.name}: passing page exits 0 and every rule passes`, (t) => {
     const run = measure(t, ['--target', path.join(pages, `${check.name}-pass.html`), '--rules', rules]);
-    assert.equal(run.status, 0, run.stderr || run.stdout);
-    for (const finding of run.findings) assert.equal(finding.state, 'pass', `${finding.rule}: ${finding.reason}`);
+    assert.equal(run.status, 0, `${run.stderr}${describeFindings(run.findings)}`);
+    for (const finding of run.findings) assert.equal(finding.state, 'pass', describeFindings([finding]));
   });
 
   test(`${check.name}: failing page exits 1 with evidence for each failure`, (t) => {
     const run = measure(t, ['--target', path.join(pages, `${check.name}-fail.html`), '--rules', rules]);
-    assert.equal(run.status, 1, run.stderr || run.stdout);
+    assert.equal(run.status, 1, `${run.stderr}${describeFindings(run.findings)}`);
     const failures = run.findings.filter((finding) => finding.state === 'fail');
-    assert.ok(failures.length > 0);
-    assert.ok(run.findings.every((finding) => finding.state !== 'unknown'));
+    assert.ok(failures.length > 0, describeFindings(run.findings));
+    assert.ok(run.findings.every((finding) => finding.state !== 'unknown'), describeFindings(run.findings));
     for (const finding of failures) {
       assert.ok(finding.evidence.length > 0);
       for (const pointer of finding.evidence) assert.deepEqual(validatePointer(pointer), []);

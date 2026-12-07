@@ -15,11 +15,15 @@ const MAX_TAB_ORDER = 100;
 // The runner stops a check after 60 seconds; the slow screenshot pass stops here so the result can still be reported.
 const TIME_BUDGET_MS = 45000;
 const FOCUS_LOG = '__caliper-keyboard-walk-focus:';
+const NAVIGATE_LOG = '__caliper-keyboard-walk-navigate:';
+// How long a navigation started by focus may take to replace the page or fail before the walk stops and leaves its rules unknown.
+const NAVIGATION_WAIT_MS = 10000;
+const UNKNOWN_ELEMENT = '(unknown element)';
 const KEYS_TRIED = 'Tab, Shift+Tab, Escape then Tab';
 
 // Installed into the page as window.__caliperKeyboardWalk. Elements are named by selector, so they can be found
 // again after the page is reloaded.
-function install({ focusLog }) {
+function install({ focusLog, navigateLog }) {
   const NATIVE = 'a[href], area[href], button, input:not([type="hidden"]), select, textarea, summary, [contenteditable=""], [contenteditable="true"], audio[controls], video[controls]';
   const WIDGET_ROLES = ['button', 'link', 'checkbox', 'radio', 'switch', 'tab', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'slider', 'spinbutton', 'textbox', 'searchbox', 'combobox', 'treeitem', 'gridcell', 'scrollbar'];
   const COMPOSITES = ['listbox', 'menu', 'menubar', 'tablist', 'tree', 'treegrid', 'grid', 'radiogroup', 'toolbar'];
@@ -99,7 +103,7 @@ function install({ focusLog }) {
   };
   const focusableInside = (element) => element.querySelector(`${NATIVE}, [tabindex]:not([tabindex="-1"])`) !== null;
 
-  const state = { candidates: [], pointerOnly: [] };
+  const state = { candidates: [], pointerOnly: [], navigatedFrom: null };
 
   // Interactive elements, in document order, with why each counts and the group whose single Tab stop reaches it.
   function collect() {
@@ -215,6 +219,7 @@ function install({ focusLog }) {
     const result = {
       selector: onBody ? null : selectorFor(active),
       onBody,
+      navigatedFrom: state.navigatedFrom,
       modals: modalCount(),
       frame: active?.tagName === 'IFRAME',
       modal: modal && (modal.matches('dialog:modal') || modal.getAttribute('aria-modal') === 'true') ? selectorFor(modal) : null,
@@ -251,6 +256,18 @@ function install({ focusLog }) {
     const active = deepActive();
     if (active && active !== document.body) console.debug(`${focusLog}${selectorFor(active)}`);
   }, true);
+  // Recorded the moment a navigation to another document starts, so it does not matter how soon the browser acts on it.
+  navigation.addEventListener('navigate', (event) => {
+    if (event.destination.sameDocument || event.downloadRequest !== null) return;
+    const active = deepActive();
+    const selector = active && active !== document.body ? selectorFor(active) : '(no focused element)';
+    state.navigatedFrom ??= selector;
+    console.debug(`${navigateLog}${selector}`);
+  });
+  // Smooth scrolling would leave the scroll that focus causes unfinished when focus is measured.
+  const instantScrolling = new CSSStyleSheet();
+  instantScrolling.replaceSync('* { scroll-behavior: auto !important; }');
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, instantScrolling];
 
   const pointerElement = (index) => state.pointerOnly[index] ?? null;
   window.__caliperKeyboardWalk = { collect, addPointerCandidate, pointerElement, settle, focusBySelector, unfocus, refocus };
@@ -327,48 +344,71 @@ const inViewport = (region) => region.right > 0 && region.bottom > 0 && region.l
 const sameClip = (a, b) => a && b && ['x', 'y', 'width', 'height'].every((key) => a[key] === b[key]);
 const shoot = (page, clip) => page.screenshot({ clip, animations: 'disabled', caret: 'hide', type: 'png' });
 
-// Watches for navigation, new windows and focus changes while the walk runs; detach() removes the listeners.
-function watch(page) {
-  const events = { lastFocus: null, navigatedFrom: null, popupFrom: null };
-  let paused = false;
+// Listens, from before each action, for what focus may set off: navigation of the page, new windows, and focus changes.
+async function watch(page) {
+  const events = { lastFocus: null, navigatedFrom: null };
+  let navigationEnds = 0;
+  let windowsOpened = 0;
+  const waiting = new Set();
   const onConsole = (message) => {
     const text = message.text();
     if (text.startsWith(FOCUS_LOG)) events.lastFocus = text.slice(FOCUS_LOG.length);
+    else if (text.startsWith(NAVIGATE_LOG)) events.navigatedFrom ??= text.slice(NAVIGATE_LOG.length);
   };
-  const onRequest = (request) => {
-    if (!paused && request.isNavigationRequest() && request.frame() === page.mainFrame()) events.navigatedFrom ??= events.lastFocus ?? '(unknown element)';
+  const onNavigationEnd = () => {
+    navigationEnds += 1;
+    for (const wake of waiting) wake();
   };
-  const onPopup = (popup) => {
-    if (!paused) events.popupFrom ??= events.lastFocus ?? '(unknown element)';
-    popup.close().catch(() => {});
+  const onFrameNavigated = (frame) => {
+    if (frame === page.mainFrame()) onNavigationEnd();
   };
+  const onRequestFailed = (request) => {
+    if (request.isNavigationRequest() && request.frame() === page.mainFrame()) onNavigationEnd();
+  };
+  const onPopup = (popup) => popup.close().catch(() => {});
+  // Chromium reports a new window while the page that opens it is still blocked in window.open or the link activation.
+  const session = await page.context().newCDPSession(page);
+  const onWindowOpen = () => {
+    windowsOpened += 1;
+  };
+  session.on('Page.windowOpen', onWindowOpen);
+  await session.send('Page.enable');
   page.on('console', onConsole);
-  page.on('request', onRequest);
+  page.on('framenavigated', onFrameNavigated);
+  page.on('requestfailed', onRequestFailed);
   page.on('popup', onPopup);
   return {
     events,
+    mark: () => ({ navigationEnds, windowsOpened }),
+    windowOpenedSince: (mark) => windowsOpened > mark.windowsOpened,
+    // Resolves true once a navigation of the page has committed or failed since the mark, or false after `milliseconds`.
+    navigationEndedSince(mark, milliseconds) {
+      if (navigationEnds > mark.navigationEnds) return Promise.resolve(true);
+      return new Promise((resolve) => {
+        const finish = (ended) => {
+          clearTimeout(timer);
+          waiting.delete(wake);
+          resolve(ended);
+        };
+        const wake = () => finish(true);
+        const timer = setTimeout(() => finish(false), milliseconds);
+        waiting.add(wake);
+      });
+    },
     reset() {
-      events.navigatedFrom = null;
-      events.popupFrom = null;
-    },
-    // Navigations the check itself starts (loading the page) are not changes of context.
-    pause() {
-      paused = true;
-    },
-    resume() {
-      paused = false;
       events.lastFocus = null;
       events.navigatedFrom = null;
-      events.popupFrom = null;
     },
-    detach() {
+    async detach() {
       page.off('console', onConsole);
-      page.off('request', onRequest);
+      page.off('framenavigated', onFrameNavigated);
+      page.off('requestfailed', onRequestFailed);
       page.off('popup', onPopup);
+      session.off('Page.windowOpen', onWindowOpen);
+      await session.detach().catch(() => {});
     },
   };
 }
-
 
 // Elements whose own click, pointer or mouse listener makes them act as controls; reading listeners needs Chromium's DevTools protocol.
 async function pointerListenerCandidates(page) {
@@ -394,10 +434,9 @@ async function pointerListenerCandidates(page) {
 const call = (page, method, ...args) => page.evaluate(([name, values]) => window.__caliperKeyboardWalk[name](...values), [method, args]);
 
 async function load(page, openPage, watcher) {
-  watcher.pause();
   await openPage({ viewport: VIEWPORT });
-  await page.evaluate(install, { focusLog: FOCUS_LOG });
-  watcher.resume();
+  await page.evaluate(install, { focusLog: FOCUS_LOG, navigateLog: NAVIGATE_LOG });
+  watcher.reset();
 }
 
 // Pass 1: press Tab until focus comes back to the first stop, noting traps, hidden focus and changes of context.
@@ -410,6 +449,7 @@ async function walk(page, openPage, watcher) {
   const contextChanges = [];
   let resumed = 0;
   let undecidedTrap = null;
+  let stopped = null;
 
   let candidates = await call(page, 'collect');
   const extra = await pointerListenerCandidates(page);
@@ -423,30 +463,65 @@ async function walk(page, openPage, watcher) {
     order.push(stop.selector);
     if (stop.hidden) hidden.push({ selector: stop.selector, cover: stop.cover });
   };
+  // Runs an action that moves focus and returns where focus went. When the action opened another page, the change is
+  // recorded, the target is loaded again once that navigation has replaced the page or failed, and the result is { changedFrom }.
+  // Returns null when the walk cannot go on (stopped says why).
+  const act = async (action) => {
+    const mark = watcher.mark();
+    await action();
+    const state = await call(page, 'settle').catch(() => null);
+    if (watcher.windowOpenedSince(mark)) {
+      contextChanges.push({ selector: state && !state.onBody ? state.selector : watcher.events.lastFocus ?? UNKNOWN_ELEMENT, what: 'opened a new window' });
+    }
+    // Without a state the page's document was replaced before it could be read.
+    let navigatedFrom = state?.navigatedFrom ?? null;
+    if (!state || navigatedFrom) {
+      const ended = await watcher.navigationEndedSince(mark, NAVIGATION_WAIT_MS);
+      navigatedFrom ??= watcher.events.navigatedFrom ?? (ended ? watcher.events.lastFocus ?? UNKNOWN_ELEMENT : null);
+      if (!ended) {
+        const seconds = NAVIGATION_WAIT_MS / 1000;
+        if (navigatedFrom) contextChanges.push({ selector: navigatedFrom, what: 'opened another page' });
+        stopped = navigatedFrom
+          ? `focusing ${navigatedFrom} started a navigation that neither replaced the page nor failed within ${seconds} seconds`
+          : `the page stopped answering after a key press, and no navigation replaced it or failed within ${seconds} seconds`;
+        return null;
+      }
+    }
+    if (!navigatedFrom) return state;
+    contextChanges.push({ selector: navigatedFrom, what: 'opened another page' });
+    await load(page, openPage, watcher);
+    candidates = await call(page, 'collect');
+    return { changedFrom: navigatedFrom };
+  };
+  const pressTab = () => act(() => page.keyboard.press('Tab'));
   // Focus the first tabbable candidate after `after` (in document order) that the walk has not reached.
   const resumeAfter = async (after) => {
     const start = candidates.findIndex((candidate) => candidate.selector === after);
     for (const candidate of candidates.slice(start + 1)) {
       if (!candidate.tabbable || reached.has(candidate.selector)) continue;
-      if (await call(page, 'focusBySelector', candidate.selector)) {
+      const state = await act(() => call(page, 'focusBySelector', candidate.selector));
+      if (!state) return null;
+      if (state.changedFrom) {
+        record({ selector: state.changedFrom }, 'resume');
+        continue;
+      }
+      if (state.selector === candidate.selector) {
         resumed += 1;
-        return call(page, 'settle');
+        return state;
       }
     }
     return null;
   };
-  // Returns the selector of the element whose focus opened another page (after reloading the target), else null.
-  const changedContext = async () => {
-    const { navigatedFrom, popupFrom } = watcher.events;
-    if (popupFrom) {
-      contextChanges.push({ selector: popupFrom, what: 'opened a new window' });
-      watcher.reset();
-    }
-    if (!navigatedFrom) return null;
-    contextChanges.push({ selector: navigatedFrom, what: 'opened another page' });
-    await load(page, openPage, watcher);
-    candidates = await call(page, 'collect');
-    return navigatedFrom;
+  // Tries Shift+Tab, then Escape followed by Tab; returns the new focus if it left the given elements, else { stuck: true }.
+  const tryToLeave = async (selectors) => {
+    const left = (state) => !state || state.changedFrom || state.onBody || !selectors.includes(state.selector);
+    let state = await act(() => page.keyboard.press('Shift+Tab'));
+    if (left(state)) return state;
+    state = await act(async () => {
+      await page.keyboard.press('Escape');
+      await page.keyboard.press('Tab');
+    });
+    return left(state) ? state : { stuck: true };
   };
 
   let current = await call(page, 'settle');
@@ -465,17 +540,18 @@ async function walk(page, openPage, watcher) {
     }
     return next;
   };
+  const resumeAfterChange = (changedFrom) => {
+    record({ selector: changedFrom }, 'tab');
+    return resumeFrom(changedFrom);
+  };
 
   for (let step = 0; step < maxSteps; step += 1) {
-    await page.keyboard.press('Tab');
-    let next = await call(page, 'settle').catch(() => null);
-    const change = await changedContext();
-    if (change) {
-      record({ selector: change }, 'tab');
-      if (!(await resumeFrom(change))) break;
+    let next = await pressTab();
+    if (!next) break;
+    if (next.changedFrom) {
+      if (!(await resumeAfterChange(next.changedFrom))) break;
       continue;
     }
-    if (!next) break;
     if (next.onBody) {
       if (!order.length && ++emptyPasses >= 2) break;
       lastWrapAt = order.length;
@@ -487,9 +563,11 @@ async function walk(page, openPage, watcher) {
     if (!previous.onBody && next.selector === previous.selector) {
       // Tab did not move focus. Inside a frame, focus moves through the frame's own document, which this walk does not follow.
       if (next.frame) {
-        for (let tries = 0; tries < 50 && next.selector === previous.selector; tries += 1) {
-          await page.keyboard.press('Tab');
-          next = await call(page, 'settle');
+        for (let tries = 0; tries < 50 && next?.selector === previous.selector; tries += 1) next = await pressTab();
+        if (!next) break;
+        if (next.changedFrom) {
+          if (!(await resumeAfterChange(next.changedFrom))) break;
+          continue;
         }
         if (next.selector === previous.selector) {
           undecidedTrap = `focus stayed inside the frame ${previous.selector} for 50 Tab presses`;
@@ -497,7 +575,9 @@ async function walk(page, openPage, watcher) {
           continue;
         }
       } else {
-        if (!(await tryToLeave(page, [previous.selector]))) traps.push({ selectors: [previous.selector], keys: KEYS_TRIED });
+        const escaped = await tryToLeave([previous.selector]);
+        if (!escaped) break;
+        if (escaped.stuck) traps.push({ selectors: [previous.selector], keys: KEYS_TRIED });
         if (!(await resumeFrom(previous.selector))) break;
         continue;
       }
@@ -508,8 +588,13 @@ async function walk(page, openPage, watcher) {
       if (at < lastWrapAt) break;
       // Focus is circling through part of the page without reaching its end.
       const loop = order.slice(at);
-      const escaped = await tryToLeave(page, loop);
-      if (escaped) {
+      const escaped = await tryToLeave(loop);
+      if (!escaped) break;
+      if (escaped.changedFrom) {
+        if (!(await resumeFrom(loop.at(-1)))) break;
+        continue;
+      }
+      if (!escaped.stuck) {
         if (escaped.onBody) lastWrapAt = order.length;
         else record(escaped, 'tab');
         previous = escaped;
@@ -524,19 +609,7 @@ async function walk(page, openPage, watcher) {
     previous = next;
   }
 
-  return { candidates: firstCandidates, reached, order, traps, hidden, contextChanges, resumed, notes, undecidedTrap, modalHeld };
-}
-
-// Tries Shift+Tab, then Escape followed by Tab; returns the new focus if it left the given elements, else null.
-async function tryToLeave(page, selectors) {
-  await page.keyboard.press('Shift+Tab');
-  let state = await call(page, 'settle');
-  if (state.onBody || !selectors.includes(state.selector)) return state;
-  await page.keyboard.press('Escape');
-  await page.keyboard.press('Tab');
-  state = await call(page, 'settle');
-  if (state.onBody || !selectors.includes(state.selector)) return state;
-  return null;
+  return { candidates: firstCandidates, reached, order, traps, hidden, contextChanges, resumed, notes, undecidedTrap, modalHeld, stopped };
 }
 
 // Pass 2: for each stop, compare the area around it unfocused and after Tab has focused it.
@@ -591,20 +664,21 @@ const pointer = (url, selector, value, threshold, note) => ({ kind: 'measurement
 export async function run({ url, openPage }) {
   const deadline = Date.now() + TIME_BUDGET_MS;
   const page = await openPage({ viewport: VIEWPORT });
-  const watcher = watch(page);
-  watcher.pause();
+  const watcher = await watch(page);
   let walked;
-  let focus;
+  let focus = { results: [], unmeasured: 0 };
   try {
     await load(page, openPage, watcher);
     walked = await walk(page, openPage, watcher);
     const skip = new Set(walked.contextChanges.map((change) => change.selector));
-    watcher.pause();
-    focus = await compareFocus(page, openPage, watcher, walked.order, skip, deadline);
+    if (!walked.stopped) focus = await compareFocus(page, openPage, watcher, walked.order, skip, deadline);
   } finally {
-    watcher.detach();
+    await watcher.detach();
   }
-  const { candidates, reached, order, traps, hidden, contextChanges, resumed, notes, undecidedTrap, modalHeld } = walked;
+  const { candidates, reached, order, traps, hidden, contextChanges, resumed, notes, undecidedTrap, modalHeld, stopped } = walked;
+  // A walk that stopped early has not seen the whole page: what it found still fails, but nothing it did not find passes.
+  const stoppedReason = stopped ? `the keyboard walk stopped early: ${stopped}` : null;
+  const unlessStopped = (finding) => (stopped && finding.state === 'pass' ? { rule: finding.rule, state: 'unknown', values: finding.values, reason: stoppedReason } : finding);
 
   // ACT-001: reach.
   const reachedGroups = new Set(candidates.filter((candidate) => reached.has(candidate.selector) && candidate.group).map((candidate) => candidate.group));
@@ -623,7 +697,9 @@ export async function run({ url, openPage }) {
     ...(notes.length ? { notes } : {}),
   };
   let reach;
-  if (unreached.length && modalHeld) {
+  if (stopped) {
+    reach = { rule: 'ACT-001', state: 'unknown', values: reachValues, reason: stoppedReason };
+  } else if (unreached.length && modalHeld) {
     reach = { rule: 'ACT-001', state: 'unknown', values: reachValues, reason: `the modal dialog ${modalHeld} holds focus and Escape does not close it; the page behind it was not walked, since the check does not press the dialog's buttons` };
   } else reach = unreached.length
     ? { rule: 'ACT-001', state: 'fail', values: reachValues, evidence: unreached.slice(0, MAX_POINTERS).map((candidate) => pointer(url, candidate.selector, 'not reached by Tab', 'reachable by pressing Tab', `interactive because: ${candidate.reason}`)) }
@@ -643,7 +719,9 @@ export async function run({ url, openPage }) {
   const undecided = focus.results.filter((result) => result.state === 'unknown');
   const visibleValues = { measured: focus.results.length - undecided.length, withoutVisibleChange: failing.length, undecided: undecided.length, unmeasured: focus.unmeasured };
   let visible;
-  if (failing.length) {
+  if (stopped) {
+    visible = { rule: 'ACT-003', state: 'unknown', values: visibleValues, reason: stoppedReason };
+  } else if (failing.length) {
     visible = { rule: 'ACT-003', state: 'fail', values: visibleValues, evidence: failing.slice(0, MAX_POINTERS).map((result) => pointer(url, result.selector, result.why ?? `${result.changed} pixels changed when focused`, `at least one pixel within ${MARGIN} px changes by ${PIXEL_DELTA} or more levels`)) };
   } else if (undecided.length || focus.unmeasured) {
     visible = { rule: 'ACT-003', state: 'unknown', values: visibleValues, reason: focus.unmeasured ? `${focus.unmeasured} tab stop(s) were not measured within the time or count limit` : `${undecided.length} tab stop(s) could not be compared: ${undecided.slice(0, 3).map((result) => `${result.selector} (${result.why})`).join(', ')}` };
@@ -659,5 +737,5 @@ export async function run({ url, openPage }) {
     ? { rule: 'ACT-005', state: 'fail', values: { changes: contextChanges.length }, evidence: contextChanges.slice(0, MAX_POINTERS).map((change) => pointer(url, change.selector, change.what, 'receiving focus changes no context')) }
     : { rule: 'ACT-005', state: 'pass', values: { changes: 0 } };
 
-  return [reach, trap, visible, obscured, onFocus];
+  return [reach, trap, visible, obscured, onFocus].map(unlessStopped);
 }

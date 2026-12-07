@@ -3,7 +3,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { FIXTURES, runScript, tempFolder } from './helpers.mjs';
+import { pathToFileURL } from 'node:url';
+import { launchBrowser } from '../scripts/lib/tools.mjs';
+import * as keyboardWalk from '../scripts/measure/checks/keyboard-walk.mjs';
+import { FIXTURES, describeFindings, runScript, tempFolder } from './helpers.mjs';
 
 const pages = path.join(FIXTURES, 'pages');
 
@@ -37,10 +40,47 @@ test('keyboard-walk carries on past a trap and records the tab order', (t) => {
 
 test('keyboard-walk reports focus that opens another page, and still reaches the rest', (t) => {
   const { byRule } = measure(t, 'keyboard-walk-navigate.html', KEYBOARD_RULES);
-  assert.deepEqual(selectors(byRule['ACT-005']), ['#country']);
+  const explained = describeFindings(Object.values(byRule));
+  assert.deepEqual(selectors(byRule['ACT-005']), ['#country'], explained);
   assert.equal(byRule['ACT-005'].evidence[0].value, 'opened another page');
-  assert.equal(byRule['ACT-001'].state, 'pass');
-  assert.equal(byRule['ACT-003'].state, 'pass');
+  assert.equal(byRule['ACT-001'].state, 'pass', explained);
+  assert.equal(byRule['ACT-003'].state, 'pass', explained);
+});
+
+// A slowed renderer lets the browser act on a navigation or new window after the key press returns, as a slow machine does.
+test('keyboard-walk reports changes of context on focus when the browser is slow', async (t) => {
+  const { browser, problems } = await launchBrowser();
+  assert.ok(browser, problems?.join('; '));
+  t.after(() => browser.close());
+  const walkSlowly = async (page) => {
+    const url = pathToFileURL(path.join(pages, page)).href;
+    const tab = await browser.newPage();
+    const session = await tab.context().newCDPSession(tab);
+    const openPage = async ({ viewport }) => {
+      await tab.setViewportSize(viewport);
+      await tab.goto(url, { waitUntil: 'load' });
+      await session.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+      return tab;
+    };
+    const results = await keyboardWalk.run({ url, openPage });
+    await tab.close();
+    return Object.fromEntries(results.map((result) => [result.rule, { evidence: [], ...result }]));
+  };
+
+  const navigating = await walkSlowly('keyboard-walk-navigate.html');
+  assert.deepEqual(selectors(navigating['ACT-005']), ['#country'], describeFindings(Object.values(navigating)));
+  assert.equal(navigating['ACT-001'].state, 'pass', describeFindings(Object.values(navigating)));
+  const opening = await walkSlowly('keyboard-walk-fail.html');
+  assert.deepEqual(selectors(opening['ACT-005']), ['#news'], describeFindings(Object.values(opening)));
+  assert.equal(opening['ACT-005'].evidence[0].value, 'opened a new window');
+});
+
+test('keyboard-walk measures focus where the page scrolls smoothly', (t) => {
+  const { byRule } = measure(t, 'keyboard-walk-smooth-scroll.html', KEYBOARD_RULES);
+  const explained = describeFindings(Object.values(byRule));
+  assert.deepEqual(selectors(byRule['ACT-004']), ['#covered'], explained);
+  assert.ok(!selectors(byRule['ACT-003']).includes('#below'), explained);
+  assert.equal(byRule['ACT-001'].state, 'pass', explained);
 });
 
 test('keyboard-walk accepts a modal dialog that Escape closes and a tab list with one Tab stop', (t) => {
