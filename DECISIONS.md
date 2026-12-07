@@ -207,11 +207,11 @@ Rejected:
 
 Status: approved by owner · 2026-12-06
 
-The library and plugin are called `caliper`. Commands are `/caliper:<skill>`; the router is `/caliper:design`. The licence is Apache-2.0. The GitHub repository is currently notinferred/ui-ux-skills; renaming it is the owner's to do. Reason for the licence: it is the licence of the architecture source, so a file derived from that source would need only a notice of changes, and it includes a patent grant.
+The library and plugin are called `caliper`. Commands are `/caliper:<skill>`; the router is `/caliper:design`. The licence is Apache-2.0. The GitHub repository is notinferred/caliper, so the repository and the plugin share one name. Reason for the licence: it is the licence of the architecture source, so a file derived from that source would need only a notice of changes, and it includes a patent grant.
 
 Rejected:
 - **The names `plumb` and `gauge`.** The owner chose `caliper`; no reason was recorded.
-- **MIT.** A file derived from the Apache-2.0 source would have to stay under Apache-2.0 inside an MIT repository. The repository was first published with an MIT licence file, which this decision replaces.
+- **MIT.** A file derived from the Apache-2.0 source would have to stay under Apache-2.0 inside an MIT repository. The repository was first created with GitHub's default MIT licence file, which this decision replaced.
 
 ## D23. Extras left out of version 1
 
@@ -245,7 +245,7 @@ Rejected:
 
 Status: approved by owner · 2026-12-06
 
-A local git repository, with commits at milestones marked as made by the agent. The owner published the repository and allowed direct pushes. Reason: history shows what the agent did apart from what the owner did, and a single stage of a long build can be reviewed or rolled back.
+A git repository with commits at milestones, authored by the organisation's GitHub App bot (`notinferred[bot]`) and pushed as that app. The owner allowed direct pushes, force pushes included, and chose a public repository from the start. Reason: history shows what the agent did apart from what the owner did, and a single stage of a long build can be reviewed or rolled back.
 
 Rejected:
 - **One commit at the end.** No way to roll back one stage during the build.
