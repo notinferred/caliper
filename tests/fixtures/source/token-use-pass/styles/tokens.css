@@ -1,7 +1,0 @@
-/* Passing fixture for token-use: every colour and spacing value in use comes from these tokens. */
-:root {
-  --color-text: #1a1a1a;
-  --color-surface: #ffffff;
-  --space-2: 0.5rem;
-  --space-4: 1rem;
-}

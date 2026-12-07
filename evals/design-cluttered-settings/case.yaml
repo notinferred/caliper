@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: design-cluttered-settings
-context:
-  scaffold_script: scaffold.sh

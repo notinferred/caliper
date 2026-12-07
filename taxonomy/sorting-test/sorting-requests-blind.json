@@ -1,0 +1,178 @@
+[
+ {
+  "id": "R01",
+  "text": "We have three paid tiers planned for the invoicing app and I can't decide where to put the recurring-invoice feature. Compare putting it in the middle tier versus only the top one, given that 70% of trial users who stay create at least one."
+ },
+ {
+  "id": "R02",
+  "text": "Refactor UserService.java, it's 900 lines and mixes password reset, profile updates and email verification. Split it so each piece can be tested alone, but keep the public method signatures the controllers use."
+ },
+ {
+  "id": "R03",
+  "text": "Write the README for our `tidy` command-line tool: how to install with brew and pip, the three most common commands, and what the exit codes mean."
+ },
+ {
+  "id": "R04",
+  "text": "Build the notification settings screen in SwiftUI. There are no mockups, so group the toggles in whatever way seems sensible: push, email, and quiet hours."
+ },
+ {
+  "id": "R05",
+  "text": "Here are notes from eight interviews with clinic receptionists. Pull out what's actually slowing them down when they reschedule patients, and write requirements for the bulk-reschedule feature in the scheduling tool."
+ },
+ {
+  "id": "R06",
+  "text": "Our payment gateway only tells us decline_code values like generic_decline or insufficient_funds, and never the real reason. Write the message shown when a card is declined so it's honest without promising things we can't know."
+ },
+ {
+  "id": "R07",
+  "text": "The orders service and the inventory service both think they own stock reservations right now. Propose where the boundary should go and who calls whom when a customer adds the last item to a cart."
+ },
+ {
+  "id": "R08",
+  "text": "Do the field inspectors really need the checklist app to work with no signal, or is 'save and retry later' enough? Most sites are in basements and parking structures, and offline sync would add about six weeks."
+ },
+ {
+  "id": "R09",
+  "text": "Write a usability test script for the meal-planning app's first-run flow: five tasks, a short intro for participants, and the questions to ask after each task. We're testing with six parents next Tuesday."
+ },
+ {
+  "id": "R10",
+  "text": "Write an ADR for moving the activity feed from polling to Kafka. Include the options we looked at (SQS, Postgres LISTEN/NOTIFY), why we picked Kafka, and what we're giving up."
+ },
+ {
+  "id": "R11",
+  "text": "Fix the flaky test in checkout.spec.ts. It fails roughly 1 in 10 runs on CI but never locally, and always on the 'applies coupon' step."
+ },
+ {
+  "id": "R12",
+  "text": "Design the webhook payload for our payments API. Developers will parse it in whatever language they use, so decide on field names, how to version it, and what to include in retries."
+ },
+ {
+  "id": "R13",
+  "text": "Go through the settings dashboard and list every text and background colour pair that fails WCAG AA contrast. Give me the replacement hex values that keep the brand blue as close as possible."
+ },
+ {
+  "id": "R14",
+  "text": "Set a performance budget for the marketing site: the product page must be interactive in under 3 seconds on a mid-range Android phone over 4G. Pick the limits for JS size and image weight, and make the build fail when they're exceeded."
+ },
+ {
+  "id": "R15",
+  "text": "Should the shopping cart stay available during a regional outage even if two devices briefly show different contents? Lay out what we'd gain and lose versus making checkout wait for consistent data."
+ },
+ {
+  "id": "R16",
+  "text": "We dropped the free plan and added a team workspace, so the sidebar with Personal / Shared / Archive no longer makes sense. Rework the navigation so teams and individual accounts both find things quickly."
+ },
+ {
+  "id": "R17",
+  "text": "The orders list endpoint takes about 3 seconds for accounts with more than 50k orders. Look at the query in OrderRepository and tell me whether an index or a rewrite is the better fix."
+ },
+ {
+  "id": "R18",
+  "text": "Draft the release notes for v2.4 of the mobile app from this changelog. Keep it to what a customer would notice, and put the dark mode news first."
+ },
+ {
+  "id": "R19",
+  "text": "Our checkout has address, shipping, payment, review. Stripe wants 3-D Secure to run before we create the order, which means a redirect in the middle of the payment step. Rework the steps so the redirect doesn't feel like losing the cart."
+ },
+ {
+  "id": "R20",
+  "text": "Write a pre-submission checklist for shipping the iOS app 5.0 to the App Store on Friday. Include review guideline traps, screenshot sizes, and who signs off on what."
+ },
+ {
+  "id": "R21",
+  "text": "Draft the five emails sent to new trial users over their first 14 days. Each should push them toward one action, such as connecting their bank account, and say when to send it."
+ },
+ {
+  "id": "R22",
+  "text": "Cut the first version of the habit tracker down so we can ship in six weeks. We have one designer and two engineers, and the list currently has streaks, reminders, social sharing, widgets and data export."
+ },
+ {
+  "id": "R23",
+  "text": "Rename the design tokens in tokens.json from names like blue-500 to names like color-action-primary, and update the CSS variables and the React theme file to match."
+ },
+ {
+  "id": "R24",
+  "text": "Which of these two options is better for the smart thermostat voice assistant: asking 'which room?' every time someone says 'make it warmer', or guessing from where the speaker is? Write the spoken replies for the one you pick."
+ },
+ {
+  "id": "R25",
+  "text": "Roll out the new search to 5% of users tomorrow, then 25% on Thursday. Tell me what to watch on the dashboard at each stage and when to roll back."
+ },
+ {
+  "id": "R26",
+  "text": "Add a feature flag called new_onboarding and ship the dark mode theme behind it for 10% of accounts. Name the flag and its cleanup date so we don't leave dead code around."
+ },
+ {
+  "id": "R27",
+  "text": "We're retiring v1 of the public API on June 30. Write the deprecation notice for developers and propose the timeline for warnings, brownouts and the final shutdown."
+ },
+ {
+  "id": "R28",
+  "text": "Our free tier allows unlimited API calls and costs are climbing. Decide what rate limit each plan should get, and sketch how the gateway would enforce it."
+ },
+ {
+  "id": "R29",
+  "text": "Add tracking events for each step of signup so we can see where people drop off. Use the existing analytics.track helper and tell me which steps are worth tracking."
+ },
+ {
+  "id": "R30",
+  "text": "The 'orders' table migration locks it for roughly 20 minutes. Plan how to run it with the least impact, and write the maintenance banner text customers will see."
+ },
+ {
+  "id": "R31",
+  "text": "Write CONTRIBUTING.md for the open-source repo: how to run the tests, how we name branches and commits, and what reviewers look for before approving a pull request."
+ },
+ {
+  "id": "R32",
+  "text": "The rich text editor binds Ctrl+B and Ctrl+I, and NVDA users say those clash with their own screen reader commands. Make the shortcuts remappable and add a way to turn them off in the editor component."
+ },
+ {
+  "id": "R33",
+  "text": "We want to pull the billing module out of the monolith before Black Friday in 7 weeks. Work out whether that's realistic, what order to split things, and what would have to freeze."
+ },
+ {
+  "id": "R34",
+  "text": "Write unit tests for parseDuration in utils/time.ts. It should cover '1h30m', '90', empty strings, negative values and overflow past 24 hours."
+ },
+ {
+  "id": "R35",
+  "text": "Write the reference page for POST /v1/invoices from this OpenAPI file: parameters, an example request and response, and the error codes with when each occurs."
+ },
+ {
+  "id": "R36",
+  "text": "Our GitHub Actions build takes 14 minutes. Most of it is installing dependencies and rebuilding unchanged packages in the monorepo, so add caching and only build what changed."
+ },
+ {
+  "id": "R37",
+  "text": "Which kind of customer should we go after first: solo accountants or small firms of 5 to 20 people? We have 40 signups of each and the firms' support requests are three times longer."
+ },
+ {
+  "id": "R38",
+  "text": "The CLI's `sync --dry-run` output is a wall of text. Redesign what it prints so people can see at a glance what will be added, changed and deleted, and fit in 80 columns."
+ },
+ {
+  "id": "R39",
+  "text": "Plan moving 2 million password hashes from bcrypt to argon2 without forcing a reset. Say when to rehash, how to handle accounts that never log in again, and how we'll know it's done."
+ },
+ {
+  "id": "R40",
+  "text": "Write a getting-started tutorial for our Python SDK that takes someone from pip install to sending their first message in about ten minutes."
+ },
+ {
+  "id": "R41",
+  "text": "Last week's launch had two hours of failed logins. Write a post-release review template and fill in the timeline from these Slack logs, with no blame."
+ },
+ {
+  "id": "R42",
+  "text": "Should the notification service call the payments service directly, or listen for events from a queue? Payments sometimes takes 10 seconds to respond and we can't lose a receipt email."
+ },
+ {
+  "id": "R43",
+  "text": "Pick between Postgres and DynamoDB for storing sensor readings: about 5,000 writes per second, queried mostly by device and time range, kept for 90 days."
+ },
+ {
+  "id": "R44",
+  "text": "Decide how we should arrange the account settings on the web app: which items go on one page, which get their own, and how people reach billing from the main menu."
+ }
+]

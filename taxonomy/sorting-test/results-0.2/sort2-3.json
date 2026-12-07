@@ -1,0 +1,354 @@
+[
+ {
+  "id": "R01",
+  "class": "DIS-01",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "tiers are packages as sold"
+ },
+ {
+  "id": "R02",
+  "class": "DIS-04",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "refactor inside one part"
+ },
+ {
+  "id": "R03",
+  "class": "DIS-05",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "README is user-facing guide"
+ },
+ {
+  "id": "R04",
+  "class": "DIS-02",
+  "second": "DIS-04",
+  "confidence": "medium",
+  "rule": "(a) dependency order DIS-02 before DIS-04",
+  "why": "Grouping toggles is design, building is code."
+ },
+ {
+  "id": "R05",
+  "class": "DIS-02",
+  "second": "DIS-01",
+  "confidence": "medium",
+  "rule": "user research goes with the decision it informs",
+  "why": "Interview findings feed requirements for what the interface must let receptionists do."
+ },
+ {
+  "id": "R06",
+  "class": "DIS-02",
+  "second": "DIS-05",
+  "confidence": "medium",
+  "rule": "words users act on",
+  "why": "Error message shown on decline is words users act on."
+ },
+ {
+  "id": "R07",
+  "class": "DIS-03",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "boundary between services"
+ },
+ {
+  "id": "R08",
+  "class": "DIS-01",
+  "second": "DIS-02",
+  "confidence": "medium",
+  "rule": "in and out of scope",
+  "why": "Whether offline is in scope given a six-week cost."
+ },
+ {
+  "id": "R09",
+  "class": "DIS-02",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "usability evaluation with users"
+ },
+ {
+  "id": "R10",
+  "class": "DIS-03",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "ADR on messaging choice"
+ },
+ {
+  "id": "R11",
+  "class": "DIS-04",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "debugging tests"
+ },
+ {
+  "id": "R12",
+  "class": "DIS-03",
+  "second": null,
+  "confidence": "high",
+  "rule": "interface called by code is DIS-03 for its contract",
+  "why": "Webhook payload is a contract."
+ },
+ {
+  "id": "R13",
+  "class": "DIS-02",
+  "second": null,
+  "confidence": "high",
+  "rule": "design tokens are DIS-02 for their values",
+  "why": "Colour values for contrast."
+ },
+ {
+  "id": "R14",
+  "class": "DIS-04",
+  "second": "DIS-02",
+  "confidence": "medium",
+  "rule": "pipeline that only builds and tests code is DIS-04",
+  "why": "Budget enforced by failing the build."
+ },
+ {
+  "id": "R15",
+  "class": "DIS-03",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "system-wide availability trade"
+ },
+ {
+  "id": "R16",
+  "class": "DIS-02",
+  "second": "DIS-01",
+  "confidence": "high",
+  "rule": null,
+  "why": "Navigation organisation."
+ },
+ {
+  "id": "R17",
+  "class": "DIS-04",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "performance of code"
+ },
+ {
+  "id": "R18",
+  "class": "DIS-05",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "release notes"
+ },
+ {
+  "id": "R19",
+  "class": "DIS-02",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "flows and states"
+ },
+ {
+  "id": "R20",
+  "class": "MOMENT",
+  "second": "DIS-06",
+  "confidence": "medium",
+  "rule": "(b) occasion with a fixed date needing two or more disciplines",
+  "why": "App Store submission checklist with sign-offs."
+ },
+ {
+  "id": "R21",
+  "class": "DIS-05",
+  "second": "NONE",
+  "confidence": "medium",
+  "rule": "messages to people on a trial are DIS-05",
+  "why": "Onboarding emails to trial users."
+ },
+ {
+  "id": "R22",
+  "class": "DIS-01",
+  "second": "NONE",
+  "confidence": "high",
+  "rule": null,
+  "why": "Cutting release scope."
+ },
+ {
+  "id": "R23",
+  "class": "DIS-04",
+  "second": "DIS-02",
+  "confidence": "high",
+  "rule": "DIS-04 for the code that stores and applies them",
+  "why": "Renaming tokens and updating code."
+ },
+ {
+  "id": "R24",
+  "class": "DIS-02",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "voice interaction and spoken replies"
+ },
+ {
+  "id": "R25",
+  "class": "DIS-06",
+  "second": "DIS-01",
+  "confidence": "high",
+  "rule": "switching flags in production to roll out or roll back",
+  "why": "Staged rollout and rollback."
+ },
+ {
+  "id": "R26",
+  "class": "DIS-04",
+  "second": "DIS-06",
+  "confidence": "medium",
+  "rule": "Feature flags go by the decision asked",
+  "why": "Adding a flag in code is DIS-04, but 10% targeting and rollout are DIS-01/DIS-06."
+ },
+ {
+  "id": "R27",
+  "class": "DIS-06",
+  "second": "MOMENT",
+  "confidence": "low",
+  "rule": "retiring a running system",
+  "why": "Retirement timeline with a notice to developers."
+ },
+ {
+  "id": "R28",
+  "class": "DIS-01",
+  "second": "DIS-03",
+  "confidence": "medium",
+  "rule": "(a) dependency order",
+  "why": "Plan limits come before gateway enforcement."
+ },
+ {
+  "id": "R29",
+  "class": "DIS-01",
+  "second": "DIS-04",
+  "confidence": "medium",
+  "rule": "(a) dependency order",
+  "why": "Which steps to track precedes instrumenting."
+ },
+ {
+  "id": "R30",
+  "class": "DIS-06",
+  "second": "DIS-05",
+  "confidence": "medium",
+  "rule": "(a) default order DIS-06 before DIS-05",
+  "why": "Migration plan, then banner text."
+ },
+ {
+  "id": "R31",
+  "class": "DIS-04",
+  "second": "DIS-05",
+  "confidence": "medium",
+  "rule": "content for people who build the product goes with the discipline whose decisions it records",
+  "why": "Contributor guide records code practice."
+ },
+ {
+  "id": "R32",
+  "class": "DIS-04",
+  "second": "DIS-02",
+  "confidence": "medium",
+  "rule": "What the user sees is DIS-02; how the code produces it is DIS-04",
+  "why": "Implement remappable shortcuts in a component."
+ },
+ {
+  "id": "R33",
+  "class": "DIS-03",
+  "second": "DIS-06",
+  "confidence": "medium",
+  "rule": "one discipline's work with a deadline stays in that discipline",
+  "why": "Splitting the monolith into modules."
+ },
+ {
+  "id": "R34",
+  "class": "DIS-04",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "unit tests"
+ },
+ {
+  "id": "R35",
+  "class": "DIS-05",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "API reference docs"
+ },
+ {
+  "id": "R36",
+  "class": "DIS-04",
+  "second": null,
+  "confidence": "high",
+  "rule": "pipeline that only builds and tests code is DIS-04",
+  "why": "Build caching."
+ },
+ {
+  "id": "R37",
+  "class": "DIS-01",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "target users"
+ },
+ {
+  "id": "R38",
+  "class": "DIS-02",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "command-line interface output"
+ },
+ {
+  "id": "R39",
+  "class": "DIS-04",
+  "second": "DIS-03",
+  "confidence": "low",
+  "rule": "inside a single part is DIS-04",
+  "why": "Rehash strategy inside auth."
+ },
+ {
+  "id": "R40",
+  "class": "DIS-05",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "tutorial"
+ },
+ {
+  "id": "R41",
+  "class": "DIS-06",
+  "second": "MOMENT",
+  "confidence": "low",
+  "rule": "work after the occasion goes to the discipline whose subject it reviews",
+  "why": "Incident review of failed logins."
+ },
+ {
+  "id": "R42",
+  "class": "DIS-03",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "connection between services"
+ },
+ {
+  "id": "R43",
+  "class": "DIS-03",
+  "second": "DIS-04",
+  "confidence": "medium",
+  "rule": "technology choice whose reach is not stated is DIS-03",
+  "why": "Database choice for sensor data."
+ },
+ {
+  "id": "R44",
+  "class": "DIS-02",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "information architecture"
+ }
+]

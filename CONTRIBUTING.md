@@ -1,171 +1,79 @@
 # Contributing
 
-How to add to caliper: rules, measuring checks, skills and eval cases. Read [ARCHITECTURE.md](ARCHITECTURE.md) first for why the library is shaped this way; this file is how.
+How to add to caliper and what the automated check holds you to. [TAXONOMY.md](TAXONOMY.md) says which discipline owns which kind of decision; read it before deciding where a skill goes.
 
 ## Setting up
 
 ```
-npm install              # Playwright and axe-core, into ./node_modules
-npm run tools:install    # headless Chromium, into ./.tools/browsers (about 200 MB, git-ignored)
-npm run check            # everything below, then the tests
+npm run check    # the layout check, then its unit tests
 ```
 
-Nothing is installed globally. Node 20 or later; the repository is tested on Node 24.
+There are no dependencies to install. Node 20 or later; CI runs Node 24. The check reads files only: no model, no network.
+
+## Layout
+
+```
+.claude-plugin/plugin.json       the manifest; its "skills" key lists every folder that holds skills
+design/                          the Design discipline
+  README.md                      what Design decides, its phases, framework, gate and skills
+  FRAMEWORK.md                   its principles (a proposal until the owner ratifies it)
+  understand/<skill>/SKILL.md    phase 1: understand the context of use
+  specify/README.md              phase 2: specify what the interface must let people do (no skill yet)
+  produce/<skill>/SKILL.md       phase 3: produce design solutions
+  evaluate/<skill>/SKILL.md      phase 4: evaluate the design; the gate design-audit lives here
+product/ architecture/ engineering/ writing/ operations/ moments/
+                                 one README each; not built, so no skills
+protocol/                        shared records used by every discipline
+  setup/                         the setup skill and its script
+  templates/                     the files setup copies into a project's design folder
+  references/shared-files.md     what each shared file holds, who writes it, and the approval rule
+commands/design.md               /caliper:design [phase] <request>
+commands/auto.md                 /caliper:auto <request>
+scripts/check.mjs, tests/        the check and its unit tests
+taxonomy/                        the evidence reports and sorting test behind TAXONOMY.md
+.claude/CLAUDE.md                what a Claude Code session in this repository loads first
+TAXONOMY.md ARCHITECTURE.md DECISIONS.md ROADMAP.md
+                                 what each discipline owns, how the library is built, what is decided, what is next
+```
+
+Claude Code loads skills from each folder listed in the manifest's `skills` key; each listed folder holds `<skill>/SKILL.md` folders. A skill's command name is `/caliper:<skill>`, and Claude also loads it on its own when a request matches its description. The two files in `commands/` are commands only a person runs (`disable-model-invocation: true`), so they never compete with the skills.
+
+## Add a skill to a phase
+
+1. Decide which discipline owns the decision the skill makes, by the taxonomy's split question and border rules. Only Design is built; a skill for another discipline waits until that discipline is built and its phases are decided.
+2. Decide which of Design's phases the skill serves, and create `design/<phase>/<name>/SKILL.md`. The name says what the skill produces, in lowercase words joined by hyphens, and equals the folder name. The skill says which principle of `design/FRAMEWORK.md` its phase answers for (understand: Fit, specify: Achievable, produce: Clear, evaluate: Evidenced), because each phase's skills are answerable for making that principle true (D48).
+3. If it is the first skill in its phase folder, add the folder to `skills` in `.claude-plugin/plugin.json` (for example `"./design/specify/"`); otherwise its skills do not load.
+4. Add a row for it to the table in `commands/design.md`, with its phase and when to use it.
+5. Put detail the skill needs only sometimes in `references/` inside its folder, and list each file under `## References` with when to load it, so the skill costs little context when it loads.
+6. Run `npm run check`.
+
+A skill file has frontmatter with `name` and `description` only, then a purpose paragraph and the sections `## Contract` (Reads, Writes, Done when, Next skill), `## Steps` and `## References`. The skills in the repository follow this shape; the check does not enforce the body.
+
+## The description
+
+```yaml
+description: "Use when <triggers, in the words people use>; produces <output>. Not for <closest near-miss>, use <other-skill>."
+```
+
+The description decides when Claude loads the skill, so write the triggers as people say them. The "Not for" sentence names the closest request that belongs elsewhere. When no built skill covers that request, end the clause by naming the discipline or phase that owns it instead (for example "which belongs to the Engineering discipline (not built yet)"). Wrap the description in double quotes, since `: ` inside plain YAML breaks the frontmatter and Claude Code then ignores it.
+
+## Paths in skills
+
+Claude Code replaces `${CLAUDE_PLUGIN_ROOT}` with the plugin's folder inside `SKILL.md` and command files, not inside reference files and not in the Bash tool's environment. Write plugin paths in full in `SKILL.md`, and wrap them in double quotes inside a shell command (`node "${CLAUDE_PLUGIN_ROOT}/protocol/setup/scripts/setup.mjs" …`). Never write state into the plugin folder; it is replaced on every update. Files the skills write go in the user's project, as `protocol/references/shared-files.md` describes, and owner-approved files are written only after the user says yes.
 
 ## What `npm run check` enforces
 
-`npm run check` (`scripts/check.mjs`) runs these, then `npm test`. It makes no model calls, and the GitHub workflow runs the same command.
+- Every `SKILL.md` has `name` and `description` frontmatter, and `name` equals its folder; no two skills share a name.
+- Every description follows the pattern above, and every skill it names exists.
+- Every skill sits in a Design phase folder (`design/understand`, `specify`, `produce` or `evaluate`) or in `protocol/`. A skill anywhere else fails, including in a discipline that is not built.
+- Every file a skill or command points to (`${CLAUDE_PLUGIN_ROOT}/…`, or `references/…` inside the skill's folder) exists.
+- The table in `commands/design.md` lists exactly the skills in Design's phase folders, each under its phase; the table in `commands/auto.md` lists every discipline folder once, marked "skeleton" or "built" when it holds skills and "not built" when it does not; every `caliper:<skill>` a command names exists.
+- Every discipline folder has a `README.md`.
+- The manifest's `skills` key lists exactly the phase folders that hold skills, plus `protocol/`.
 
-| Check | Fails when |
-|---|---|
-| Benchmark catalogs | A rule lacks a field, has an unknown field, a malformed or duplicate id, a source URL that is not https, or is out of id order |
-| Skill catalog | An entry lacks a field, or has a bad layer, phase, status or warrant; a duplicate id or name |
-| Gates | A gate is malformed, selects nothing, or has no matching skill in the skill catalog (and the reverse) |
-| Skill files | A skill breaks the contract in [references/skill-contract.md](references/skill-contract.md); a folder has no catalog entry; a `v1` skill has no folder (allowed only with `--allow-missing`) |
-| Measuring check registry | A measured rule has no check module, a module decides a rule that is not measured by it, or a module lacks its pass and fail fixtures |
-| Generated files | `references/benchmarks/*.md` or the README tables differ from the catalogs |
-| Tests | Any test in `tests/` fails: the verdict rule's fixed cases, evidence and catalog validators, every measuring check on its fixtures, the inventory |
-
-`npm run check -- --allow-missing` lets `v1` skills be missing while the library is being built. The final check runs without it.
-
-## The rule that matters most
-
-Every rule names a real source, and states no number its source does not state. A WCAG rule quotes WCAG's threshold; a rule from Nielsen's heuristics states no threshold, since the heuristics give none. Where no standard states a rule, the source is `caliper, judged convention`, the `note` says plainly that no standard states it, and the `url` points to the best reading that explains the idea. Never attribute a rule to a standard that does not say it.
-
-## Add a rule
-
-Rules live in one catalog per layer, `catalog/benchmarks/<LAYER>.json` (`INT`, `STR`, `INF`, `ACT`, `CON`, `DEL`). The catalog is the single source; never edit `references/benchmarks/*.md` or the README tables by hand.
-
-1. Take the next unused number in the layer. Ids are never reused: to remove a rule, add `"retired": { "on": "YYYY-MM-DD", "reason": "…" }` and leave it in place.
-2. Write the rule. Every field is required except `not_applicable_when`, `retired` and `source.note`:
-
-```json
-{
-  "id": "INF-001",
-  "statement": "All visible text has enough contrast with its background: at least 4.5:1, or 3:1 for large-scale text.",
-  "method": "measured",
-  "check": {
-    "name": "text-contrast",
-    "threshold": "Contrast ratio at least 4.5:1 for text, at least 3:1 for large-scale text, as computed by axe-core's color-contrast rule."
-  },
-  "evidence": {
-    "kinds": ["measurement"],
-    "description": "For each failing element: its selector, the page URL, the measured ratio and the required ratio."
-  },
-  "severity": "major",
-  "quality": "accessibility",
-  "source": {
-    "name": "WCAG 2.2",
-    "clause": "Success Criterion 1.4.3 Contrast (Minimum), Level AA",
-    "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum"
-  }
-}
-```
-
-| Field | Content |
-|---|---|
-| `id` | Layer prefix, hyphen, three digits |
-| `statement` | One plain sentence, ending in a full stop, that is true when the rule passes. Write it so pass or fail can be decided; there is no partial state |
-| `method` | `measured` (a script decides) or `judged` (the model decides). If a script can decide it, it is measured |
-| `check` | Measured: `{ "name": "<check module name>", "threshold": "<what the script compares>" }`. Judged: `{ "steps": ["…", "…"] }`, the exact steps to follow, ending in when it passes and when it fails |
-| `evidence` | `{ "kinds": [...], "description": "…" }`: which pointer kinds a finding may use (`file`, `selector`, `measurement`, `screenshot`; see [references/evidence.md](references/evidence.md)) and what they must show |
-| `severity` | `veto` (must not ship; cannot be excepted), `major` (must be fixed or excepted before `SHIP`), `minor` (reported, never blocks) |
-| `quality` | `"accessibility"`, `"performance"` or `null` |
-| `source` | `{ "name", "clause", "url", "note"? }`. `clause` may be `""` when the source has none; `url` must be https |
-| `not_applicable_when` | Optional. The only condition under which the rule may be `n/a`, written as that condition ("The page has no form field."), never as the condition under which the rule applies. Leave it out when the rule always applies |
-
-3. Run `npm run generate`, then `npm run check`.
-
-Severity guidance: keep `veto` for failures that make the product unusable or unsafe for some people (for example a keyboard trap). Most WCAG AA criteria are `major`.
-
-## Add a measuring check
-
-A measured rule is decided by a module in `scripts/measure/checks/`, named after `check.name`. The runner loads every module in that folder; nothing else needs registering.
-
-```js
-// scripts/measure/checks/<check-name>.mjs
-export const name = '<check-name>';         // equals the file name and the rule's check.name
-export const rules = ['INF-004'];            // the rule ids this module decides
-export const needs = 'browser';              // 'browser' (a rendered page) or 'source' (project files)
-
-// Browser checks get { url, openPage, axeSource, rules }; source checks get { sourceDir, rules }.
-// openPage({ viewport: { width, height } }) opens a fresh page at the target and returns a Playwright Page.
-export async function run({ url, openPage }) {
-  const page = await openPage({ viewport: { width: 1280, height: 800 } });
-  // … measure …
-  return [
-    {
-      rule: 'INF-004',
-      state: 'fail',                         // 'pass', 'fail', 'unknown' or 'n/a'
-      values: { measured: 3 },               // the raw measurements, for the report
-      evidence: [{ kind: 'measurement', value: '3 px', threshold: 'at least 4 px', selector: '#x', url }],
-      reason: null,                          // required for unknown and n/a
-    },
-  ];
-}
-```
-
-A check that reports elements it finds itself, rather than through axe-core, names them with `evaluateWithSelector` from `scripts/measure/page-selector.mjs`, so every check writes selectors the same way.
-
-The runner validates what a check returns: a `fail` without valid evidence, or a missing result, becomes `unknown`. A check that throws or takes longer than 60 seconds leaves its rules `unknown`. Return `unknown` with a reason whenever the measurement cannot decide (axe-core's "incomplete" results, for example); never return `pass` for something not measured.
-
-Fixtures and tests:
-
-- Browser checks: add `tests/fixtures/pages/<check-name>-pass.html` and `<check-name>-fail.html`. Source checks: add folders `tests/fixtures/source/<check-name>-pass/` and `-fail/`. Each page is small, self-contained (inline CSS, no network), and plants exactly the defect the check looks for, with a comment saying so.
-- `tests/measure.test.mjs` runs every browser check on its two pages automatically: the passing page must exit 0 with every rule `pass`, the failing page must exit 1 with valid evidence. Add one specific test asserting the measured value and selector, as the existing checks do.
-- `npm run check` fails if the module or either fixture is missing.
-
-Runner output (`scripts/measure/run.mjs --out`), which `scripts/audit.mjs` reads:
-
-```json
-{
-  "format": "caliper-measure/1",
-  "target": "index.html",
-  "resolvedTarget": "/abs/path/index.html",
-  "url": "file:///abs/path/index.html",
-  "gate": "interface-audit",
-  "measuredAt": "2026-12-06T19:43:02.200Z",
-  "exitCode": 1,
-  "problems": [],
-  "tools": { "playwright": "1.65.2", "axe-core": "4.14.1", "chromium": "159.0.8154.6" },
-  "findings": [
-    { "rule": "INF-001", "state": "fail", "method": "measured", "check": "text-contrast", "values": {}, "evidence": [], "reason": null }
-  ]
-}
-```
-
-## Add a judged rule
-
-A judged rule needs no code. Its `check.steps` must be specific enough that two careful people reach the same state: say what to look at (a screenshot at a stated width, a selector, a file), what to compare, and the exact pass and fail conditions. Prefer evidence kinds the validator can verify (`file`, `screenshot`). Where a judged rule could become measured later, say so in `source.note`.
-
-The model's judged findings follow the file shape in [references/evidence.md](references/evidence.md).
-
-## Add a gate
-
-Gates are defined in `catalog/gates.json` as a selection over the catalogs: `{ "layers": [...] }`, `{ "quality": [...] }` or `{ "all": true }`. Each gate has a skill of the same name ending in `-audit`, listed in `catalog/skills.json` with phase `Verify`. The gate skill is short: it points to [references/audit-procedure.md](references/audit-procedure.md), names its benchmark file, and adds only what is specific to it. Copy `skills/interface-audit/SKILL.md`.
-
-## Add a skill
-
-1. Find its entry in `catalog/skills.json` (all 29 planned skills are there) and set `status` to `v1` if it is not. A new skill needs an entry: `id` (`<LAYER>-<n>`), `name`, `layer`, `phase` (`null` only for `PRO`), `status`, `trigger`, `input`, `output`, and `warrant`: `{ "basis": "requested" | "standard", "detail": "…" }`, the reason it exists.
-2. Create `skills/<name>/SKILL.md` following [references/skill-contract.md](references/skill-contract.md). Copy the shape of `skills/design-setup/SKILL.md` (a Define-style skill) or `skills/interface-audit/SKILL.md` (a gate).
-3. Put detail in `references/` and list it under `## References` with when to load it. Shared rules (Intent, approval, evidence) live in `references/` already; point to them rather than restating them.
-4. Run `npm run generate` (the README skill table) and `npm run check`.
-
-Naming: skills are named after what they produce, lowercase with hyphens; gates end in `-audit`; check modules are named after what they measure; fixtures are `<check-name>-pass` and `<check-name>-fail`.
-
-## Add an eval case
-
-Evals run the plugin in fresh Claude Code sessions with `claude plugin eval`. They cost money and are run by hand, never in CI. [evals/README.md](evals/README.md) is the guide: what a case is, how the answer is kept from the gate, the exact files of a case, how to run and how to read the results.
-
-Run every case through the runner, never with `claude plugin eval` directly:
-
-```
-npm run eval -- <case or prefix> --model <model> --max-cost-usd <usd> [--runs 1]
-```
-
-The runner (`scripts/eval-run.mjs`) loads a copy of the plugin without `tests/`, the git history or earlier results, puts the real Node folder first on PATH (the session's sandbox refuses version-manager shims under the home folder), checks every run's trace for attempts to reach the eval cases, and writes the committed record, `evals/results.json` and `evals/RESULTS.md`. A direct `claude plugin eval .` loads the whole repository as the plugin and records nothing.
+Then it runs the unit tests in `tests/`. `claude plugin validate . --strict` is a separate check of the manifest by Claude Code itself; run it before a pull request. Its warning that the plugin has no icon is expected until an icon is made (ROADMAP.md, housekeeping).
 
 ## Style
 
-- Code: plain ES modules, Node standard library plus `playwright` and `axe-core`. Names say what things mean; comment only a reason or a constraint the code cannot show, in one line. Every script supports `--help` and uses exit codes 0 (ran, nothing failed), 1 (ran, failures found) and 2 (could not run).
-- Prose: plain and direct, British spelling, a reason with every rule, no marketing tone, no invented statistics. Explain a term the first time it is used.
+- Code: plain ES modules and the Node standard library. Names say what things mean; comment only a reason or a constraint the code cannot show, in one line.
+- Prose: plain and direct, British spelling, a reason with every rule, no marketing tone, no invented statistics. Explain a term the first time it is used. Name a real source for anything presented as coming from a standard, and say plainly when something is the library's own choice.

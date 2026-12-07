@@ -1,0 +1,354 @@
+[
+ {
+  "id": "R01",
+  "class": "DIS-01",
+  "second": null,
+  "confidence": "high",
+  "rule": "- offering as sold",
+  "why": "tier placement is what the offering consists of"
+ },
+ {
+  "id": "R02",
+  "class": "DIS-04",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "refactor inside one part"
+ },
+ {
+  "id": "R03",
+  "class": "DIS-05",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "README for tool users"
+ },
+ {
+  "id": "R04",
+  "class": "DIS-02",
+  "second": "DIS-04",
+  "confidence": "medium",
+  "rule": "(a)",
+  "why": "grouping is design, code follows"
+ },
+ {
+  "id": "R05",
+  "class": "DIS-02",
+  "second": "DIS-01",
+  "confidence": "medium",
+  "rule": "user research goes with the decision it informs",
+  "why": "requirements for interaction from user research"
+ },
+ {
+  "id": "R06",
+  "class": "DIS-02",
+  "second": "DIS-05",
+  "confidence": "medium",
+  "rule": "words users act on",
+  "why": "decline message users act on"
+ },
+ {
+  "id": "R07",
+  "class": "DIS-03",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "service boundary"
+ },
+ {
+  "id": "R08",
+  "class": "DIS-01",
+  "second": "DIS-03",
+  "confidence": "medium",
+  "rule": null,
+  "why": "scope of offline need"
+ },
+ {
+  "id": "R09",
+  "class": "DIS-02",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "usability test"
+ },
+ {
+  "id": "R10",
+  "class": "DIS-03",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "architecture decision record"
+ },
+ {
+  "id": "R11",
+  "class": "DIS-04",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "debugging test"
+ },
+ {
+  "id": "R12",
+  "class": "DIS-03",
+  "second": null,
+  "confidence": "high",
+  "rule": "- an interface called by code",
+  "why": "API contract"
+ },
+ {
+  "id": "R13",
+  "class": "DIS-02",
+  "second": null,
+  "confidence": "high",
+  "rule": "design tokens values",
+  "why": "colour values"
+ },
+ {
+  "id": "R14",
+  "class": "DIS-04",
+  "second": "DIS-03",
+  "confidence": "medium",
+  "rule": "quality goes where the decision belongs",
+  "why": "limits and failing build are code and build checks"
+ },
+ {
+  "id": "R15",
+  "class": "DIS-03",
+  "second": "DIS-01",
+  "confidence": "medium",
+  "rule": "system-wide qualities",
+  "why": "availability versus consistency"
+ },
+ {
+  "id": "R16",
+  "class": "DIS-02",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "navigation"
+ },
+ {
+  "id": "R17",
+  "class": "DIS-04",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "query fix inside one part"
+ },
+ {
+  "id": "R18",
+  "class": "DIS-05",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "release notes"
+ },
+ {
+  "id": "R19",
+  "class": "DIS-02",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "checkout flow"
+ },
+ {
+  "id": "R20",
+  "class": "MOMENT",
+  "second": "DIS-06",
+  "confidence": "medium",
+  "rule": "(b)",
+  "why": "fixed date, several disciplines, checklist"
+ },
+ {
+  "id": "R21",
+  "class": "DIS-05",
+  "second": "NONE",
+  "confidence": "medium",
+  "rule": "messages to people who already use the product, including on a trial",
+  "why": "trial onboarding emails"
+ },
+ {
+  "id": "R22",
+  "class": "DIS-01",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "scope cut"
+ },
+ {
+  "id": "R23",
+  "class": "DIS-04",
+  "second": "DIS-02",
+  "confidence": "medium",
+  "rule": "names are code, values are design",
+  "why": "renaming in code"
+ },
+ {
+  "id": "R24",
+  "class": "DIS-02",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "voice interaction"
+ },
+ {
+  "id": "R25",
+  "class": "DIS-06",
+  "second": null,
+  "confidence": "high",
+  "rule": "switching flags in production",
+  "why": "staged rollout"
+ },
+ {
+  "id": "R26",
+  "class": "DIS-04",
+  "second": "DIS-06",
+  "confidence": "medium",
+  "rule": "adding a flag inside one part's code",
+  "why": "add flag in code"
+ },
+ {
+  "id": "R27",
+  "class": "DIS-06",
+  "second": "MOMENT",
+  "confidence": "low",
+  "rule": "retiring a running system",
+  "why": "notice follows timeline, fixed date unclear"
+ },
+ {
+  "id": "R28",
+  "class": "DIS-01",
+  "second": "DIS-03",
+  "confidence": "medium",
+  "rule": "(a)",
+  "why": "limits per plan come first, enforcement follows"
+ },
+ {
+  "id": "R29",
+  "class": "DIS-01",
+  "second": "DIS-04",
+  "confidence": "medium",
+  "rule": "(a) what product analytics records",
+  "why": "which steps to track, then instrument"
+ },
+ {
+  "id": "R30",
+  "class": "DIS-06",
+  "second": "DIS-05",
+  "confidence": "medium",
+  "rule": "(a)",
+  "why": "migration plan then banner text"
+ },
+ {
+  "id": "R31",
+  "class": "DIS-04",
+  "second": null,
+  "confidence": "medium",
+  "rule": "content goes with the discipline whose decisions it records",
+  "why": "contributor guide for builders"
+ },
+ {
+  "id": "R32",
+  "class": "DIS-02",
+  "second": "DIS-04",
+  "confidence": "medium",
+  "rule": "(a)",
+  "why": "what interface must let users do, code follows"
+ },
+ {
+  "id": "R33",
+  "class": "DIS-03",
+  "second": "NONE",
+  "confidence": "medium",
+  "rule": null,
+  "why": "splitting a module out of system"
+ },
+ {
+  "id": "R34",
+  "class": "DIS-04",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "unit tests"
+ },
+ {
+  "id": "R35",
+  "class": "DIS-05",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "API reference"
+ },
+ {
+  "id": "R36",
+  "class": "DIS-04",
+  "second": null,
+  "confidence": "high",
+  "rule": "pipeline that only builds and tests",
+  "why": "build caching"
+ },
+ {
+  "id": "R37",
+  "class": "DIS-01",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "target users"
+ },
+ {
+  "id": "R38",
+  "class": "DIS-02",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "CLI output is interface"
+ },
+ {
+  "id": "R39",
+  "class": "DIS-04",
+  "second": "DIS-03",
+  "confidence": "medium",
+  "rule": null,
+  "why": "hash migration inside auth"
+ },
+ {
+  "id": "R40",
+  "class": "DIS-05",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "tutorial"
+ },
+ {
+  "id": "R41",
+  "class": "DIS-06",
+  "second": "DIS-04",
+  "confidence": "medium",
+  "rule": "work after the occasion goes to the discipline reviewed",
+  "why": "review of login incident"
+ },
+ {
+  "id": "R42",
+  "class": "DIS-03",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "service integration"
+ },
+ {
+  "id": "R43",
+  "class": "DIS-03",
+  "second": null,
+  "confidence": "high",
+  "rule": "a database",
+  "why": "storage choice"
+ },
+ {
+  "id": "R44",
+  "class": "DIS-02",
+  "second": null,
+  "confidence": "high",
+  "rule": null,
+  "why": "information architecture"
+ }
+]

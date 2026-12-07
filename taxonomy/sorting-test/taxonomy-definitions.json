@@ -1,0 +1,69 @@
+{
+  "question": "Place each request in the one class that owns the kind of decision the request asks for.",
+  "classes": [
+    {
+      "id": "DIS-01",
+      "label": "Product",
+      "definition": "Decides what the product is for: which users and problems it serves, what it must achieve, what is in and out of scope, and in what order it is delivered.",
+      "covers": "Product vision and goals; choice of target users, markets and the problems to solve; positioning, business model and pricing; which user needs the product will meet and their priority; scope, roadmap and the content of each release; success measures, what product analytics records, and whether the product is meeting them; what the offering consists of as sold (editions, packages).",
+      "does_not_cover": "How the chosen users carry out their tasks and what the interface must let them do (DIS-02); how the system is divided (DIS-03); how anything is built, run or explained (DIS-04, DIS-06, DIS-05); how the work is scheduled and staffed (NONE)."
+    },
+    {
+      "id": "DIS-02",
+      "label": "Design",
+      "definition": "Decides how people experience and use the product: what they perceive and do at each point, and how the interface responds, for any interface a person operates directly (screen, voice, command line, physical device).",
+      "covers": "The context of use (who the chosen users are in practice, their tasks, equipment and environment); user requirements for the interaction; information architecture (how content and navigation are organised for users); flows, interaction and states; layout and visual presentation of the interface, including the values recorded as design tokens; the words on controls, prompts and messages that users act on; accessibility of the interaction; usability evaluation with users.",
+      "does_not_cover": "Which users to serve and which needs to meet first (DIS-01); the code that renders the interface (DIS-04); help, guides and reference content (DIS-05); interfaces called by code, such as APIs (DIS-03); brand identity and marketing graphics (NONE)."
+    },
+    {
+      "id": "DIS-03",
+      "label": "Architecture",
+      "definition": "Decides how the system is divided into parts and how those parts connect to each other and to the outside world, including the qualities the whole system must have.",
+      "covers": "Components or services and their responsibilities; interfaces and contracts between parts, including APIs called by other systems; where data is stored and which part owns it; integration with external systems; technology and platform choices that bind more than one part; deployment topology; system-wide qualities such as availability, scalability and security boundaries; records of architecture decisions.",
+      "does_not_cover": "Structure inside a single part (DIS-04); what the offering consists of as sold (DIS-01); the day-to-day running of environments (DIS-06)."
+    },
+    {
+      "id": "DIS-04",
+      "label": "Engineering",
+      "definition": "Decides how the code inside each part is structured, written, tested and kept healthy, within the division the architecture sets.",
+      "covers": "Detailed design inside one part (modules, classes, algorithms, data structures); writing code, including implementing a given interface design; code review; unit and integration tests; debugging; refactoring and dependency upkeep; version control, builds, and pipelines that only build and test the code; instrumenting the code to record the measures DIS-01 chose; comments and documentation kept in the code for its maintainers; performance and security of the code itself.",
+      "does_not_cover": "Decisions that bind more than one part (DIS-03); how the interface should look or behave (DIS-02); releasing, deploying and running in production (DIS-06); documentation for people who use the product (DIS-05)."
+    },
+    {
+      "id": "DIS-05",
+      "label": "Writing",
+      "definition": "Decides how the product is explained to the people who use it: the information they read to learn it, look things up, solve problems or keep up with changes, wherever that information appears.",
+      "covers": "User guides, tutorials, help pages and reference; embedded help that explains concepts, such as help panels and explanatory tooltips; documentation for developers who use the product's API; release notes; messages to people who already use the product, such as onboarding emails, change notices and maintenance warnings, including notices shown in the interface that users read but do not act on; terminology and style for explanatory content; review, translation, publishing and upkeep of that content.",
+      "does_not_cover": "Words on controls, prompts and messages that users act on (DIS-02); comments and documentation kept in the code for its maintainers (DIS-04); documents that record decisions for the people building the product (the discipline that owns the decision); messages to win people who are not yet users, and other marketing and sales copy (NONE)."
+    },
+    {
+      "id": "DIS-06",
+      "label": "Operations",
+      "definition": "Decides how the product is delivered to where it runs and kept running there.",
+      "covers": "Environments and infrastructure configuration; release packaging, and pipelines that release or deploy; switching features on or off in production to roll out or roll back; monitoring and alerting; incident response; backup and recovery; capacity and cost of running; access and patching in production; retiring a running system.",
+      "does_not_cover": "The shape of the system's parts and their connections (DIS-03); building and testing the code (DIS-04); what goes into a release (DIS-01)."
+    },
+    {
+      "id": "MOMENT",
+      "label": "Moments",
+      "definition": "Orders the disciplines' work for one occasion with a fixed date that needs decisions from two or more disciplines, such as a launch or a major release; it decides nothing itself and hands each decision to its discipline.",
+      "covers": "Sequencing and checklists for such an occasion.",
+      "does_not_cover": "Any single kind of decision, even when it is made for a launch (the owning discipline); one discipline's work with a deadline (that discipline); work after the occasion, such as a review (the discipline whose subject it reviews); the mechanics of deploying (DIS-06)."
+    }
+  ],
+  "rules": [
+    "(a) A request that asks for two decisions is placed with the decision the other depends on; that discipline makes its decision and hands the rest to the discipline that owns it. Where the request does not show which depends on which, take this order: DIS-01, DIS-02, DIS-03, DIS-04, DIS-06, DIS-05. (b) A request for an occasion with a fixed date that needs decisions from two or more disciplines goes to MOMENT, and (b) is applied before (a). One discipline's work with a deadline stays in that discipline; work after the occasion, such as a review, goes to the discipline whose subject it reviews.",
+    "Choosing which users and problems to serve, and which needs to meet first, is DIS-01; finding out how the chosen users do their tasks, and specifying what the interface must let them do, is DIS-02; user research goes with the decision it informs.",
+    "A structural decision that binds more than one part of the system, or how the system connects to the outside, is DIS-03; one that stays inside a single part is DIS-04. A technology choice whose reach the request does not state is DIS-03 if other parts would have to follow it or connect through it (a database, a message system, the language or framework for the product) and DIS-04 if only one part's code would use it (a library inside one service); if that cannot be told, DIS-03, which hands any choice internal to one part down to DIS-04.",
+    "What the user sees, hears and does is DIS-02; how the code produces it is DIS-04. Design decisions expressed in code, such as design tokens for colour, spacing and type, are DIS-02 for their values and DIS-04 for the code that stores and applies them.",
+    "Words that users act on (labels, prompts, error and confirmation messages) are DIS-02; information users read to learn, look things up or solve problems, even inside the interface, is DIS-05; content for people who build the product goes with the discipline whose decisions it records; comments in code are DIS-04. Messages to people who already use the product, including on a trial, such as onboarding emails, change notices and maintenance warnings, are DIS-05; messages to win people who are not yet users are NONE. A notice users read but do not act on is DIS-05 even inside the interface; the words on any control it carries are DIS-02.",
+    "An interface a person operates directly is DIS-02; an interface called by code, such as an API, is DIS-03 for its contract and DIS-04 for its implementation.",
+    "What the offering consists of as sold is DIS-01; how the software is divided into parts is DIS-03.",
+    "Building and testing code is DIS-04; releasing, deploying and running it is DIS-06; deciding what goes into a release is DIS-01. A pipeline that only builds and tests code is DIS-04; one that packages, releases or deploys it is DIS-06. Feature flags go by the decision asked: who gets a feature, DIS-01; a flag system several parts share, DIS-03; adding a flag inside one part's code, DIS-04; switching flags in production to roll out or roll back, DIS-06.",
+    "A request about a quality (security, accessibility, performance, privacy, reliability) goes where the decision it asks for belongs, not by the quality."
+  ],
+  "unplaced": {
+    "id": "NONE",
+    "meaning": "The request asks for no decision about the product: for example marketing and sales, including messages to win people who are not yet users; hiring and team management; scheduling and staffing the work; contracts and purchasing; enterprise IT; data science; or research unrelated to a product being built."
+  }
+}
