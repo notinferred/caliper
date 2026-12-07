@@ -122,6 +122,8 @@ async function runBrowserChecks(plan, { browserContext, page: firstPage, axeSour
   const openPage = async ({ viewport } = {}) => {
     await page.setViewportSize(viewport ?? { width: 1280, height: 800 });
     await page.goto(url, { waitUntil: 'load', timeout: 30000 });
+    // Web fonts can arrive after the load event and change the layout checks measure; the check's time limit bounds this wait.
+    await page.evaluate(() => document.fonts.ready.then(() => true));
     return page;
   };
   // A check that timed out may still be driving its page, so the checks after it get a new page.
