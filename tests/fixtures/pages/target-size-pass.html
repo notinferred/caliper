@@ -8,6 +8,8 @@
   .toolbar button { width: 32px; height: 32px; margin-right: 4px; }
   /* Small but spaced: each 16 px button sits 40 px from the next, so 24 px circles on them do not meet. */
   .spaced button { width: 16px; height: 16px; padding: 0; margin-right: 24px; }
+  /* Rows are kept apart by a fixed margin, so the spacing does not depend on a platform's font metrics. */
+  .toolbar, .spaced { margin: 24px 0; }
 </style>
 </head>
 <body>
