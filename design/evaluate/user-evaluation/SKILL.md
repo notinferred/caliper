@@ -1,16 +1,16 @@
 ---
 name: user-evaluation
-description: "Use when someone wants to find out whether people can actually use the design, asks to plan or run a usability test or user trial, has notes, recordings or transcripts from sessions in which people tried the design's tasks to write up, or the gate found Evidenced does not hold; produces a trial plan, or a record in caliper/design/evaluations of who tried which tasks under what conditions, what happened and what was done about each problem, written only after the user says yes. Not for judging whether the design is ready to ship, use design-audit; not for turning interview or survey material into findings, use research-synthesis."
+description: "Use when someone wants to find out whether people can actually use the design, asks to plan or run a usability test or user trial, has notes, recordings or transcripts from sessions in which people tried the design's tasks to write up, or the gate found Evidenced does not hold; produces a trial plan, or a record in caliper/design/evaluations of who tried which tasks under what conditions, what happened and what was done about each problem, written only after the user says yes. Not for judging whether the design is ready to ship, use design-audit; not for turning interview or survey material into findings about who uses the product, use context-of-use."
 ---
 
-Finds out whether people can actually use the design, by planning a trial with people from its context of use, or a substitute whose limits are stated, and recording what happened and what was done about it. This is the evaluate phase's record and what the principle Evidenced is judged on (`design/FRAMEWORK.md`). The people who made a design cannot see it as a newcomer does, so neither the author nor an AI trying the design counts as a trial. The gate, `design-audit`, judges whether Evidenced holds; this skill gathers the evidence it judges.
+Finds out whether people can actually use the design, by planning a trial with people from its context of use, or a substitute whose limits are stated, and recording what happened and what was done about it. This is Design's term DES-E1, Evaluation with people (`design/TAXONOMY.md`), and the record the principle Evidenced is judged on (`design/FRAMEWORK.md`). The people who made a design cannot see it as a newcomer does, so neither the author nor an AI trying the design counts as a trial. The gate, `design-audit`, judges whether Evidenced holds; this skill gathers the evidence it judges.
 
 ## Contract
 
 - **Reads:** the product brief (`caliper/product/brief.md`), first; `caliper/design/context-of-use.md`; `caliper/design/tasks.md`; earlier records in `caliper/design/evaluations/`; the version of the design tried; the notes, recordings or transcripts the user points to.
 - **Writes:** for a trial that happened, one new file, `caliper/design/evaluations/<YYYY-MM-DD>-<topic>.md`, only after the user says yes to the exact text; later, outcomes appended to that file's "What was done about it", each after a yes; one entry appended to `caliper/decisions.md` for each problem accepted rather than fixed. A plan is printed, not saved.
 - **Done when:** for a plan, the user has it; for a record, the file is written, every observation in it points to its source and every quote matches it, and every problem without an outcome is listed as open; for outcomes, each one the user reported is appended; or the user has declined and nothing was written.
-- **Next skill:** the produce-phase skill that fixes each open problem; `design-audit` to judge Evidenced.
+- **Next skill:** for each open problem, the skill that owns what must change: `interface-structure`, `interaction`, `wording` or `presentation-and-operation`, or `context-of-use` or `task-requirements` when the trial showed the context or a requirement was wrong; `design-audit` to judge Evidenced.
 
 ## Steps
 

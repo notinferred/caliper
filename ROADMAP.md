@@ -9,7 +9,7 @@ Two terms used throughout. **The lead** is the agent that coordinated the work w
 - The default branch holds the library as restructured on 7 December 2026. The first design (a web audit library with rule lists, measuring scripts and a test harness) is superseded and kept under the git tag `v0.1-web-audit` (D53). A file that exists only in the tag is read with `git show v0.1-web-audit:<path>`, for example `git show v0.1-web-audit:skills/product-context/SKILL.md`.
 - The taxonomy of six disciplines is at version 0.3. Every rule and placement is the owner's decision (D80 to D84 for the last ones); only the phase groupings of the disciplines not yet built remain provisional.
 - Design is the only discipline with skills. Its framework of principles (FACE, in `design/FRAMEWORK.md`) was ratified by the owner on 7 December 2026 (D59 to D67), and its gate (`design-audit`, the audit skill that judges a design and gives the verdict) follows it.
-- A project's shared records live in `caliper/`, with Design's records, including the context of use, tasks and evaluations the gate judges from, in `caliper/design/` (D68 to D72). Design's twelve other skills were moved from the first design with only the edits needed to stop them pointing at removed things. They assume web pages in places and need rework; [design/README.md](design/README.md) lists what is wrong with each. The specify phase has `task-requirements`, written new, and `project-principles`. The evaluate phase has `user-evaluation`, written new, and the gate.
+- A project's shared records live in `caliper/`; Design's six (context of use with its research findings, tasks, guidance, the interface specification, evaluations) are in `caliper/design/` (D68 to D72, D91). Design has nine skills, one per kind of decision in `design/TAXONOMY.md` (D90, D91); the skills carried over from the first design were mapped onto it and retired or reworked. Design writes only to `caliper/`, never to a project's code.
 - On 7 December 2026 two checks were done: an independent review, by one reviewer checking the repository against the owner's decisions, and a cold-start test, by one reader with no context. Their findings were applied. What has never been done: a trial of the gate in a real session, and an end-to-end run on a project of the owner's.
 
 ## Waiting on the owner
@@ -18,9 +18,9 @@ Two terms used throughout. **The lead** is the agent that coordinated the work w
 
 This is what you get, checked against what you asked for. The framework (group 1) is already decided; its consequences are included so the sum stays visible.
 
-- **Aaron's pattern as he has it.** Design has four phases with their own names (understand, specify, produce, evaluate), a folder per phase, one named framework of four principles (one per phase), one gate giving SHIP, FIX, BLOCK or UNDECIDED, one entry command, and one router. Not taken from him: his points and threshold for the verdict.
+- **Aaron's pattern as he has it.** Design has four phases with their own names (understand, specify, produce, evaluate), a folder per phase, one named framework of four principles (each phase answering mainly for one), one gate giving SHIP, FIX, BLOCK or UNDECIDED, one entry command, and one router. Not taken from him: his points and threshold for the verdict.
 - **A few principles judged by their reasons.** Fit, Achievable, Clear and Evidenced. Two of them, Fit and Evidenced, are about people but can only be judged from a record: a written description of who uses the thing and in what conditions, and a record of people trying it. A project that has neither gets FIX however good its interface is (D64, D65). You saw this consequence before ratifying.
-- **Any interface.** The principles are worded for any interface, Clear (the produce phase) has skills serving it, written for web pages. Fit has one skill, which does a different job (it turns research into findings for the product brief). Achievable has one, `task-requirements`. Evidenced has one, `user-evaluation`; the gate judges it.
+- **Any interface.** The principles, the taxonomy and every skill are worded for any interface a person operates; each kind of decision has one skill, with references per kind of interface (screen, voice, command line, print). Physical controls rest on no source read.
 - **A proper taxonomy with no overlap.** Six disciplines stand with every border decided (group 2, D80 to D84). The sorting tests show that one AI model applies the text consistently; they cannot show that the borders are the ones you want.
 
 ### The decisions, in five groups
@@ -33,7 +33,7 @@ Each group can be decided on its own. Inside each, the points are listed with op
 
 **Group 3. The library's name.** The records folder was decided on 7 December 2026 (D68 to D72). The name `caliper` was chosen when the library measured things; keep it or rename. The owner deferred it as "irrelevant now". It must be settled before the README gets an install line or the plugin is submitted, because renaming after people install breaks their commands, and the icon is fixed on first submission. Blocks: the README's install line.
 
-**Group 4. Where moved skills belong, and what was left out.** Decided on 7 December 2026 (D73 to D78).
+**Group 4. Where moved skills belong, and what was left out.** Decided on 7 December 2026 (D73 to D78), then superseded by the map of D91.
 
 **Group 5. Your own practice.** Decided on 7 December 2026 (D86): the owner's practice is not gathered as evidence for the taxonomy, which follows its standards and his decisions. Running the router on real requests belongs to the Refine stage (D79).
 
@@ -43,11 +43,10 @@ In order. Each item needs the owner where it says so.
 
 1. **Ratify the framework.** Done on 7 December 2026 (D59 to D67).
 2. **Rework the shared records.** Done on 7 December 2026 (D68 to D72): records in `caliper/`, Design's three new records with templates, the brief read first, and no Intent vocabulary left in the protocol or the skills.
-3. **Settle the moved skills' placements.** Done on 7 December 2026 (D73 to D78): `design-principles` moved to specify as `project-principles`, and every moved skill marked as not reworked.
+3. **Settle the moved skills' placements.** Done on 7 December 2026 (D73 to D78); superseded by the map of D91.
 4. **Fill the specify phase.** Done on 7 December 2026: `task-requirements` writes `caliper/design/tasks.md` (D85). It rests on the principle Achievable and on D40; ISO 9241-210 clause 7.3 and ISO 9241-220 HCP.3.3 were read only as headings, so its steps are the library's own.
 5. **A skill for trying the design with people.** Done on 7 December 2026: `user-evaluation` plans trials and writes `caliper/design/evaluations/` (D87). ISO 9241-210 clause 7.5 and ISO 9241-220 HCP.3.5 were read only as headings, so its steps are the library's own.
-6. **Derive Design's structure and rework everything onto it** (D89). Stage 1, the taxonomy, done (D90, `design/TAXONOMY.md`). Stage 2: map every existing skill and record folder onto it, put to the owner as one set. Stage 3: rework to the approved map. The notes below on the moved skills are input to stage 2.
-   **Rework the moved skills.** Make each hold for any interface a person operates, name the principle its phase answers for, and drop the first design's vocabulary. The problems with each are listed in [design/README.md](design/README.md). `research-synthesis` is reworked to write the context of use (D73); `design-tokens` and `component-spec` each take an inventory step that lists what the code already uses (D77). Remove a skill's "Not reworked yet" line when it is reworked (D78). Done when: each skill holds for any interface a person operates and its checks are reasons applied to the case rather than pass-or-fail thresholds. Needs the owner: for `visual-layout` and `keyboard-and-focus`, whether a screen-only skill is acceptable.
+6. **Derive Design's structure and rework everything onto it.** Done on 7 December 2026: the taxonomy (D90, `design/TAXONOMY.md`), the map (D91), and the rework: nine skills, one per kind of decision, and six records.
 
 ## Then: Product
 
@@ -69,7 +68,7 @@ Nothing is built for these now (D31). Each has a folder with a README and provis
 
 - **Architecture** (DIS-03): how the system is divided and connected. Nothing for it exists in the tag.
 - **Engineering** (DIS-04): the code inside each part. The tag holds `skills/build-ui/SKILL.md`, which implemented interface designs in code, left in the tag until Engineering is built (D76), and 28 web-measuring scripts, removed at the owner's decision (D53).
-- **Writing** (DIS-05): how the product is explained to its users. Nothing for it exists in the tag. Whether `voice-and-tone` moves here is reopened when Writing is built (D75).
+- **Writing** (DIS-05): how the product is explained to its users. Nothing for it exists in the tag. Whether Writing shares Design's voice for explanatory content is reopened when Writing is built (D91).
 - **Operations** (DIS-06): delivery and running. Nothing for it exists in the tag.
 - **Moments**: the level whose skills order several disciplines' work for one dated occasion and decide nothing (D37, D38). The tag's `release-audit` judged a release against all rules, so it is not a model. Build it only when at least two disciplines exist.
 

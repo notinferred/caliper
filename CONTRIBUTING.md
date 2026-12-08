@@ -17,6 +17,7 @@ There are no dependencies to install. Node 20 or later; CI runs Node 24. The che
 design/                          the Design discipline
   README.md                      what Design decides, its phases, framework, gate and skills
   FRAMEWORK.md                   its principles, ratified
+  TAXONOMY.md                    the kinds of decision it makes, one skill each, ratified
   understand/<skill>/SKILL.md    phase 1: understand the context of use
   specify/<skill>/SKILL.md       phase 2: specify what the interface must let people do
   produce/<skill>/SKILL.md       phase 3: produce design solutions
@@ -24,7 +25,7 @@ design/                          the Design discipline
 product/ architecture/ engineering/ writing/ operations/ moments/
                                  one README each; not built, so no skills
 protocol/                        shared records used by every discipline
-  setup/                         the setup skill and its script
+  setup/                         the setup skill
   templates/                     the files setup copies into a project's caliper/ folder
   references/shared-files.md     what each shared file holds, who writes it, and the approval rule
 commands/design.md               /caliper:design [phase] <request>
@@ -42,7 +43,7 @@ Claude Code loads skills from each folder listed in the manifest's `skills` key;
 ## Add a skill to a phase
 
 1. Decide which discipline owns the decision the skill makes, by the taxonomy's split question and border rules. Only Design is built; a skill for another discipline waits until that discipline is built and its phases are decided.
-2. Decide which of Design's phases the skill serves, and create `design/<phase>/<name>/SKILL.md`. The name says what the skill produces, in lowercase words joined by hyphens, and equals the folder name. The skill says which principle of `design/FRAMEWORK.md` its phase answers for (understand: Fit, specify: Achievable, produce: Clear, evaluate: Evidenced), because each phase's skills are answerable for making that principle true (D48).
+2. Decide which of Design's phases the skill serves, and create `design/<phase>/<name>/SKILL.md`. The name says what the skill produces, in lowercase words joined by hyphens, and equals the folder name. Each skill makes one kind of decision in `design/TAXONOMY.md`, and says which term and which principle of `design/FRAMEWORK.md` it serves; each phase answers mainly for one principle (understand: Fit, specify: Achievable, produce: Clear, evaluate: Evidenced; D48 as read by D90). A new skill needs a kind of decision no existing skill makes, which means a change to the taxonomy first.
 3. If it is the first skill in its phase folder, add the folder to `skills` in `.claude-plugin/plugin.json` (for example `"./design/specify/"`); otherwise its skills do not load.
 4. Add a row for it to the table in `commands/design.md`, with its phase and when to use it.
 5. Put detail the skill needs only sometimes in `references/` inside its folder, and list each file under `## References` with when to load it, so the skill costs little context when it loads.

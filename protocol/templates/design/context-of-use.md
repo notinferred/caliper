@@ -1,5 +1,5 @@
 <!-- caliper:unfilled -->
-<!-- The context of use: Design's record, and what the principle Fit is judged on. Fill it in by hand until a Design skill writes it, and remove the line above. Until then, caliper treats this file as missing. Changes are proposed to you first and written only after you agree. -->
+<!-- The context of use: Design's record, and what the principle Fit is judged on. The context-of-use skill fills it in and removes the line above; it can also be filled in by hand. Until then, caliper treats this file as missing. Changes are proposed to you first and written only after you agree. -->
 
 # Context of use
 
@@ -20,3 +20,7 @@
 ## Environment
 
 <!-- Where and under what conditions: noise, light, movement, gloves, hurry, being watched, working unattended. -->
+
+## Sources
+
+<!-- Findings files in research/, earlier research and other material the statements rest on, as links with one line each. caliper points to them and does not copy them. -->

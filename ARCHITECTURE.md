@@ -32,7 +32,7 @@ Each discipline has a folder at the top of the repository (`product/`, `design/`
 **Decided** (D32), as Aaron has it:
 
 - **Four phases with names of their own**, and a folder per phase holding that phase's skills. There is no fixed number of skills per phase. (ISO 9241-210 calls Design's phases iterative, so work can enter at any phase and go back; that is the standard's statement, not a decision of the owner's.)
-- **One named framework** of a few general principles, each with its reason. Each phase is answerable for making one principle true (D48).
+- **One named framework** of a few general principles, each with its reason. Each phase answers mainly for making one principle true (D48, as read by D90).
 - **One gate**: an audit skill in the last phase that judges the work by applying each principle and its reason to the case in front of it. It is not a list of automated tests (D50). Measurements may be evidence; they are never the verdict. Its verdict words are SHIP, FIX, BLOCK and UNDECIDED (D51).
 - **One entry command** per discipline, which takes an optional phase and picks one skill.
 - **One router** for the whole library, which decides which discipline owns a request and hands it to that discipline's entry command.
@@ -46,17 +46,15 @@ Design's four phases are fixed, from the four design activities of ISO 9241-210 
 | Part | Where | Status |
 |---|---|---|
 | What Design decides, its phases, its skills | `design/README.md` | Written |
-| The kinds of decision Design makes, one skill each | `design/TAXONOMY.md` | **Decided** (D90); existing skills being mapped onto it (D89) |
-| Framework: FACE (Fit, Achievable, Clear, Evidenced), one principle per phase, with the verdict and evidence rules | `design/FRAMEWORK.md` | **Decided** (D59 to D67) |
-| Understand phase | `design/understand/`: `research-synthesis` | Moved from the first design with only the edits needed to stop it pointing at removed things; needs rework, to write the context of use (D73) |
-| Specify phase | `design/specify/`: `task-requirements`, `project-principles` | `task-requirements` written new (D85); `project-principles` moved from produce and renamed (D74), needs rework |
-| Produce phase | `design/produce/`: ten skills | Moved in the same way; need rework |
+| The kinds of decision Design makes, one skill each | `design/TAXONOMY.md` | **Decided** (D90); the skills follow it (D89) |
+| Framework: FACE (Fit, Achievable, Clear, Evidenced), each phase answering mainly for one principle, with the verdict and evidence rules | `design/FRAMEWORK.md` | **Decided** (D59 to D67) |
+| Understand phase | `design/understand/`: `context-of-use` | Reworked from the first design's research skill to write the context of use |
+| Specify phase | `design/specify/`: `task-requirements`, `design-guidance` | `task-requirements` written new (D85); `design-guidance` merged from the first design's principles and voice skills |
+| Produce phase | `design/produce/`: `interface-structure`, `interaction`, `wording`, `presentation-and-operation` | Merged and reworked from ten skills of the first design, for any interface |
 | Evaluate phase | `design/evaluate/`: `user-evaluation`, and `design-audit`, the gate | Both written new; the gate follows the framework and was tried only by hand on two invented cases |
 | Entry command | `commands/design.md` (`/caliper:design [phase] <request>`) | Written |
 
-Each phase answers for one principle: understand for Fit, specify for Achievable, produce for Clear, evaluate for Evidenced. Specify's `task-requirements` serves Achievable, and produce's skills serve Clear, written for web pages; understand's skill does a different job, and evaluate's `user-evaluation` serves Evidenced, while its gate judges all four.
-
-The moved skills still assume web pages in places: HTML elements, CSS pixels, WCAG thresholds as checks, and folder names from the first design. `design/README.md` lists each skill and what is wrong with it. Nothing has been run end to end on a real project.
+Each phase answers mainly for one principle: understand for Fit, specify for Achievable (its guidance skill also serves Clear), produce for Clear, evaluate for Evidenced, while the gate judges all four (D48 as read by D90). Each skill makes one kind of decision in the taxonomy. `design/README.md` lists which earlier skills each one replaced. No skill has been run end to end on a real project; that comes in the Refine stage (D79).
 
 ## 5. The router
 
@@ -71,13 +69,14 @@ The records live in the user's project, in one visible folder, `caliper/`, with 
 | Record | Owning discipline | Written by today |
 |---|---|---|
 | `product/brief.md` (the product brief) | Product | The owner, by hand |
-| `design/context-of-use.md`, `design/tasks.md`, `design/evaluations/` (what Fit, Achievable and Evidenced are judged on) | Design | `task-requirements` for `tasks.md`; `user-evaluation` for `evaluations/`; the context of use by the owner, by hand, until `research-synthesis` is reworked (D73) |
-| `design/principles.md`, `design/voice.md` | Design (voice reopened when Writing is built, D75) | `project-principles`, `voice-and-tone` |
-| `design/research/` | Design | `research-synthesis` |
-| `design/map.md`, `flows/`, `layouts/`, `components/`, `states/`, `forms/`, `keyboard/` | Design | The produce skills |
+| `design/context-of-use.md` and its evidence in `design/research/` | Design | `context-of-use` |
+| `design/tasks.md` | Design | `task-requirements` |
+| `design/guidance.md` | Design | `design-guidance` |
+| `design/interface.md` | Design | `interface-structure`, `interaction`, `wording`, `presentation-and-operation`, each its own parts |
+| `design/evaluations/` | Design | `user-evaluation` |
 | `decisions.md` | Each entry by the discipline that made the decision | Any skill, appending |
 
-Each record has one owning discipline (D82).
+Each record has one owning discipline (D82). Fit, Achievable, Clear and Evidenced are judged on the context of use, the tasks, the interface specification and the evaluations. Design skills write only to `caliper/`; applying their decisions to the project's code is Engineering's (border B3).
 
 ## 7. Packaging and checks
 
@@ -97,7 +96,7 @@ The `taxonomy/` folder holds the evidence reports and the sorting test behind TA
 | Strategy discipline (Narrative) that every channel inherits | Product is the level the others inherit from (D30) | Not built yet; a hand-filled brief stands in | His claims and consent records: they serve legal exposure in marketing |
 | Seven disciplines, each with its own four phase names and a folder per phase | Four phases with their own names, a folder per phase (D32) | Design's phase names come from ISO 9241-210 (D42); the other disciplines' phases are provisional until built | |
 | Exactly four skills per phase, enforced by CI | | | No fixed count (D32): a fixed count produces filler skills |
-| Named framework (TALE, ECHO, …) paired with the phases | One named framework per discipline, one principle per phase (D48) | A few general principles, each with its reason, holding for any interface (D49); Design's is FACE (D59) | |
+| Named framework (TALE, ECHO, …) paired with the phases | One named framework per discipline, each phase answering mainly for one principle (D48, D90) | A few general principles, each with its reason, holding for any interface (D49); Design's is FACE (D59) | |
 | Benchmark of short items, scored per item | | | Replaced by principles applied with their reasons (D32, D50): the owner wanted judgement, not item lists |
 | One auditor gate per discipline | One gate in the last phase (D32) | Judges by applying principle and reason to the case (D50) | |
 | Verdicts SHIP, FIX, BLOCK, UNDECIDED | The four words (D51) | A verdict follows from four judgements by order, BLOCK, FIX, UNDECIDED, SHIP (D62) | Points, the 75 threshold and veto counting: not calibrated against people (D62) |

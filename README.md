@@ -2,12 +2,12 @@
 
 caliper is a library of skills for making software products, packaged as a Claude Code plugin. A skill is a set of instructions the agent loads when a task needs it. The library is organised by discipline, each owning one kind of decision about the product.
 
-**It is early and not ready for use.** One discipline, Design, exists as a skeleton. Its framework of principles is ratified, but its gate has not been tried in real sessions, most of its skills were carried over from an earlier design and still need rework, and nothing has been run end to end on a real project. There are no install instructions because the install has not been tried.
+**It is early and not ready for use.** One discipline, Design, exists as a skeleton. Its framework of principles and its taxonomy of decisions are ratified, and its nine skills follow them, but none has been tried in real sessions and nothing has been run end to end on a real project. There are no install instructions because the install has not been tried.
 
 ## What a discipline consists of
 
 - Four phases with names of their own, and a folder per phase holding that phase's skills.
-- A named framework: a few general principles, each with its reason, one per phase.
+- A named framework: a few general principles, each with its reason, each phase answering mainly for one.
 - One gate: an audit skill that judges the work by applying each principle and its reason to the case, and gives one verdict: SHIP, FIX, BLOCK or UNDECIDED.
 - One entry command.
 
