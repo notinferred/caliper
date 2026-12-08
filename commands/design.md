@@ -24,7 +24,7 @@ If the project has no `caliper/` folder (the shared records that `${CLAUDE_PLUGI
 
 | Phase | Skill | Use when |
 |---|---|---|
-| understand | research-synthesis | There are interview notes, session notes, tickets or survey comments to turn into findings |
+| understand | research-synthesis | There are interview notes, tickets or survey comments about what people need to turn into findings |
 | specify | task-requirements | Stating the tasks the interface must support, each with what counts as done, its conditions and recovery from mistakes |
 | specify | project-principles | The team needs this project's own principles to settle recurring design trade-offs |
 | produce | information-architecture | Sections, grouping, naming or navigation of the whole product |
@@ -37,4 +37,5 @@ If the project has no `caliper/` folder (the shared records that `${CLAUDE_PLUGI
 | produce | design-tokens | A token set: colours, type, spacing and other visual values |
 | produce | voice-and-tone | The interface copy needs a voice and tone guide |
 | produce | ux-writing | Writing or rewriting the words people act on in the interface |
+| evaluate | user-evaluation | Planning a trial of the design with people, or writing up the sessions in which people tried its tasks |
 | evaluate | design-audit | Whether a design or interface is ready to ship |

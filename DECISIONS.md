@@ -360,6 +360,12 @@ Not chosen: naming the borders that blur as input now (the lead's recommendation
 Recommendation: not followed.
 Date: 2026-12-07.
 
+**D87. Design's skill for trying the design with people is named `user-evaluation`.**
+It plans trials and writes `caliper/design/evaluations/`, the record Evidenced is judged on. What a trial observed is never rewritten; outcomes are appended as problems are fixed or accepted, because Evidenced asks that what people ran into "has been fixed or recorded", which happens after the trial. Neither the author nor an AI trying the design counts as a substitute for people.
+Not chosen: `usability-test`; `people-trial`.
+Recommendation: followed.
+Date: 2026-12-07.
+
 ### How the library is built
 
 **D79. Build from principles; trial at the end.**
