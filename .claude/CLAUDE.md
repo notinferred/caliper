@@ -16,6 +16,7 @@ Consult when a question touches them: `TAXONOMY.md` (which discipline owns which
 - **The owner decides; agents propose.** A recommendation is not a decision until he gives it.
 - **Ask before acting on anything marked open or proposed.** A question stands on its own: what it is about, the options in plain words, what each changes, and the recommendation with its reason. Before a set of related decisions, show what they add up to; the first design drifted because recommendations were approved one by one and nobody checked the sum.
 - **Do not reintroduce rule lists, measuring scripts or test harnesses** unless the owner asks; judgement by principle replaced them.
+- **Build from principles; trial at the end.** Structure follows from principles and the natural relationships between concepts. Trying it on real projects comes once it is built, to refine it; results gathered earlier would steer it towards the cases tried.
 
 ## Checking the repository
 
