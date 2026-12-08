@@ -312,6 +312,40 @@ Not chosen: leaving the skills exactly as moved.
 Recommendation: followed.
 Date: 2026-12-07.
 
+### The taxonomy's remaining rules
+
+The owner answered ROADMAP.md group 2 on 7 December 2026, in four rounds, after being shown what the rules add up to: every one applies the split question, and only B3 rests on no source. He followed the recommendation on every point; where he asked for a recommendation first, each point was put to him again with its downside. TAXONOMY.md moved to version 0.3; no rule's wording changed. The reasons below are the ones put to him with the options.
+
+**D80. Four border rules: B3, B5, B6 and B7.**
+B3: what people see, hear and do is Design; how the code produces it is Engineering (the taxonomy's own reason; no source draws it). B5: interfaces people operate are Design; interfaces code calls are Architecture for the contract and Engineering for the implementation (ISO 9241's interactive system). B6: what is sold is Product; how the software is divided is Architecture (ISPMA). B7: building and testing is Engineering; releasing, deploying and running is Operations; release content is Product (12207, ISPMA).
+Not chosen: Engineering owning the interface once it is code; APIs for developers as Design; release content to Operations.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D81. Clarifications to the borders.**
+A technology choice whose reach is unstated goes to Architecture if other parts would follow it, to Engineering if one part's code uses it, and to Architecture when that cannot be told. Design token values are Design, their code Engineering. A notice people read but do not act on is Writing, even inside the interface; the words on its controls are Design. People on a trial are users, so messages to them are Writing. Pipelines, feature flags and analytics go by the decision each carries out (B7 and the data scope note). Reason given: each applies an existing border to a case it left unclear, and sends a tool to the decision it carries out.
+Not chosen: Engineering for an unclear technology choice; tokens wholly Design; only paying customers counting as users.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D82. The order between disciplines and the structure of the levels.**
+The dependency order is Product, Design, Architecture, Engineering, Operations, Writing, with Design before Architecture as a tie-break that a request showing the opposite dependency overrides. The moment rule (B0 b) is applied before the order (B0 a). The moments level has no phases of its own. Each shared record has one owning discipline; the decisions log is owned entry by entry. Reasons given: each step of the order follows what the later discipline works within; a dated occasion would otherwise lose its date in hand-offs; phases organise a kind of decision and a moment owns none; a record with two owners has no one to settle it.
+Not chosen: Architecture before Design; the order before the moment rule; four phases for moments; shared ownership of some records.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D83. Fields that are not disciplines.**
+Maintenance is a phase inside Engineering, Writing and Operations. Requirements engineering is an activity; each requirement goes with the decision it records. Configuration management is split: version control and builds to Engineering, release packaging and deployment to Operations. Security is split by decision: boundaries Architecture, code Engineering, production access Operations, accepted risk and privacy Product. Reason given: each is the same kind of decision as one a discipline already owns. Downside put to the owner: SWEBOK and 12207 treat maintenance and requirements as areas of their own.
+Not chosen: maintenance or requirements as disciplines; configuration management wholly in Operations.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D84. Pricing is Product; process, people and skills, agreements and sales are outside.**
+Economics and pricing are part of what to build, for whom and why. Software process, people and skills, contracts and agreements, and sales make no decision about the product, and join marketing, project management and data science outside the library. A commitment to customers inside a contract, such as an uptime promise, still goes to the discipline that owns it (B8).
+Not chosen: pricing outside the library; how the team works inside it.
+Recommendation: followed.
+Date: 2026-12-07.
+
 ### How the library is built
 
 **D79. Build from principles; trial at the end.**
@@ -363,9 +397,8 @@ Date: 2026-12-07.
 
 ### Open, not decided
 
-Listed in ROADMAP.md, "Waiting on the owner", with options, in three groups (the Design framework was decided in D59 to D67, with sample cases waiting on trials in the Refine stage, D67 and D79; the shared records folder in D68; where the moved skills belong in D73 to D78):
+Listed in ROADMAP.md, "Waiting on the owner", with options, in two groups (the taxonomy's rules were decided in D80 to D84; the Design framework was decided in D59 to D67, with sample cases waiting on trials in the Refine stage, D67 and D79; the shared records folder in D68; where the moved skills belong in D73 to D78):
 
-2. **The taxonomy's recommendations the owner has not read**: four border rules; six clarifications; the rest of the order for two-part requests, and applying the moment rule before it; whether people on a trial count as users; one owning discipline per shared record; the placements of maintenance, requirements engineering, configuration management, security and economics; the moments level having no phases.
 3. **The library's name.** On 7 December 2026 the owner called it "irrelevant now": deferred, to be settled before the README gets an install line or the plugin is submitted.
 5. **The owner's own practice**: which borders blur in his work (asked, not answered).
 
