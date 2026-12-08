@@ -21,7 +21,7 @@ The library is split by one question: **which kind of decision does this discipl
 | Strategy | Product (DIS-01): the decisions every other discipline inherits and does not re-decide | Decided; not built |
 | Disciplines | Design (DIS-02), Architecture (DIS-03), Engineering (DIS-04), Writing (DIS-05), Operations (DIS-06) | Decided; only Design exists, as a skeleton |
 | Moments | Orders the disciplines' work for one dated occasion that needs two or more of them; decides nothing | Decided; not built |
-| Shared records | Plain files in the user's project; each record has one owner | Level decided; the one-owner rule recommended, open (ROADMAP.md, group 2) |
+| Shared records | Plain files in the user's project; each record has one owner | Decided (D82) |
 
 Design is built first and Product next; the others are later (**decided**, D31). Until Product exists, Design reads a product brief that the owner fills in by hand (**decided**, D30).
 
@@ -76,7 +76,7 @@ The records live in the user's project, in one visible folder, `caliper/`, with 
 | `design/map.md`, `flows/`, `layouts/`, `components/`, `states/`, `forms/`, `keyboard/` | Design | The produce skills |
 | `decisions.md` | Each entry by the discipline that made the decision | Any skill, appending |
 
-That each record has one owning discipline is the taxonomy's recommendation, not yet decided (ROADMAP.md, group 2).
+Each record has one owning discipline (D82).
 
 ## 7. Packaging and checks
 
