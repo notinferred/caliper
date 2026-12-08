@@ -105,5 +105,5 @@ The `taxonomy/` folder holds the evidence reports and the sorting test behind TA
 | Memory tiers | | | No separate memory (D16): the records are the durable state |
 | Skill anatomy and description pattern | Contract block (reads, writes, done when, next skill); "Use when … Not for …" | Frontmatter limited to `name` and `description` (D19) | His other frontmatter fields |
 | CI | Scripted checks only | A layout check, no verdict or rule tests | Badges, release receipts and the like |
-| Evals | | | Removed from the main line with the first design (D53); whether the gate gets a small set of sample cases is decided after real trials (D67) |
+| Evals | | | Removed from the main line with the first design (D53); whether the gate gets a small set of sample cases is decided in the Refine stage, after real trials (D67, D79) |
 | Capability tiers, connectors, many hosts, translations, hooks | | | Claude Code only (D27); the rest not needed (D23) |

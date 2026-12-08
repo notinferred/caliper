@@ -233,7 +233,7 @@ Recommendation: followed.
 Date: 2026-12-07.
 
 **D67. Whether the gate gets sample cases is decided after it has been tried in real sessions.**
-The real trials (ROADMAP.md, next work) will show whether changes to the gate need comparing against cases with known verdicts. Until then there are none.
+The real trials will show whether changes to the gate need comparing against cases with known verdicts. Until then there are none. The trials are in the Refine stage, after the disciplines are built (D79).
 Not chosen: no sample cases at all; building them now.
 Recommendation: followed.
 Date: 2026-12-07.
@@ -312,6 +312,14 @@ Not chosen: leaving the skills exactly as moved.
 Recommendation: followed.
 Date: 2026-12-07.
 
+### How the library is built
+
+**D79. Build from principles; trial at the end.**
+While the library is built, its structure follows from principles and the natural relationships between concepts. Trying it on real projects comes once the disciplines are built, in a final Refine stage, to refine it. Reason given by the owner: results gathered earlier would steer it towards the cases tried, which is not right when building with AI; a model built on principles should work either way. The roadmap's trial items and its "tried once" conditions moved to the Refine stage.
+Not chosen: trying the Design gate on the owner's interfaces before building more (the lead's recommendation).
+Recommendation: not followed.
+Date: 2026-12-07.
+
 ### What happened to the first design
 
 **D53. The first design is tagged and removed from the main line.**
@@ -355,7 +363,7 @@ Date: 2026-12-07.
 
 ### Open, not decided
 
-Listed in ROADMAP.md, "Waiting on the owner", with options, in three groups (the Design framework was decided in D59 to D67, with sample cases waiting on real trials, D67; the shared records folder in D68; where the moved skills belong in D73 to D78):
+Listed in ROADMAP.md, "Waiting on the owner", with options, in three groups (the Design framework was decided in D59 to D67, with sample cases waiting on trials in the Refine stage, D67 and D79; the shared records folder in D68; where the moved skills belong in D73 to D78):
 
 2. **The taxonomy's recommendations the owner has not read**: four border rules; six clarifications; the rest of the order for two-part requests, and applying the moment rule before it; whether people on a trial count as users; one owning discipline per shared record; the placements of maintenance, requirements engineering, configuration management, security and economics; the moments level having no phases.
 3. **The library's name.** On 7 December 2026 the owner called it "irrelevant now": deferred, to be settled before the README gets an install line or the plugin is submitted.
