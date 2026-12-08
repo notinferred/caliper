@@ -18,7 +18,7 @@ design/                          the Design discipline
   README.md                      what Design decides, its phases, framework, gate and skills
   FRAMEWORK.md                   its principles, ratified
   understand/<skill>/SKILL.md    phase 1: understand the context of use
-  specify/README.md              phase 2: specify what the interface must let people do (no skill yet)
+  specify/<skill>/SKILL.md       phase 2: specify what the interface must let people do
   produce/<skill>/SKILL.md       phase 3: produce design solutions
   evaluate/<skill>/SKILL.md      phase 4: evaluate the design; the gate design-audit lives here
 product/ architecture/ engineering/ writing/ operations/ moments/

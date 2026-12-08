@@ -9,7 +9,7 @@ The records every caliper skill reads and writes in the user's project. They are
 | `decisions.md` | Each entry by the discipline that made the decision | Dated decisions, with reason and alternatives | Any skill, by appending | No; append only |
 | `product/brief.md` | Product | The product brief: what the product is, which groups it is for and which of their needs come first, key tasks, constraints | The owner, by hand, until caliper has a Product discipline | Yes |
 | `design/context-of-use.md` | Design | Users, tasks, equipment, environment and range of abilities, each marked observed or assumed. The principle Fit is judged on it | The owner, by hand, until a Design skill writes it | Yes |
-| `design/tasks.md` | Design | The tasks the interface must support, each with what counts as success and its conditions. The principle Achievable is judged on it | The owner, by hand, until the specify phase has a skill | Yes |
+| `design/tasks.md` | Design | The tasks the interface must support, each with what counts as done, what it needs, its conditions and recovery after a mistake. The principle Achievable is judged on it | `task-requirements` | Yes |
 | `design/evaluations/` | Design | One file per trial with people, `<YYYY-MM-DD>-<topic>.md`. The principle Evidenced is judged on them | The owner, by hand, until a Design skill writes them | Yes; never rewritten, a later trial adds a new file |
 | `design/research/` | Design | Findings files, `<YYYY-MM-DD>-<topic>.md`, each finding tied to verbatim quotes | `research-synthesis` | Yes; never overwritten, a later synthesis adds a new file |
 | `design/principles.md` | Design | The project's own design principles, in the order they win conflicts | `project-principles` | Yes |

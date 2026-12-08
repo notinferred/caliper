@@ -67,7 +67,7 @@ Recommendation: not followed.
 Date: 2026-12-07.
 
 **D34. Evidence for a class: standards first, the owner's practice second.**
-Not chosen: standards only; practice first. The owner's practice has not yet been gathered (ROADMAP.md).
+Not chosen: standards only; practice first. Narrowed by D86: the owner's practice is no longer gathered.
 Recommendation: followed.
 Date: 2026-12-07.
 
@@ -346,6 +346,20 @@ Not chosen: pricing outside the library; how the team works inside it.
 Recommendation: followed.
 Date: 2026-12-07.
 
+### Design's specify skill and the owner's practice
+
+**D85. Design's skill for the tasks the interface must support is named `task-requirements`.**
+It writes `caliper/design/tasks.md`, the record Achievable is judged on. Its fields follow Achievable's parts, and it adds one the template lacked, "Needs", because "no more steps, input or information than the task needs" can only be judged against a stated need.
+Not chosen: `user-requirements` (ISO 9241-210's term, which could be read as Product's); `tasks`.
+Recommendation: none given; the owner chose from three names.
+Date: 2026-12-07.
+
+**D86. The owner's practice is not gathered as evidence for the taxonomy.**
+Asked which borders blur in his work, the owner answered that it should not matter: the taxonomy is followed as decided. This narrows D34: the taxonomy rests on standards and the owner's decisions, and his practice is no longer a second source. Running the router on real requests belongs to the Refine stage (D79).
+Not chosen: naming the borders that blur as input now (the lead's recommendation); moving the whole question to the Refine stage.
+Recommendation: not followed.
+Date: 2026-12-07.
+
 ### How the library is built
 
 **D79. Build from principles; trial at the end.**
@@ -397,10 +411,9 @@ Date: 2026-12-07.
 
 ### Open, not decided
 
-Listed in ROADMAP.md, "Waiting on the owner", with options, in two groups (the taxonomy's rules were decided in D80 to D84; the Design framework was decided in D59 to D67, with sample cases waiting on trials in the Refine stage, D67 and D79; the shared records folder in D68; where the moved skills belong in D73 to D78):
+Listed in ROADMAP.md, "Waiting on the owner", in one group (the owner's practice was settled in D86; the taxonomy's rules were decided in D80 to D84; the Design framework was decided in D59 to D67, with sample cases waiting on trials in the Refine stage, D67 and D79; the shared records folder in D68; where the moved skills belong in D73 to D78):
 
 3. **The library's name.** On 7 December 2026 the owner called it "irrelevant now": deferred, to be settled before the README gets an install line or the plugin is submitted.
-5. **The owner's own practice**: which borders blur in his work (asked, not answered).
 
 ## Part two: the first design's decisions (D1 to D26)
 

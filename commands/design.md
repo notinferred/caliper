@@ -25,6 +25,7 @@ If the project has no `caliper/` folder (the shared records that `${CLAUDE_PLUGI
 | Phase | Skill | Use when |
 |---|---|---|
 | understand | research-synthesis | There are interview notes, session notes, tickets or survey comments to turn into findings |
+| specify | task-requirements | Stating the tasks the interface must support, each with what counts as done, its conditions and recovery from mistakes |
 | specify | project-principles | The team needs this project's own principles to settle recurring design trade-offs |
 | produce | information-architecture | Sections, grouping, naming or navigation of the whole product |
 | produce | user-flows | The steps of one task through the product, including what goes wrong |
