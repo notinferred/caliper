@@ -3,6 +3,8 @@ name: form-design
 description: "Use when someone asks to design or fix a form (sign-up, checkout, settings, search filters), asks what order fields should go in, when to validate, how to show errors, which fields need autocomplete, or says people abandon a form or get stuck on its errors; produces a form spec (fields in order, labels and instructions, autocomplete purposes, validation timing, error display and recovery, submission and confirmation) in caliper/design/forms, written after the user says yes. Not for the wording of labels and error messages, use ux-writing; not for the steps across several screens, use user-flows; not for changing the form's code, which belongs to the Engineering discipline (not built yet)."
 ---
 
+**Not reworked yet:** this skill was carried over from caliper's first design and still assumes web pages in places; `design/README.md` lists what is wrong with it.
+
 Decides how one form behaves: which fields it asks for and in what order, how each is labelled and grouped, which autofill purpose it carries, when input is checked, how errors are shown and fixed, and what happens on submit. Most form failures (unlabelled fields, errors shown only in red, cleared input, blocked paste in password fields) are cheap to prevent in a spec and costly to find after launch.
 
 ## Contract

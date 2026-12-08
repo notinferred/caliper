@@ -3,6 +3,8 @@ name: component-spec
 description: "Use when someone asks to specify, document or standardise a UI component such as a button, card, modal, tab set or input, says several versions of a component have drifted apart, or wants a component designed before it is built; produces a spec of the component's parts, variants, states, semantics and token values in caliper/design/components, written after the user says yes. Not for the layout of a whole screen, use visual-layout; not for how its states behave over time, use state-design."
 ---
 
+**Not reworked yet:** this skill was carried over from caliper's first design and still assumes web pages in places; `design/README.md` lists what is wrong with it.
+
 Specifies one component: its parts, the variants it needs and why, how each state looks, which element or pattern gives it its meaning to assistive technology, and the token behind every value. One spec ends drift between copies of a component and lets it be built once and checked against stated intentions.
 
 ## Contract

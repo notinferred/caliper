@@ -3,6 +3,8 @@ name: user-flows
 description: "Use when someone asks to map out a user flow, task flow or user journey through screens, plan the steps of a signup, checkout or onboarding, or asks what happens when something goes wrong partway through a task; produces a proposed flow per task in caliper/design/flows, with entry points, steps, decision points, error paths, exits and an end, written only after the user says yes. Not for how the whole site is grouped and named, use information-architecture; not for the fields of one form, use form-design."
 ---
 
+**Not reworked yet:** this skill was carried over from caliper's first design and still assumes web pages in places; `design/README.md` lists what is wrong with it.
+
 Lays out one task as the path a person takes through the product: where they start, each step, every decision and what happens when something goes wrong, how they get back or out, and where it ends. Drawing the unhappy paths before building is what keeps a screen from having no way back, a dead end after an error, or a step that asks people to remember an earlier one.
 
 ## Contract

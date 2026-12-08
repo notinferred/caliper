@@ -3,6 +3,8 @@ name: research-synthesis
 description: "Use when someone has interview notes or transcripts, usability session notes, support tickets, survey comments or other raw research and asks to synthesise it, pull out findings or themes, or asks what people said, what users told us or what came out of the interviews; produces a findings file in caliper/design/research in which every finding is tied to verbatim quotes and where each came from, written after the user says yes. Not for writing the product brief from findings, which belongs to the Product discipline (not built yet; the owner fills in the product brief by hand)."
 ---
 
+**Not reworked yet:** this skill was carried over from caliper's first design and still assumes web pages in places; `design/README.md` lists what is wrong with it.
+
 Turns raw research into findings the rest of the work can cite. Every finding rests on quotes copied exactly from the material, each with where it came from, so anyone can check it; nothing is invented, merged into a composite quote or stated more strongly than the material supports. the product brief links to these findings, so a finding that the material does not support would put every later decision on a false basis.
 
 ## Contract

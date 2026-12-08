@@ -3,6 +3,8 @@ name: design-tokens
 description: "Use when someone asks to create, clean up or extend design tokens, a colour palette, a type scale or a spacing scale, wants hard-coded colours and sizes turned into a system, or asks for dark mode or theming foundations; produces a proposed token set built from what the code already uses, written to the project's token file only after the user says yes. Not for replacing the values in code, which belongs to the Engineering discipline (not built yet)."
 ---
 
+**Not reworked yet:** this skill was carried over from caliper's first design and still assumes web pages in places; `design/README.md` lists what is wrong with it.
+
 Proposes a token set: named values for colour, type, space and other visual properties, built from what the code already uses and from the design principles. Tokens give each value one source, so a change or a theme reaches everything that uses it. This skill proposes and writes the token file after a yes; it never rewrites the code that uses the values, because that change touches many files and belongs to the Engineering discipline (not built yet).
 
 ## Contract

@@ -3,6 +3,8 @@ name: state-design
 description: "Use when someone asks what a screen or component should show while loading, when empty, when something fails or after it succeeds, says a screen only handles the happy path, shows a blank area or a spinner that never ends, or asks when a control should be disabled; produces a state spec for one screen or component (loading, empty, error, success, partial and disabled states, what triggers each, and how the person recovers) in caliper/design/states, written after the user says yes. Not for how a component looks in each state at rest, use component-spec; not for the wording of messages, use ux-writing."
 ---
 
+**Not reworked yet:** this skill was carried over from caliper's first design and still assumes web pages in places; `design/README.md` lists what is wrong with it.
+
 Decides every state a screen or component can be in besides the happy path, what puts it there and what the person can do next. A screen designed only for its data shows a blank area when there is none, a spinner that never ends when the network fails, and loses what was typed when a save is refused; deciding the states before building is cheaper than finding them in production.
 
 ## Contract

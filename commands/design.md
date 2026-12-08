@@ -10,8 +10,8 @@ Before the skill runs, tell the user in one line: "Design's skills were written 
 
 1. If the first word is a phase name (`understand`, `specify`, `produce`, `evaluate`), keep to that phase. Otherwise infer the phase from what the request asks for:
    - **understand**: learning how people use the product and what they say (raw research to make sense of).
-   - **specify**: stating what the interface must let people do, as requirements drawn from the context of use.
-   - **produce**: making a design solution (principles, voice, a map, a flow, a layout, a component, a form, states, keyboard behaviour, tokens, interface words).
+   - **specify**: stating what the interface must let people do, as requirements drawn from the context of use, and the project's own principles that settle trade-offs.
+   - **produce**: making a design solution (voice, a map, a flow, a layout, a component, a form, states, keyboard behaviour, tokens, interface words).
    - **evaluate**: judging whether a design or built interface works for the people who use it.
 2. In that phase, pick the one skill in the table below whose "Use when" fits best, and run it with the Skill tool as `caliper:<skill>`, passing the request on.
 3. Take the smallest useful path: one skill, not a sequence. Never show the table or a list of options to choose from; picking is this command's job.
@@ -25,6 +25,7 @@ If the project has no `caliper/` folder (the shared records that `${CLAUDE_PLUGI
 | Phase | Skill | Use when |
 |---|---|---|
 | understand | research-synthesis | There are interview notes, session notes, tickets or survey comments to turn into findings |
+| specify | project-principles | The team needs this project's own principles to settle recurring design trade-offs |
 | produce | information-architecture | Sections, grouping, naming or navigation of the whole product |
 | produce | user-flows | The steps of one task through the product, including what goes wrong |
 | produce | visual-layout | How one screen is laid out and what stands out on it |
@@ -33,7 +34,6 @@ If the project has no `caliper/` folder (the shared records that `${CLAUDE_PLUGI
 | produce | form-design | How one form behaves: fields, order, validation, errors |
 | produce | keyboard-and-focus | Keyboard behaviour, tab order and focus movement |
 | produce | design-tokens | A token set: colours, type, spacing and other visual values |
-| produce | design-principles | The team needs principles that settle recurring design trade-offs |
 | produce | voice-and-tone | The interface copy needs a voice and tone guide |
 | produce | ux-writing | Writing or rewriting the words people act on in the interface |
 | evaluate | design-audit | Whether a design or interface is ready to ship |

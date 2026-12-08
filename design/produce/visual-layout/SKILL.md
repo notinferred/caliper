@@ -3,6 +3,8 @@ name: visual-layout
 description: "Use when someone asks how to lay out a screen or page, what should stand out on it, how to arrange or space its sections, or says a screen feels cluttered, unbalanced or unclear about what to do first; produces a layout spec for one screen (order of importance, groups, grid at narrow and wide widths, spacing in tokens) in caliper/design/layouts, written after the user says yes. Not for the sections and navigation of the whole product, use information-architecture; not for one component's parts and states, use component-spec."
 ---
 
+**Not reworked yet:** this skill was carried over from caliper's first design and still assumes web pages in places; `design/README.md` lists what is wrong with it.
+
 Decides how one screen looks at rest: what matters most and how that shows, which items belong together, how the screen divides at narrow and wide widths, and the spacing between everything, in the project's tokens. A written layout lets the screen be built and checked against stated intentions instead of taste, and settles hierarchy before code makes it expensive to change.
 
 ## Contract

@@ -3,6 +3,8 @@ name: information-architecture
 description: "Use when someone asks how to organise, group or name the sections of a site or app, to plan or rework its navigation or menu, to make a site map or sitemap, or says people cannot find things; produces a proposed site or app map with a navigation model in caliper/design/map.md, each item given one home and named in users' words, written only after the user says yes. Not for the screens and steps of one task, use user-flows; not for checking a built page's navigation, use design-audit."
 ---
 
+**Not reworked yet:** this skill was carried over from caliper's first design and still assumes web pages in places; `design/README.md` lists what is wrong with it.
+
 Decides what the product contains, how it is grouped and named, and how people move between the groups: the site or app map and the navigation model. Later screens, flows and labels hang off it, so it is built from what users come to do (the product brief), not from how the organisation or its code is divided, and every guess is marked as one.
 
 ## Contract

@@ -3,6 +3,8 @@ name: ux-writing
 description: "Use when interface copy needs writing or rewriting, such as button labels, form labels, link text, error messages, empty states, confirmation dialogs, success messages, helper text or alt text, or when someone says the wording on a screen is confusing, inconsistent or off-voice; produces the new copy written in place in the screen's source, with a before-and-after list. Not for checking whether existing copy passes, use design-audit."
 ---
 
+**Not reworked yet:** this skill was carried over from caliper's first design and still assumes web pages in places; `design/README.md` lists what is wrong with it.
+
 Writes or rewrites the words on one screen, in the files where they live, so the copy follows the project's `voice.md`, uses one term for each thing, and tells people what they need to act. It exists because interface copy is usually written last and piecemeal, and the result is vague buttons, blaming errors and empty screens that do not say what to do.
 
 ## Contract
