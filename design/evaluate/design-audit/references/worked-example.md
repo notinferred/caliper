@@ -1,6 +1,6 @@
 # Worked example: two invented cases
 
-This file shows how the gate applies FACE (`${CLAUDE_PLUGIN_ROOT}/design/FRAMEWORK.md`) to two interfaces that are not web pages. Both cases are invented, and the example was worked by hand, not by running the gate. Like the framework, it is a **proposal** and has not been ratified.
+This file shows how the gate applies FACE (`${CLAUDE_PLUGIN_ROOT}/design/FRAMEWORK.md`) to two interfaces that are not web pages. Both cases are invented, and the example was worked by hand, not by running the gate. It follows the framework as ratified on 7 December 2026.
 
 ## Case A: `tidyup`, a command-line tool that deletes old build files
 

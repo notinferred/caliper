@@ -46,11 +46,11 @@ Design's four phases are fixed, from the four design activities of ISO 9241-210 
 | Part | Where | Status |
 |---|---|---|
 | What Design decides, its phases, its skills | `design/README.md` | Written |
-| Framework: FACE (Fit, Achievable, Clear, Evidenced), one principle per phase, with the verdict and evidence rules | `design/FRAMEWORK.md` | **Proposed**; the owner has not ratified the name, the wording, the verdict rule or the evidence rule |
+| Framework: FACE (Fit, Achievable, Clear, Evidenced), one principle per phase, with the verdict and evidence rules | `design/FRAMEWORK.md` | **Decided** (D59 to D67) |
 | Understand phase | `design/understand/`: `research-synthesis` | Moved from the first design with only the edits needed to stop it pointing at removed things; needs rework; placement doubtful |
 | Specify phase | `design/specify/` | **Not built**: the folder holds a README and no skill |
 | Produce phase | `design/produce/`: eleven skills | Moved in the same way; need rework; two placements doubtful |
-| Evaluate phase | `design/evaluate/design-audit/`: the gate | Written new; follows the proposed framework; tried only by hand on two invented cases. No skill yet for trying the design with people |
+| Evaluate phase | `design/evaluate/design-audit/`: the gate | Written new; follows the framework; tried only by hand on two invented cases. No skill yet for trying the design with people |
 | Entry command | `commands/design.md` (`/caliper:design [phase] <request>`) | Written |
 
 Each phase answers for one principle: understand for Fit, specify for Achievable, produce for Clear, evaluate for Evidenced. Only produce has skills that serve its principle today, written for web pages; understand's skill does a different job, specify has none, and evaluate has only the gate, which judges Evidenced but cannot make it true.
@@ -95,14 +95,14 @@ The `taxonomy/` folder holds the evidence reports and the sorting test behind TA
 | Strategy discipline (Narrative) that every channel inherits | Product is the level the others inherit from (D30) | Not built yet; a hand-filled brief stands in | His claims and consent records: they serve legal exposure in marketing |
 | Seven disciplines, each with its own four phase names and a folder per phase | Four phases with their own names, a folder per phase (D32) | Design's phase names come from ISO 9241-210 (D42); the other disciplines' phases are provisional until built | |
 | Exactly four skills per phase, enforced by CI | | | No fixed count (D32): a fixed count produces filler skills |
-| Named framework (TALE, ECHO, …) paired with the phases | One named framework per discipline, one principle per phase (D48) | A few general principles, each with its reason, holding for any interface (D49); Design's is FACE, **proposed** | |
+| Named framework (TALE, ECHO, …) paired with the phases | One named framework per discipline, one principle per phase (D48) | A few general principles, each with its reason, holding for any interface (D49); Design's is FACE (D59) | |
 | Benchmark of short items, scored per item | | | Replaced by principles applied with their reasons (D32, D50): the owner wanted judgement, not item lists |
 | One auditor gate per discipline | One gate in the last phase (D32) | Judges by applying principle and reason to the case (D50) | |
-| Verdicts SHIP, FIX, BLOCK, UNDECIDED | The four words (D51) | How a verdict follows from four judgements is **open**; FRAMEWORK.md proposes a rule | Points, the 75 threshold and veto counting: not calibrated against people (proposal) |
+| Verdicts SHIP, FIX, BLOCK, UNDECIDED | The four words (D51) | A verdict follows from four judgements by order, BLOCK, FIX, UNDECIDED, SHIP (D62) | Points, the 75 threshold and veto counting: not calibrated against people (D62) |
 | Entry command per discipline; `/auto` router | Both (D32): `/caliper:design`, `/caliper:auto` | The router decides by the taxonomy's split question | |
 | Registries: append-only logs, one owner skill each, signed acceptance | One owner per record | Plain files, owner approves changes that set rules (D8) | Event logs and signatures: the weight serves marketing's legal exposure |
 | Memory tiers | | | No separate memory (D16): the records are the durable state |
 | Skill anatomy and description pattern | Contract block (reads, writes, done when, next skill); "Use when … Not for …" | Frontmatter limited to `name` and `description` (D19) | His other frontmatter fields |
 | CI | Scripted checks only | A layout check, no verdict or rule tests | Badges, release receipts and the like |
-| Evals | | | Removed from the main line with the first design (D53); whether the gate gets a small set of sample cases is a roadmap item, not decided |
+| Evals | | | Removed from the main line with the first design (D53); whether the gate gets a small set of sample cases is decided after real trials (D67) |
 | Capability tiers, connectors, many hosts, translations, hooks | | | Claude Code only (D27); the rest not needed (D23) |

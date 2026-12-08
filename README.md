@@ -2,7 +2,7 @@
 
 caliper is a library of skills for making software products, packaged as a Claude Code plugin. A skill is a set of instructions the agent loads when a task needs it. The library is organised by discipline, each owning one kind of decision about the product.
 
-**It is early and not ready for use.** One discipline, Design, exists as a skeleton. Its framework of principles is a proposal the owner has not ratified, most of its skills were carried over from an earlier design and still need rework, and nothing has been run end to end on a real project. There are no install instructions because the install has not been tried.
+**It is early and not ready for use.** One discipline, Design, exists as a skeleton. Its framework of principles is ratified, but its gate has not been tried in real sessions, most of its skills were carried over from an earlier design and still need rework, and nothing has been run end to end on a real project. There are no install instructions because the install has not been tried.
 
 ## What a discipline consists of
 
@@ -16,7 +16,7 @@ caliper is a library of skills for making software products, packaged as a Claud
 | Discipline | Owns the decision | Status |
 |---|---|---|
 | Product | What to build, for whom and why; the others inherit it | Not built; next after Design |
-| Design | How people experience and use the product, for any interface a person operates | Skeleton; framework proposed, not ratified |
+| Design | How people experience and use the product, for any interface a person operates | Skeleton; framework ratified |
 | Architecture | How the system is divided into parts and connected | Not built |
 | Engineering | How the code inside each part is written, tested and kept healthy | Not built |
 | Writing | How the product is explained to the people who use it | Not built |
