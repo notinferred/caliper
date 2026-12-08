@@ -1,6 +1,6 @@
 # Component spec
 
-One file per component at `<design folder>/interface/components/<component>.md`, named after the component in lowercase words joined by hyphens.
+One file per component at `caliper/design/components/<component>.md`, named after the component in lowercase words joined by hyphens.
 
 ## Format
 
@@ -11,7 +11,6 @@ One file per component at `<design folder>/interface/components/<component>.md`,
 - Built on: <native element, or the WAI-ARIA Authoring Practices pattern and its link>
 - Accessible name from: <its visible text, its label, or another source>
 - Code today: <file(s) and line, and copies to merge>
-- Intent read: product.md <hash> (<date>), principles.md …, voice.md … (or "no intent on file")
 
 ## Anatomy
 

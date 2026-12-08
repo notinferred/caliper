@@ -18,7 +18,7 @@ Before the skill runs, tell the user in one line: "Design's skills were written 
 4. Ask a question only when the answer decides which skill to run. If the request is not Design's (who to serve and what to build is Product's; code is Engineering's; help and guides are Writing's), say which discipline owns it and that caliper does not have it yet, instead of forcing a Design skill.
 5. If no skill in the phase fits, say that this phase has no skill for it yet; do not borrow one from another phase.
 
-If the project has no design folder (`design/`, or the folder named in `caliper.json`, a settings file that `${CLAUDE_PLUGIN_ROOT}/protocol/references/shared-files.md` defines) and the chosen skill writes there, run `caliper:setup` first.
+If the project has no `caliper/` folder (the shared records that `${CLAUDE_PLUGIN_ROOT}/protocol/references/shared-files.md` defines) and the chosen skill writes there, run `caliper:setup` first.
 
 <!-- The check (npm run check) fails if this table names a skill that is not in design/<phase>/ or leaves one out. -->
 

@@ -1,13 +1,12 @@
 # Flow format and checks
 
-One file per task: `<design folder>/structure/flows/<task>.md`, where `<task>` is the task in lowercase words joined by hyphens, such as `send-an-invoice.md`.
+One file per task: `caliper/design/flows/<task>.md`, where `<task>` is the task in lowercase words joined by hyphens, such as `send-an-invoice.md`.
 
 ## Format
 
 ```markdown
 # Send an invoice to a client
 
-Intent read: product.md 3f2a9c1 (2026-11-30), principles.md 8b04d2e (2026-11-30), voice.md missing
 
 - Who: a freelancer who has finished a piece of work
 - Done when: the client has been sent the invoice and it shows as Sent

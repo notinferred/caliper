@@ -5,11 +5,11 @@ A design principle earns its place only if it settles a choice between two thing
 ## Shape of one principle
 
 ```markdown
-1. <What wins>, even when / over / rather than <what it is chosen over>. Example: <a screen, task or group from product.md> and the choice the principle settles there.
+1. <What wins>, even when / over / rather than <what it is chosen over>. Example: <a screen, task or group from the product brief> and the choice the principle settles there.
 ```
 
 - **What it is chosen over** must be something good: speed, flexibility, density, brand expression, discoverability. "Over confusion" is not a trade-off.
-- **The example** names something from `product.md` (a screen, a key task, a user group) and the decision made, so a reader can see how it applies.
+- **The example** names something from the product brief (a screen, a key task, a user group) and the decision made, so a reader can see how it applies.
 - Keep each to two or three sentences. Principles are read before every design decision; long ones are skimmed.
 
 Weak: "1. Clarity. We value clear design."

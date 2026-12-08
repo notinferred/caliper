@@ -100,7 +100,7 @@ A principle is judged as a whole. It does not hold if any part of it fails. It h
 
 **Reason.** The principles are not interchangeable, so one failure is not offset by three passes. A known failure can be acted on now, so it outranks a gap in evidence. Only a blocking failure stops release, which keeps BLOCK rare and meaningful. **Alternatives considered:** UNDECIDED before FIX, so that a verdict never looks closer to ready than the evidence supports (safer, but it hides work that could start now); and the points with a threshold of 75 and vetoes used by Aaron He Zhu's marketing skills library (aaron-he-zhu/aaron-marketing-skills), whose pattern caliper follows, rejected because the scores are not calibrated against people and a weighted score lets one principle buy off another.
 
-**Evidence rule** (D64). Every conclusion points to evidence the reader can repeat: a file and line, an element, a screenshot, a recording or transcript, or a stated observation. With no evidence, the conclusion is "cannot decide"; the gate does not guess. An absence can be evidence once the places searched are named. For example, "no context of use in the brief, the README or the design folder" supports "Fit does not hold".
+**Evidence rule** (D64). Every conclusion points to evidence the reader can repeat: a file and line, an element, a screenshot, a recording or transcript, or a stated observation. With no evidence, the conclusion is "cannot decide"; the gate does not guess. An absence can be evidence once the places searched are named. For example, "no context of use in `caliper/design/`, the brief or the README" supports "Fit does not hold".
 
 ## What this framework does not establish
 

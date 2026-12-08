@@ -1,20 +1,20 @@
 ---
 name: keyboard-and-focus
-description: "Use when someone asks how a menu, dialog, tab set, combobox, carousel or other custom widget should work from the keyboard, where focus should go when something opens, closes, is deleted or submitted, what the tab order should be, whether to add keyboard shortcuts, or says keyboard users get stuck or lose their place; produces a keyboard and focus spec (tab order, where focus moves on each event, key bindings per widget with their WAI-ARIA Authoring Practices pattern, and visible focus) in design/interaction/keyboard, written after the user says yes. Not for checking a built page, use design-audit; not for a component's look and parts, use component-spec."
+description: "Use when someone asks how a menu, dialog, tab set, combobox, carousel or other custom widget should work from the keyboard, where focus should go when something opens, closes, is deleted or submitted, what the tab order should be, whether to add keyboard shortcuts, or says keyboard users get stuck or lose their place; produces a keyboard and focus spec (tab order, where focus moves on each event, key bindings per widget with their WAI-ARIA Authoring Practices pattern, and visible focus) in caliper/design/keyboard, written after the user says yes. Not for checking a built page, use design-audit; not for a component's look and parts, use component-spec."
 ---
 
 Decides how a component or flow works without a mouse: the order Tab follows, where focus goes when content opens, closes, changes or disappears, which keys do what inside each widget, and how focus is seen. Keyboard users, screen reader users and many switch and voice users depend on these decisions; leaving them to the build produces traps, lost focus and controls only a mouse can reach.
 
 ## Contract
 
-- **Reads:** `product.md`, `principles.md` and `voice.md` in the design folder (`design/`, or the one `caliper.json` names); the component's or flow's code, design or description; its component spec and flow in the design folder if they exist.
-- **Writes:** `<design folder>/interaction/keyboard/<component-or-flow>.md`, only after the user says yes to the exact text; one entry appended to `decisions.md`. Code changes are left to the Engineering discipline (not built yet).
+- **Reads:** the product brief (`caliper/product/brief.md`), first; `principles.md` and `voice.md` in `caliper/design/`; the component's or flow's code, design or description; its component spec and flow in `caliper/design/` if they exist.
+- **Writes:** `caliper/design/keyboard/<component-or-flow>.md`, only after the user says yes to the exact text; one entry appended to `decisions.md`. Code changes are left to the Engineering discipline (not built yet).
 - **Done when:** the user has approved and the spec is written with every check in the reference passing or listed as an open question; or the user has declined and nothing was written.
 - **Next skill:** `design-audit` to evaluate it.
 
 ## Steps
 
-1. Read the three Intent files and note their versions as `shared-files.md` describes, or "no intent on file".
+1. Read the product brief and the records named under Reads, as `shared-files.md` describes; if any is missing or unfilled, say so in the output.
 2. List every interactive part. For each, prefer a native HTML element (link, button, input, select, details, dialog) whose keyboard behaviour the browser provides; write why wherever a custom widget is needed instead.
 3. For each custom widget, name its pattern in the WAI-ARIA Authoring Practices Guide (https://www.w3.org/WAI/ARIA/apg/patterns/) and link to it; record the keys it uses and any departure, with the reason. Do not copy the pattern's text into the spec.
 4. Write the tab order: the Tab stops in sequence, which groups take one stop and move inside with arrow keys, and anything deliberately left out of the order with the reason.

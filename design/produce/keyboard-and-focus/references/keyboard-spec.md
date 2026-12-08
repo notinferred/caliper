@@ -1,13 +1,12 @@
 # Keyboard and focus spec
 
-The format for `<design folder>/interaction/keyboard/<component-or-flow>.md`, defaults for where focus goes, and the checks a spec must pass.
+The format for `caliper/design/keyboard/<component-or-flow>.md`, defaults for where focus goes, and the checks a spec must pass.
 
 ## Format
 
 ```markdown
 # <Component or flow>: keyboard and focus
 
-Intent read: product.md <hash> (<date>), principles.md <hash> (<date>), voice.md missing
 
 ## Parts
 

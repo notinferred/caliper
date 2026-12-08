@@ -1,13 +1,12 @@
 # Map format and checks
 
-The file `<design folder>/structure/map.md`. Plain Markdown, so people can read and edit it and git keeps its history.
+The file `caliper/design/map.md`. Plain Markdown, so people can read and edit it and git keeps its history.
 
 ## Format
 
 ```markdown
 # Site map
 
-Intent read: product.md 3f2a9c1 (2026-11-30), principles.md 8b04d2e (2026-11-30), voice.md missing
 
 ## Map
 
@@ -38,9 +37,9 @@ Intent read: product.md 3f2a9c1 (2026-11-30), principles.md 8b04d2e (2026-11-30)
 ```
 
 - One line per item, indented under its home. `(global)`, `(local)` or `(utility)` says which navigation shows it.
-- `task:` names the key task from `product.md` that the group serves.
+- `task:` names the key task from the product brief that the group serves.
 - `see also:` marks a cross-link, not a second home. Add its basis: a finding link, or `(assumption)`.
-- `process:` marks a page that is a step in a task; its flow lives in `structure/flows/`.
+- `process:` marks a page that is a step in a task; its flow lives in `flows/`.
 
 ## Checks
 
@@ -49,7 +48,7 @@ Each check, its reason, and the audit rule it prepares for where there is one.
 | Check | Reason |
 |---|---|
 | Every item in the content list appears exactly once as a home | Two homes split what people learn about where things are, and the copies drift apart |
-| Every key task in `product.md` starts from a page reachable from the global navigation | A task with no starting point in the navigation can be found only by people who already know where it is |
+| Every key task in the product brief starts from a page reachable from the global navigation | A task with no starting point in the navigation can be found only by people who already know where it is |
 | No group is named after a department, team, system or code name  | People look for what they want to do, not for how the organisation is divided |
 | Every name without a basis in research or the user's content is marked `(assumption)` | So later work, and a findability test, can tell a known name from a guess |
 | Every page that is not a step in a process can be reached two different ways, such as navigation and search  | WCAG 2.2 Success Criterion 2.4.5 requires it at level AA |

@@ -24,4 +24,4 @@ npm run check                      # layout check and its unit tests
 claude plugin validate . --strict  # the plugin manifest
 ```
 
-Both must pass before a pull request. The validator's warning that there is no icon is expected.
+Both must pass before a pull request. The validator's warnings that there is no icon and no install line are expected.

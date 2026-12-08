@@ -1,20 +1,20 @@
 ---
 name: form-design
-description: "Use when someone asks to design or fix a form (sign-up, checkout, settings, search filters), asks what order fields should go in, when to validate, how to show errors, which fields need autocomplete, or says people abandon a form or get stuck on its errors; produces a form spec (fields in order, labels and instructions, autocomplete purposes, validation timing, error display and recovery, submission and confirmation) in design/interaction/forms, written after the user says yes. Not for the wording of labels and error messages, use ux-writing; not for the steps across several screens, use user-flows; not for changing the form's code, which belongs to the Engineering discipline (not built yet)."
+description: "Use when someone asks to design or fix a form (sign-up, checkout, settings, search filters), asks what order fields should go in, when to validate, how to show errors, which fields need autocomplete, or says people abandon a form or get stuck on its errors; produces a form spec (fields in order, labels and instructions, autocomplete purposes, validation timing, error display and recovery, submission and confirmation) in caliper/design/forms, written after the user says yes. Not for the wording of labels and error messages, use ux-writing; not for the steps across several screens, use user-flows; not for changing the form's code, which belongs to the Engineering discipline (not built yet)."
 ---
 
 Decides how one form behaves: which fields it asks for and in what order, how each is labelled and grouped, which autofill purpose it carries, when input is checked, how errors are shown and fixed, and what happens on submit. Most form failures (unlabelled fields, errors shown only in red, cleared input, blocked paste in password fields) are cheap to prevent in a spec and costly to find after launch.
 
 ## Contract
 
-- **Reads:** `product.md`, `principles.md` and `voice.md` in the design folder (`design/`, or the one `caliper.json` names); the form's fields and their rules, from code, a design or the user; its flow in `<design folder>/structure/flows/` if one exists.
-- **Writes:** `<design folder>/interaction/forms/<form>.md`, only after the user says yes to the exact text; one entry appended to `decisions.md`. Code changes are left to the Engineering discipline (not built yet); wording to `ux-writing`.
+- **Reads:** the product brief (`caliper/product/brief.md`), first; `principles.md` and `voice.md` in `caliper/design/`; the form's fields and their rules, from code, a design or the user; its flow in `caliper/design/flows/` if one exists.
+- **Writes:** `caliper/design/forms/<form>.md`, only after the user says yes to the exact text; one entry appended to `decisions.md`. Code changes are left to the Engineering discipline (not built yet); wording to `ux-writing`.
 - **Done when:** the user has approved and the spec is written with every check in the reference passing or listed as an open question; or the user has declined and nothing was written.
 - **Next skill:** `ux-writing` for labels, hints and error messages; `design-audit` to evaluate it.
 
 ## Steps
 
-1. Read the three Intent files and note their versions as `shared-files.md` describes, or "no intent on file".
+1. Read the product brief and the records named under Reads, as `shared-files.md` describes; if any is missing or unfilled, say so in the output.
 2. Name the form, its task and what submitting it commits the person to. List every field with why it is needed; for each field without a reason, propose removing it or making it optional.
 3. Order the fields as people think of the information, group related ones, and give each group a label. Note fields already answered earlier in the same flow and how they are pre-filled or offered.
 4. For each field, write its label, any instruction or format, whether it is required, its input type, and its autocomplete token from WCAG 2.2 section 7 when it asks about the person filling it in.

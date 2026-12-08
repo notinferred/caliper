@@ -63,19 +63,20 @@ The moved skills still assume web pages in places: HTML elements, CSS pixels, WC
 
 ## 6. Shared records
 
-The records live in the user's project, in a visible folder named `design/` unless the project names another in `caliper.json`, a one-field settings file at the project root that `protocol/references/shared-files.md` defines (decision D15, from the first design: in force, under review). That name now collides with the plugin's own `design/` folder and does not fit a library of several disciplines (ROADMAP.md, group 3). The files are plain Markdown, git is their history, and changes to files that set the rules for later work are shown to the user and written only after a yes (D8, still in force). There is no separate memory system (D16).
+The records live in the user's project, in one visible folder, `caliper/`, with a subfolder per discipline (**decided**, D68 to D72). The files are plain Markdown, git is their history, and changes to them are shown to the user and written only after a yes (D8, still in force). There is no separate memory system (D16) and no settings file (D71). Every skill reads the product brief first, then the records it names, and says which ones it worked without (D72).
 
-`/caliper:setup` (`protocol/setup/`) creates the folder from `protocol/templates/`; `protocol/references/shared-files.md` describes each file.
+`/caliper:setup` (`protocol/setup/`) creates the folder from `protocol/templates/`; `protocol/references/shared-files.md` describes each record.
 
 | Record | Owning discipline | Written by today |
 |---|---|---|
-| `product.md` (the product brief) | Product | The owner, by hand |
-| `principles.md`, `voice.md` | Design (placement doubtful, see ROADMAP.md) | `design-principles`, `voice-and-tone` |
-| `research/` | Design (placement doubtful) | `research-synthesis` |
-| `structure/`, `interface/`, `interaction/` | Design | The produce skills |
+| `product/brief.md` (the product brief) | Product | The owner, by hand |
+| `design/context-of-use.md`, `design/tasks.md`, `design/evaluations/` (what Fit, Achievable and Evidenced are judged on) | Design | The owner, by hand, until skills exist (ROADMAP.md, next work) |
+| `design/principles.md`, `design/voice.md` | Design (placement doubtful, see ROADMAP.md) | `design-principles`, `voice-and-tone` |
+| `design/research/` | Design (placement doubtful) | `research-synthesis` |
+| `design/map.md`, `flows/`, `layouts/`, `components/`, `states/`, `forms/`, `keyboard/` | Design | The produce skills |
 | `decisions.md` | Each entry by the discipline that made the decision | Any skill, appending |
 
-The protocol files still use the first design's vocabulary: an "Intent rule" with three "Intent files", and folder names taken from its layers. They need rework (ROADMAP.md, next work, item 2).
+That each record has one owning discipline is the taxonomy's recommendation, not yet decided (ROADMAP.md, group 2).
 
 ## 7. Packaging and checks
 

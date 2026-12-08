@@ -4,7 +4,7 @@ Design (DIS-02 in [`TAXONOMY.md`](../TAXONOMY.md)) decides how people experience
 
 It does not decide which users and problems to serve or which needs come first (Product), the code that renders the interface (Engineering), help and reference content people read to learn (Writing), or interfaces called by code, such as APIs (Architecture). The taxonomy's border rules say where each of those lines falls.
 
-Design reads the product brief before it produces anything. Until the Product discipline exists, the owner fills in that brief by hand, from [`protocol/templates/product.md`](../protocol/templates/product.md).
+Design reads the product brief before it produces anything. Until the Product discipline exists, the owner fills in that brief by hand, from [`protocol/templates/product/brief.md`](../protocol/templates/product/brief.md). Design's own records, including the context of use, tasks and evaluations its principles are judged on, are in a project's `caliper/design/` folder ([`protocol/references/shared-files.md`](../protocol/references/shared-files.md)).
 
 ## Phases
 
@@ -23,7 +23,7 @@ The skills in `understand/` and `produce/` were moved from the superseded web au
 
 ## What is wrong with each moved skill
 
-Common to all: they read "the three Intent files" and record their git hashes; five describe their reference files' checks as anticipating "the rule" each one serves, meaning the removed rule catalogs; `component-spec-format.md` cites "the Interaction layer's focus rules" and `message-patterns.md` cites "the Content benchmark". Placements marked open are questions for the owner (ROADMAP.md, group 4).
+Common to all: five describe their reference files' checks as anticipating "the rule" each one serves, meaning the removed rule catalogs; `component-spec-format.md` cites "the Interaction layer's focus rules" and `message-patterns.md` cites "the Content benchmark". Placements marked open are questions for the owner (ROADMAP.md, group 4).
 
 | Skill | Phase | Main thing wrong as it stands |
 |---|---|---|

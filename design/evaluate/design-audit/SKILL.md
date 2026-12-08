@@ -7,7 +7,7 @@ The Design discipline's gate. It judges one thing a person operates against the 
 
 ## Contract
 
-- **Reads:** `${CLAUDE_PLUGIN_ROOT}/design/FRAMEWORK.md`; the product brief and any other records in the project's shared `design/` folder, as the setup skill created it (records of the context of use, the tasks and evaluations are not yet defined and setup does not create them, so use whatever the project has); the thing being judged, in whatever form it takes (source, the running interface, screenshots, recordings, transcripts, a scan or photo).
+- **Reads:** `${CLAUDE_PLUGIN_ROOT}/design/FRAMEWORK.md`; the product brief (`caliper/product/brief.md`), first; the records each principle is judged on, in `caliper/design/`: `context-of-use.md` for Fit, `tasks.md` for Achievable, `evaluations/` for Evidenced, and the specs for Clear; any of them the project keeps elsewhere and points to; the thing being judged, in whatever form it takes (source, the running interface, screenshots, recordings, transcripts, a scan or photo).
 - **Writes:** nothing; the report is printed. Save one in the project only when the user asks, where the user agrees (D66).
 - **Done when:** the user has the verdict and the four judgements, each with its evidence and reasoning, and knows what could not be decided and what evidence would settle it.
 - **Next skill:** fix in the produce phase, then run this gate again; for a principle that cannot be decided, the phase that owns it (Fit: understand, Achievable: specify, Clear: produce, Evidenced: evaluate).
@@ -15,7 +15,7 @@ The Design discipline's gate. It judges one thing a person operates against the 
 ## Steps
 
 1. Establish what is being judged, and for which people and tasks, and what kind of interface it is. If more than one thing could be meant, ask.
-2. Read the product brief and the shared records in `design/`. If they are missing, say so in the report and carry on. That absence is itself evidence for Fit.
+2. Read the product brief and the records under Reads, as `${CLAUDE_PLUGIN_ROOT}/protocol/references/shared-files.md` describes. If any is missing or unfilled, say so in the report and carry on. A missing or unfilled context of use means Fit does not hold (D65).
 3. Read `FRAMEWORK.md` in full: the principles, their reasons, their borders and the verdict rule.
 4. Take each principle in turn:
    - Gather evidence from the thing itself: run the command, use the screen, read the transcript, look at the form.
