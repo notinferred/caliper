@@ -3,6 +3,8 @@ name: keyboard-and-focus
 description: "Use when someone asks how a menu, dialog, tab set, combobox, carousel or other custom widget should work from the keyboard, where focus should go when something opens, closes, is deleted or submitted, what the tab order should be, whether to add keyboard shortcuts, or says keyboard users get stuck or lose their place; produces a keyboard and focus spec (tab order, where focus moves on each event, key bindings per widget with their WAI-ARIA Authoring Practices pattern, and visible focus) in caliper/design/keyboard, written after the user says yes. Not for checking a built page, use design-audit; not for a component's look and parts, use component-spec."
 ---
 
+**Not reworked yet:** this skill was carried over from caliper's first design and still assumes web pages in places; `design/README.md` lists what is wrong with it.
+
 Decides how a component or flow works without a mouse: the order Tab follows, where focus goes when content opens, closes, changes or disappears, which keys do what inside each widget, and how focus is seen. Keyboard users, screen reader users and many switch and voice users depend on these decisions; leaving them to the build produces traps, lost focus and controls only a mouse can reach.
 
 ## Contract

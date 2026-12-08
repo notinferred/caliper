@@ -1,5 +1,5 @@
 <!-- caliper:unfilled -->
-<!-- The design-principles skill fills this in and removes the line above. Until then, caliper treats this file as missing. Changes are proposed to you first and written only after you agree. -->
+<!-- The project-principles skill fills this in and removes the line above. Until then, caliper treats this file as missing. Changes are proposed to you first and written only after you agree. -->
 
 # Design principles
 

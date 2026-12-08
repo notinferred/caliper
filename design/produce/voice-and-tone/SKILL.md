@@ -3,6 +3,8 @@ name: voice-and-tone
 description: "Use when someone asks for a voice and tone guide, a tone of voice, writing guidelines for the interface, or says the product's copy sounds inconsistent or written by different people; produces a proposed voice.md with voice traits, each with a do and a don't example of real interface copy, tone by situation and a word list, written only after the user says yes. Not for writing or fixing specific labels and messages, use ux-writing."
 ---
 
+**Not reworked yet:** this skill was carried over from caliper's first design and still assumes web pages in places; `design/README.md` lists what is wrong with it.
+
 Writes `voice.md`: how the product sounds everywhere (voice) and how that shifts with the situation (tone), shown through examples of real interface copy so that people who did not write the guide apply it the same way. It starts from the copy the product already has, not from adjectives. It is a proposal: the user approves the exact text before it is written.
 
 ## Contract

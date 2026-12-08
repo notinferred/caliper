@@ -1,7 +1,9 @@
 ---
-name: design-principles
-description: "Use when someone asks for design principles, wants to stop the same design arguments recurring, or asks how to decide between two good options for this product; produces a proposed principles.md in which each principle names what it wins over and an example, listed in the order they win conflicts, written only after the user says yes. Not for the product brief or audience, which belong to the Product discipline (not built yet; the owner fills in the product brief by hand)."
+name: project-principles
+description: "Use when someone asks for this project's design principles, wants to stop the same design arguments recurring, or asks how to decide between two good options for this product; produces a proposed principles.md in which each principle names what it wins over and an example, listed in the order they win conflicts, written only after the user says yes. Not for the product brief or audience, which belong to the Product discipline (not built yet; the owner fills in the product brief by hand)."
 ---
+
+**Not reworked yet:** this skill was carried over from caliper's first design and still assumes web pages in places; `design/README.md` lists what is wrong with it.
 
 Writes `principles.md`: a short, ordered list of principles that settle the trade-offs this product keeps meeting. Each one names the value it is chosen over and shows a decision it settles here, and the order says which wins when two conflict, so a later skill or person can apply them and reach the same choice. It is a proposal: the user approves the exact text before it is written.
 
@@ -24,5 +26,5 @@ Writes `principles.md`: a short, ordered list of principles that settle the trad
 
 ## References
 
-- `${CLAUDE_PLUGIN_ROOT}/design/produce/design-principles/references/writing-principles.md`: at step 3; what makes a principle usable, with weak and strong examples.
+- `${CLAUDE_PLUGIN_ROOT}/design/specify/project-principles/references/writing-principles.md`: at step 3; what makes a principle usable, with weak and strong examples.
 - `${CLAUDE_PLUGIN_ROOT}/protocol/references/shared-files.md`: at steps 1, 6 and 7, for versions, the approval rule and the `decisions.md` format.

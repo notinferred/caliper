@@ -1,6 +1,6 @@
 ---
 name: setup
-description: "Use when starting with caliper in a project, or when asked to set up caliper's records or the caliper folder; produces the caliper/ folder of shared records and pointers to design sources the project already has. Not for writing the product brief itself, which the owner fills in by hand until the Product discipline exists; not for writing design principles, use design-principles."
+description: "Use when starting with caliper in a project, or when asked to set up caliper's records or the caliper folder; produces the caliper/ folder of shared records and pointers to design sources the project already has. Not for writing the product brief itself, which the owner fills in by hand until the Product discipline exists; not for writing the project's design principles, use project-principles."
 ---
 
 Creates `caliper/`, the folder of shared records that every other caliper skill reads and writes, once per project. It asks before creating anything, never overwrites a file, and points to design files the project already has instead of copying them, so each fact keeps one source.

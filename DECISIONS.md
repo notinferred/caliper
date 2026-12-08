@@ -272,6 +272,46 @@ Not chosen: keeping the hash and date line.
 Recommendation: followed.
 Date: 2026-12-07.
 
+### Where the moved skills belong
+
+The owner answered ROADMAP.md group 4 on 7 December 2026, after being shown what the recommendations add up to, including that moving `design-principles` to specify gives that phase a skill without serving Achievable. He followed the recommendation on every point except the second, where he chose an option the lead offered after the earlier review's recommendation: move it and rename it.
+
+**D73. `research-synthesis` stays in understand, to be reworked to write the context of use.**
+Reason given: research goes with the decision it informs, and understand needs a skill that writes `caliper/design/context-of-use.md`.
+Not chosen: moving it to Product when Product is built; one research skill per discipline.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D74. `design-principles` moves to specify and is renamed `project-principles`.**
+Its record keeps the name `principles.md`. Reason given: later skills read the principles as constraints, and the new name says they are the project's, not the library's framework (FACE). The phase still has no skill that writes the tasks Achievable is judged on.
+Not chosen: specify under the old name (the earlier review's recommendation); staying in produce, renamed; moving to Product later. Names not chosen: `trade-off-rules`, `design-priorities`.
+Recommendation: not followed in full; the earlier review recommended specify without a rename.
+Date: 2026-12-07.
+
+**D75. `voice-and-tone` stays in Design until Writing is built.**
+The question is reopened then. Reason given: only Design exists, and `ux-writing` reads its word list.
+Not chosen: deciding now that it moves to Writing; deciding now to split it.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D76. `product-context` and `build-ui` stay in the tag only.**
+Each is read from `v0.1-web-audit` as a starting point when Product or Engineering is built. This confirms the lead's reading in D54.
+Not chosen: bringing both back unreworked now; bringing back `product-context` alone.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D77. `design-inventory` is folded into `design-tokens` and `component-spec`.**
+Each takes an inventory step, listing what the code already uses, as part of its rework. No separate skill. Reason given: both already search the code.
+Not chosen: rebuilding it in understand as a skill that reads the existing interface; dropping it.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D78. Each moved skill carries a one-line "Not reworked yet" note until it is reworked.**
+Reason given: someone who runs a skill directly, or has it load on its own, learns that it assumes web pages; the note changes no instruction.
+Not chosen: leaving the skills exactly as moved.
+Recommendation: followed.
+Date: 2026-12-07.
+
 ### What happened to the first design
 
 **D53. The first design is tagged and removed from the main line.**
@@ -282,7 +322,7 @@ Date: 2026-12-07.
 
 **D54. Design skills that still belong to Design are moved into its phase folders as they are.**
 They are listed in `design/README.md` as needing rework. Nothing is rewritten now. They were moved with only the edits needed to stop them pointing at removed things (paths, "Next skill" lines, mentions of removed skills).
-*The lead's reading, not a decision:* `product-context` (it decided who the users are, which is Product's) and `build-ui` (it implemented interfaces in code, which is Engineering's) were not on the owner's list of things to remove, and this decision covers Design skills only. The lead left both out of the main line; they remain in the tag. `design-inventory` was also left out, because the script it relied on was removed (D53). All three are open (ROADMAP.md, group 4).
+*The lead's reading, not a decision:* `product-context` (it decided who the users are, which is Product's) and `build-ui` (it implemented interfaces in code, which is Engineering's) were not on the owner's list of things to remove, and this decision covers Design skills only. The lead left both out of the main line; they remain in the tag. `design-inventory` was also left out, because the script it relied on was removed (D53). All three were decided in D76 and D77.
 Not chosen: no alternative recorded.
 Recommendation: not recorded.
 Date: 2026-12-07.
@@ -315,11 +355,10 @@ Date: 2026-12-07.
 
 ### Open, not decided
 
-Listed in ROADMAP.md, "Waiting on the owner", with options, in three groups (the Design framework was decided in D59 to D67, with sample cases waiting on real trials, D67; the shared records folder in D68):
+Listed in ROADMAP.md, "Waiting on the owner", with options, in three groups (the Design framework was decided in D59 to D67, with sample cases waiting on real trials, D67; the shared records folder in D68; where the moved skills belong in D73 to D78):
 
 2. **The taxonomy's recommendations the owner has not read**: four border rules; six clarifications; the rest of the order for two-part requests, and applying the moment rule before it; whether people on a trial count as users; one owning discipline per shared record; the placements of maintenance, requirements engineering, configuration management, security and economics; the moments level having no phases.
 3. **The library's name.** On 7 December 2026 the owner called it "irrelevant now": deferred, to be settled before the README gets an install line or the plugin is submitted.
-4. **Where moved skills belong**: `research-synthesis`, `design-principles`, `voice-and-tone`; the lead's leaving out of `product-context`, `build-ui` and `design-inventory` (D54); whether a one-line note marking each moved skill as unreworked may be added.
 5. **The owner's own practice**: which borders blur in his work (asked, not answered).
 
 ## Part two: the first design's decisions (D1 to D26)

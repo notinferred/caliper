@@ -47,13 +47,13 @@ Design's four phases are fixed, from the four design activities of ISO 9241-210 
 |---|---|---|
 | What Design decides, its phases, its skills | `design/README.md` | Written |
 | Framework: FACE (Fit, Achievable, Clear, Evidenced), one principle per phase, with the verdict and evidence rules | `design/FRAMEWORK.md` | **Decided** (D59 to D67) |
-| Understand phase | `design/understand/`: `research-synthesis` | Moved from the first design with only the edits needed to stop it pointing at removed things; needs rework; placement doubtful |
-| Specify phase | `design/specify/` | **Not built**: the folder holds a README and no skill |
-| Produce phase | `design/produce/`: eleven skills | Moved in the same way; need rework; two placements doubtful |
+| Understand phase | `design/understand/`: `research-synthesis` | Moved from the first design with only the edits needed to stop it pointing at removed things; needs rework, to write the context of use (D73) |
+| Specify phase | `design/specify/`: `project-principles` | Moved from produce and renamed (D74); needs rework. No skill yet writes the tasks Achievable is judged on |
+| Produce phase | `design/produce/`: ten skills | Moved in the same way; need rework |
 | Evaluate phase | `design/evaluate/design-audit/`: the gate | Written new; follows the framework; tried only by hand on two invented cases. No skill yet for trying the design with people |
 | Entry command | `commands/design.md` (`/caliper:design [phase] <request>`) | Written |
 
-Each phase answers for one principle: understand for Fit, specify for Achievable, produce for Clear, evaluate for Evidenced. Only produce has skills that serve its principle today, written for web pages; understand's skill does a different job, specify has none, and evaluate has only the gate, which judges Evidenced but cannot make it true.
+Each phase answers for one principle: understand for Fit, specify for Achievable, produce for Clear, evaluate for Evidenced. Only produce has skills that serve its principle today, written for web pages; understand's skill does a different job, specify's one skill writes the project's principles rather than its tasks, and evaluate has only the gate, which judges Evidenced but cannot make it true.
 
 The moved skills still assume web pages in places: HTML elements, CSS pixels, WCAG thresholds as checks, and folder names from the first design. `design/README.md` lists each skill and what is wrong with it. Nothing has been run end to end on a real project.
 
@@ -71,8 +71,8 @@ The records live in the user's project, in one visible folder, `caliper/`, with 
 |---|---|---|
 | `product/brief.md` (the product brief) | Product | The owner, by hand |
 | `design/context-of-use.md`, `design/tasks.md`, `design/evaluations/` (what Fit, Achievable and Evidenced are judged on) | Design | The owner, by hand, until skills exist (ROADMAP.md, next work) |
-| `design/principles.md`, `design/voice.md` | Design (placement doubtful, see ROADMAP.md) | `design-principles`, `voice-and-tone` |
-| `design/research/` | Design (placement doubtful) | `research-synthesis` |
+| `design/principles.md`, `design/voice.md` | Design (voice reopened when Writing is built, D75) | `project-principles`, `voice-and-tone` |
+| `design/research/` | Design | `research-synthesis` |
 | `design/map.md`, `flows/`, `layouts/`, `components/`, `states/`, `forms/`, `keyboard/` | Design | The produce skills |
 | `decisions.md` | Each entry by the discipline that made the decision | Any skill, appending |
 
@@ -80,7 +80,7 @@ That each record has one owning discipline is the taxonomy's recommendation, not
 
 ## 7. Packaging and checks
 
-The manifest, `.claude-plugin/plugin.json`, lists every folder that holds skills under its `skills` key: today `./design/understand/`, `./design/produce/`, `./design/evaluate/` and `./protocol/`. Claude Code loads `<skill>/SKILL.md` from each listed folder. A phase folder with no skill is not listed, because a listed folder with no skill would point the manifest at nothing; the check enforces that the list matches the folders that hold skills. So `design/specify/` exists, holding only a README, and is not listed; it is added to the list with its first skill.
+The manifest, `.claude-plugin/plugin.json`, lists every folder that holds skills under its `skills` key: today `./design/understand/`, `./design/specify/`, `./design/produce/`, `./design/evaluate/` and `./protocol/`. Claude Code loads `<skill>/SKILL.md` from each listed folder. A phase folder with no skill is not listed, because a listed folder with no skill would point the manifest at nothing; the check enforces that the list matches the folders that hold skills.
 
 The skills, commands and documents are all Markdown. The only code in the repository is that check: `scripts/check.mjs`, its tests in `tests/check.test.mjs`, and a `package.json` that exists so `npm run check` works. It is JavaScript because Claude Code already needs Node, so nothing has to be installed. It judges nothing about anyone's design: it catches slips in the repository's own wiring, such as a skill whose name does not match its folder or a command that lists a skill that is gone. Aaron's library has the same kind of check, in shell and Python.
 
