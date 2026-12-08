@@ -238,6 +238,40 @@ Not chosen: no sample cases at all; building them now.
 Recommendation: followed.
 Date: 2026-12-07.
 
+### The shared records, reworked
+
+The owner answered ROADMAP.md group 3 and the four questions on the layout that followed, on 7 December 2026, after being shown the whole folder tree they add up to. Every answer that was a decision followed the lead's recommendation; the reasons below are the ones put to him with the options.
+
+**D68. A project's records live in one folder, `caliper/`, with a subfolder per discipline.**
+Replaces D15. Reason given: `caliper/` collides with nothing, including the plugin's own `design/` folder, and gives each discipline one place.
+Not chosen: keeping `design/`; one folder per discipline at the project root, which is likely to clash with folders a project already has.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D69. Design's records sit flat in `caliper/design/`, each folder named for what it holds.**
+`map.md`, `flows/`, `layouts/`, `components/`, `states/`, `forms/`, `keyboard/`, beside `research/`, `principles.md`, `voice.md` and the records of D70. The first design's layer folders, `structure/`, `interface/` and `interaction/`, are gone. Reason given: a record does not move when its skill changes phase, and two placements are still open.
+Not chosen: one folder per phase (`understand/`, `specify/`, `produce/`, `evaluate/`).
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D70. Three Design records for the gate's principles, defined now and filled by hand until their skills exist.**
+`context-of-use.md` (Fit), `tasks.md` (Achievable) and `evaluations/` (Evidenced), each with a template that setup creates. The product brief loses its "Platforms" section to the context of use, because the context of use is Design's (D40), and its web-only examples are replaced. Reason given: the gate and the records agree from now on.
+Not chosen: only the context of use now; describing the three without templates.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D71. No settings file: the records are always in `caliper/`.**
+`caliper.json` is dropped. If `caliper/` already holds something else, setup says so and stops. Reason given: one folder name everywhere makes every skill simpler and removes a file and a lookup step.
+Not chosen: keeping `caliper.json` to name another folder.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D72. Every skill reads the product brief first, and records no version.**
+Then the records its Reads line names. If one is missing or unfilled, the skill says so in its output and carries on. Replaces the first design's Intent rule (D13): no git hash or date is written into outputs or decisions. Reason given: git already shows which version of the brief existed when a record was written.
+Not chosen: keeping the hash and date line.
+Recommendation: followed.
+Date: 2026-12-07.
+
 ### What happened to the first design
 
 **D53. The first design is tagged and removed from the main line.**
@@ -281,10 +315,10 @@ Date: 2026-12-07.
 
 ### Open, not decided
 
-Listed in ROADMAP.md, "Waiting on the owner", with options, in four groups (the fifth, the Design framework, was decided in D59 to D67; whether the gate gets sample cases waits on real trials, D67):
+Listed in ROADMAP.md, "Waiting on the owner", with options, in three groups (the Design framework was decided in D59 to D67, with sample cases waiting on real trials, D67; the shared records folder in D68):
 
 2. **The taxonomy's recommendations the owner has not read**: four border rules; six clarifications; the rest of the order for two-part requests, and applying the moment rule before it; whether people on a trial count as users; one owning discipline per shared record; the placements of maintenance, requirements engineering, configuration management, security and economics; the moments level having no phases.
-3. **The shared records folder and the library's name** (D15 is in force, under review).
+3. **The library's name.** On 7 December 2026 the owner called it "irrelevant now": deferred, to be settled before the README gets an install line or the plugin is submitted.
 4. **Where moved skills belong**: `research-synthesis`, `design-principles`, `voice-and-tone`; the lead's leaving out of `product-context`, `build-ui` and `design-inventory` (D54); whether a one-line note marking each moved skill as unreworked may be added.
 5. **The owner's own practice**: which borders blur in his work (asked, not answered).
 
@@ -308,9 +342,9 @@ All approved by the owner on 2026-12-06. The full text is in `DECISIONS.md` at t
 | D10 | Benchmarks are named after their layer | Three-letter IDs such as INF | Superseded by D32 and D48 |
 | D11 | Gates are proven with real samples and a hidden answer key | Model-run evaluations with pass rates | Superseded by D50 and D53 |
 | D12 | The four levels are kept | Strategy, design layers, release, protocol | Superseded by D30 |
-| D13 | The Intent rule: read first, record the version, work without it | Every skill read the Intent files first | Superseded by D30 (the product brief); its text still sits in `protocol/references/shared-files.md` and needs rework |
+| D13 | The Intent rule: read first, record the version, work without it | Every skill read the Intent files first | Superseded by D30 and D72 |
 | D14 | A report is one verdict plus one coverage line | One line on what was checked and what was not | Superseded by D51 and D62 |
-| D15 | The project folder is `design/` at the top level | Visible folder; another can be named in `caliper.json` | In force, under review (ROADMAP.md, group 3) |
+| D15 | The project folder is `design/` at the top level | Visible folder; another can be named in `caliper.json` | Superseded by D68 and D71 |
 | D16 | No separate memory system | The shared files are the durable state | In force |
 | D17 | One router skill with a quick mode | `/caliper:design` as the only router | Superseded by D32 |
 | D18 | Skills are named after what they produce | Names such as `user-flows`; gates end in `-audit` | In force; not revisited |

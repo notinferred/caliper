@@ -1,13 +1,12 @@
 # State spec
 
-The format for `<design folder>/interaction/states/<screen-or-component>.md`, and the checks it must pass.
+The format for `caliper/design/states/<screen-or-component>.md`, and the checks it must pass.
 
 ## Format
 
 ```markdown
 # <Screen or component>: states
 
-Intent read: product.md <hash> (<date>), principles.md <hash> (<date>), voice.md missing
 Task: <what the person is doing here>
 
 ## <Operation, such as "Load orders" or "Save address">

@@ -1,6 +1,6 @@
 # Layout spec
 
-One file per screen at `<design folder>/interface/layouts/<screen>.md`, named after the screen in lowercase words joined by hyphens.
+One file per screen at `caliper/design/layouts/<screen>.md`, named after the screen in lowercase words joined by hyphens.
 
 ## Format
 
@@ -9,7 +9,6 @@ One file per screen at `<design folder>/interface/layouts/<screen>.md`, named af
 
 - Task: <the one task this screen exists for, and who does it>
 - Primary action: <its label>
-- Intent read: product.md <hash> (<date>), principles.md …, voice.md … (or "no intent on file")
 
 ## Order of importance
 

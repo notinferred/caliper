@@ -68,4 +68,4 @@ Say three things: what will appear here, why it is empty now, and the action tha
 ## Terminology
 
 - One term for one thing across the screen. When the screen uses two, pick the one in `voice.md`'s word list; if the list has neither, pick the one users use (from research or support tickets if available), and propose adding it to the word list.
-- Use the words of the product's audience as `product.md` describes them, not internal names, code names or database fields.
+- Use the words of the product's audience as the product brief describes them, not internal names, code names or database fields.

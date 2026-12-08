@@ -25,7 +25,7 @@ product/ architecture/ engineering/ writing/ operations/ moments/
                                  one README each; not built, so no skills
 protocol/                        shared records used by every discipline
   setup/                         the setup skill and its script
-  templates/                     the files setup copies into a project's design folder
+  templates/                     the files setup copies into a project's caliper/ folder
   references/shared-files.md     what each shared file holds, who writes it, and the approval rule
 commands/design.md               /caliper:design [phase] <request>
 commands/auto.md                 /caliper:auto <request>
@@ -60,7 +60,7 @@ The description decides when Claude loads the skill, so write the triggers as pe
 
 ## Paths in skills
 
-Claude Code replaces `${CLAUDE_PLUGIN_ROOT}` with the plugin's folder inside `SKILL.md` and command files, not inside reference files and not in the Bash tool's environment. Write plugin paths in full in `SKILL.md`, and wrap them in double quotes inside a shell command (`cp "${CLAUDE_PLUGIN_ROOT}/protocol/templates/product.md" …`). Never write state into the plugin folder; it is replaced on every update. Files the skills write go in the user's project, as `protocol/references/shared-files.md` describes, and owner-approved files are written only after the user says yes.
+Claude Code replaces `${CLAUDE_PLUGIN_ROOT}` with the plugin's folder inside `SKILL.md` and command files, not inside reference files and not in the Bash tool's environment. Write plugin paths in full in `SKILL.md`, and wrap them in double quotes inside a shell command (`cp "${CLAUDE_PLUGIN_ROOT}/protocol/templates/product/brief.md" …`). Never write state into the plugin folder; it is replaced on every update. Files the skills write go in the user's project, as `protocol/references/shared-files.md` describes, and owner-approved files are written only after the user says yes.
 
 ## What `npm run check` enforces
 
@@ -72,7 +72,7 @@ Claude Code replaces `${CLAUDE_PLUGIN_ROOT}` with the plugin's folder inside `SK
 - Every discipline folder has a `README.md`.
 - The manifest's `skills` key lists exactly the phase folders that hold skills, plus `protocol/`.
 
-Then it runs the unit tests in `tests/`. `claude plugin validate . --strict` is a separate check of the manifest by Claude Code itself; run it before a pull request. Its warning that the plugin has no icon is expected until an icon is made (ROADMAP.md, housekeeping).
+Then it runs the unit tests in `tests/`. `claude plugin validate . --strict` is a separate check of the manifest by Claude Code itself; run it before a pull request. Its warnings that the plugin has no icon and the README no install line are expected until both are made (ROADMAP.md, housekeeping).
 
 ## Style
 

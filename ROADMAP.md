@@ -9,7 +9,7 @@ Two terms used throughout. **The lead** is the agent that coordinated the work w
 - The default branch holds the library as restructured on 7 December 2026. The first design (a web audit library with rule lists, measuring scripts and a test harness) is superseded and kept under the git tag `v0.1-web-audit` (D53). A file that exists only in the tag is read with `git show v0.1-web-audit:<path>`, for example `git show v0.1-web-audit:skills/product-context/SKILL.md`.
 - The taxonomy of six disciplines is at version 0.2.1. Most of it is the owner's decision; some rules and placements are recommendations he has not read.
 - Design is the only discipline with skills. Its framework of principles (FACE, in `design/FRAMEWORK.md`) was ratified by the owner on 7 December 2026 (D59 to D67), and its gate (`design-audit`, the audit skill that judges a design and gives the verdict) follows it.
-- Design's twelve other skills were moved from the first design with only the edits needed to stop them pointing at removed things. They assume web pages in places and need rework; [design/README.md](design/README.md) lists what is wrong with each. The specify phase has a folder and no skill. The evaluate phase has only the gate.
+- A project's shared records live in `caliper/`, with Design's records, including the context of use, tasks and evaluations the gate judges from, in `caliper/design/` (D68 to D72). Design's twelve other skills were moved from the first design with only the edits needed to stop them pointing at removed things. They assume web pages in places and need rework; [design/README.md](design/README.md) lists what is wrong with each. The specify phase has a folder and no skill. The evaluate phase has only the gate.
 - On 7 December 2026 two checks were done: an independent review, by one reviewer checking the repository against the owner's decisions, and a cold-start test, by one reader with no context. Their findings were applied. What has never been done: a trial of the gate in a real session, and an end-to-end run on a project of the owner's.
 
 ## Waiting on the owner
@@ -25,7 +25,7 @@ This is what you get, checked against what you asked for. The framework (group 1
 
 ### The decisions, in five groups
 
-Each group can be decided on its own. Inside each, the points are listed with options; a recommendation is the lead's. Group 1 is decided. **Suggested order for the rest: 3, 4, 2, 5.** Group 3 unblocks the rework of the shared records, which every skill reads and writes. Group 4 settles which skills are reworked where. Group 2 shapes mainly the router and the later disciplines, so little waits on it now. Group 5 can come at any point before Product is built.
+Each group can be decided on its own. Inside each, the points are listed with options; a recommendation is the lead's. Group 1 is decided, and group 3 is down to the name. **Suggested order for the rest: 4, 2, 5, 3.** Group 4 settles which skills are reworked where. Group 2 shapes mainly the router and the later disciplines, so little waits on it now. Group 5 can come at any point before Product is built. Group 3 waits until the install line.
 
 **Group 1. The Design framework as a whole.** Decided on 7 December 2026: the owner ratified `design/FRAMEWORK.md`, following the recommendation on every point (D59 to D67). Whether the gate gets sample cases waits until it has been tried in real sessions (D67).
 
@@ -39,10 +39,7 @@ Each group can be decided on its own. Inside each, the points are listed with op
 6. *Five placements of fields that are not disciplines.* Maintenance is a phase inside Engineering, Writing and Operations; requirements engineering is an activity, each requirement going with the decision it records; configuration management is split between Engineering and Operations; security is split by decision (boundaries Architecture, code Engineering, production access Operations, accepted risk and privacy Product); economics and pricing are Product.
 7. *The moments level has no phases*: it orders the phases of the disciplines it calls on. Your rule of four phases is for disciplines, and a moment is not one.
 
-**Group 3. The shared records folder and the library's name.** Blocks: the shared-records rework (next work, item 2), every skill's Reads and Writes lines, and the README's install line.
-
-1. *The folder in a user's project where records are kept.* Today `design/` (D15, in force, under review). It collides with the plugin's own `design/` folder and will hold other disciplines' records. Keep `design/`; one folder `caliper/` with a subfolder per discipline; one folder per discipline at the project root. Recommended: `caliper/` with subfolders; it collides with nothing and gives each discipline one place.
-2. *The name `caliper`.* It was chosen when the library measured things. Keep it or rename. Recommended: decide before the README gets an install line, because renaming after people install breaks their commands. The lead has no view on the name itself.
+**Group 3. The library's name.** The records folder was decided on 7 December 2026 (D68 to D72). The name `caliper` was chosen when the library measured things; keep it or rename. The owner deferred it as "irrelevant now". It must be settled before the README gets an install line or the plugin is submitted, because renaming after people install breaks their commands, and the icon is fixed on first submission. Blocks: the README's install line.
 
 **Group 4. Where moved skills belong, and what was left out.** Blocks: the rework of the skills concerned.
 
@@ -60,7 +57,7 @@ Each group can be decided on its own. Inside each, the points are listed with op
 In order. Each item needs the owner where it says so.
 
 1. **Ratify the framework.** Done on 7 December 2026 (D59 to D67).
-2. **Rework the shared records.** Rename the folder (group 3); replace the "Intent rule" and "Intent files" in `protocol/references/shared-files.md` and the templates with the product brief read first; rename the `structure/`, `interface/` and `interaction/` folders, which are the first design's layer names; state each record's owning discipline. Three mismatches to resolve here: the gate reads context-of-use, task and evaluation records that no file defines and setup does not create; the worked example cites a "Context of use" section of the product brief that the template lacks, and by D40 the context of use is Design's, not the brief's; and `protocol/templates/product.md` is web-specific ("Web, iOS, Android", "WCAG 2.2 AA"). Done when: setup creates the new folder, the gate and the records agree, `npm run check` passes, and no file says "Intent". Needs the owner: group 3.
+2. **Rework the shared records.** Done on 7 December 2026 (D68 to D72): records in `caliper/`, Design's three new records with templates, the brief read first, and no Intent vocabulary left in the protocol or the skills.
 3. **Settle the moved skills' placements** (group 4); move folders and update `commands/design.md` and the manifest. Needs the owner.
 4. **Fill the specify phase.** At least one skill in `design/specify/` that states what the interface must let people do. By ISO 9241-210 clause 7.3 (known from its contents only), it starts from the context of use, derives requirements, settles conflicts between them, and checks the result. It takes the chosen users and the order of their needs from the product brief and does not re-decide them (D40). Its output is what Achievable judges: the tasks the interface must support, each with what counts as success and its conditions. Done when: the skill exists, `./design/specify/` is in the manifest, `commands/design.md` lists it, the check passes, and it has been tried once on a real case. Needs the owner: the skill's name.
 5. **A skill for trying the design with people.** A second evaluate skill that plans and records a trial with people from the context of use, or a stated substitute with its limits. This is what makes Evidenced true; the gate only judges whether it is. Done when: the skill exists and is listed, and it has been used once.
@@ -77,7 +74,7 @@ Before building any new discipline, read `studies/aaron-marketing-skills-study.m
 
 **Why it is next.** The owner chose it (D31). Design already depends on it: until it exists, the owner fills the product brief by hand, and the border between Product and Design is decided but rests on no source.
 
-**What exists.** The product brief template, `protocol/templates/product.md`. In the tag, `skills/product-context/SKILL.md`, which wrote the brief from answers and research; a starting point to read, not to restore (group 4). Sources: the ISPMA Software Product Management syllabus and glossary were read in their relevant text; ISO/IEC/IEEE 29148 (requirements engineering) in preview only (just its contents, scope and terms were readable); SWEBOK's requirements area in part. Details: `taxonomy/evidence/evidence-design-product.md`.
+**What exists.** The product brief template, `protocol/templates/product/brief.md`. In the tag, `skills/product-context/SKILL.md`, which wrote the brief from answers and research; a starting point to read, not to restore (group 4). Sources: the ISPMA Software Product Management syllabus and glossary were read in their relevant text; ISO/IEC/IEEE 29148 (requirements engineering) in preview only (just its contents, scope and terms were readable); SWEBOK's requirements area in part. Details: `taxonomy/evidence/evidence-design-product.md`.
 
 **To research before its phases are fixed.** Its four phases are provisional; no source states four phases of product work. Research what its principles should rest on, where ISPMA's and 29148's processes divide the work, and how the Product and Design border works with Design's specify phase. Agree with the owner what the research delivers before it starts.
 
@@ -107,5 +104,5 @@ Nothing is built for these now (D31). Each has a folder with a README and provis
 - **An agent's recommendation is not a decision.** Record a decision only when the owner gives it, with the alternatives he did not choose and whether it followed a recommendation.
 - **Do not rebuild the first design.** No rule lists, measuring scripts or test harnesses unless the owner asks. The tag is for reading, not restoring.
 - **Commits** are made by the organisation's bot, and the default branch changes only through a pull request that the bot opens and merges once the check passes (D56).
-- **Before any pull request**, run `npm run check` and `claude plugin validate . --strict`; both must pass (the warning about a missing icon is expected).
+- **Before any pull request**, run `npm run check` and `claude plugin validate . --strict`; both must pass (the warnings about a missing icon and a missing install line are expected).
 - **Set a budget** (time and cost) with the owner before any task of more than a few minutes, and report actual against it at the end.

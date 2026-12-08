@@ -1,6 +1,6 @@
 # Findings file format
 
-A findings file is plain Markdown in `<design folder>/research/`, named `<YYYY-MM-DD>-<topic>.md` after the day it was synthesised. `product.md` links to findings by file and id, for example `[F3](research/2026-11-30-onboarding.md)`, so ids must never change once the file is written. A later synthesis of new material is a new file with its own ids.
+A findings file is plain Markdown in `caliper/design/research/`, named `<YYYY-MM-DD>-<topic>.md` after the day it was synthesised. the product brief links to findings by file and id, for example `[F3](../design/research/2026-11-30-onboarding.md)`, so ids must never change once the file is written. A later synthesis of new material is a new file with its own ids.
 
 ## Layout
 
@@ -9,7 +9,6 @@ A findings file is plain Markdown in `<design folder>/research/`, named `<YYYY-M
 
 - Material: <what it is, how it was gathered, when>, <N> sources (<codes, such as P1 to P6>)
 - Synthesised: <YYYY-MM-DD> by research-synthesis
-- Intent read: product.md <hash> (<date>), principles.md missing, voice.md missing
 
 ## F1: <one short statement of what was learned>
 

@@ -1,13 +1,12 @@
 # Form spec
 
-The format for `<design folder>/interaction/forms/<form>.md`, the default for when input is checked, and the checks a spec must pass.
+The format for `caliper/design/forms/<form>.md`, the default for when input is checked, and the checks a spec must pass.
 
 ## Format
 
 ```markdown
 # <Form>: behaviour
 
-Intent read: product.md <hash> (<date>), principles.md <hash> (<date>), voice.md missing
 Task: <what submitting does, and what it commits the person to>
 
 ## Fields
