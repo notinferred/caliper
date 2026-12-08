@@ -3,12 +3,8 @@
 
 # Product brief
 
-<!-- If this is already written down elsewhere (a brief, a DESIGN.md), replace a section's text with a link to it rather than copying it; keep the heading. -->
+<!-- If this is already written down elsewhere, replace a section's text with a link to it rather than copying it; keep the heading. -->
 <!-- Every claim about users (who they are, what they know, want, do or struggle with) ends with its basis: a link to the finding it rests on, such as [F3](../design/research/2026-11-30-onboarding.md), or the word (assumption). An assumption is fine; an unmarked guess is not, because later work would treat it as known. -->
-
-## Existing design sources
-
-<!-- Design files the project already had when caliper was set up, such as a DESIGN.md, a tokens file or a theme file. caliper points to them and does not copy them. May stay empty. -->
 
 ## What it is
 

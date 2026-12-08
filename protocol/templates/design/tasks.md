@@ -12,3 +12,4 @@
 - **Needs:** <!-- what the person must provide or know, and nothing else -->
 - **Conditions:** <!-- equipment, environment, interruptions and range of abilities it must work under -->
 - **After a mistake:** <!-- the likely mistakes, what the person must still be able to reach after each, and any step that cannot be undone by its nature -->
+- **Acceptance target** (optional): <!-- only where the brief or the context of use calls for a stated level: the measurable level, who set it and why; otherwise delete this line -->

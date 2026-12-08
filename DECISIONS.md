@@ -248,7 +248,7 @@ Not chosen: keeping `design/`; one folder per discipline at the project root, wh
 Recommendation: followed.
 Date: 2026-12-07.
 
-**D69. Design's records sit flat in `caliper/design/`, each folder named for what it holds.** *Reopened by D89.*
+**D69. Design's records sit flat in `caliper/design/`, each folder named for what it holds.** *Superseded by D91.*
 `map.md`, `flows/`, `layouts/`, `components/`, `states/`, `forms/`, `keyboard/`, beside `research/`, `principles.md`, `voice.md` and the records of D70. The first design's layer folders, `structure/`, `interface/` and `interaction/`, are gone. Reason given: a record does not move when its skill changes phase, and two placements are still open.
 Not chosen: one folder per phase (`understand/`, `specify/`, `produce/`, `evaluate/`).
 Recommendation: followed.
@@ -276,19 +276,19 @@ Date: 2026-12-07.
 
 The owner answered ROADMAP.md group 4 on 7 December 2026, after being shown what the recommendations add up to, including that moving `design-principles` to specify gives that phase a skill without serving Achievable. He followed the recommendation on every point except the second, where he chose an option the lead offered after the earlier review's recommendation: move it and rename it.
 
-**D73. `research-synthesis` stays in understand, to be reworked to write the context of use.** *Reopened by D89.*
+**D73. `research-synthesis` stays in understand, to be reworked to write the context of use.** *Superseded by D91.*
 Reason given: research goes with the decision it informs, and understand needs a skill that writes `caliper/design/context-of-use.md`.
 Not chosen: moving it to Product when Product is built; one research skill per discipline.
 Recommendation: followed.
 Date: 2026-12-07.
 
-**D74. `design-principles` moves to specify and is renamed `project-principles`.** *Reopened by D89.*
+**D74. `design-principles` moves to specify and is renamed `project-principles`.** *Superseded by D91.*
 Its record keeps the name `principles.md`. Reason given: later skills read the principles as constraints, and the new name says they are the project's, not the library's framework (FACE). The phase still has no skill that writes the tasks Achievable is judged on.
 Not chosen: specify under the old name (the earlier review's recommendation); staying in produce, renamed; moving to Product later. Names not chosen: `trade-off-rules`, `design-priorities`.
 Recommendation: not followed in full; the earlier review recommended specify without a rename.
 Date: 2026-12-07.
 
-**D75. `voice-and-tone` stays in Design until Writing is built.** *Reopened by D89.*
+**D75. `voice-and-tone` stays in Design until Writing is built.** *Superseded by D91.*
 The question is reopened then. Reason given: only Design exists, and `ux-writing` reads its word list.
 Not chosen: deciding now that it moves to Writing; deciding now to split it.
 Recommendation: followed.
@@ -300,7 +300,7 @@ Not chosen: bringing both back unreworked now; bringing back `product-context` a
 Recommendation: followed.
 Date: 2026-12-07.
 
-**D77. `design-inventory` is folded into `design-tokens` and `component-spec`.** *Reopened by D89.*
+**D77. `design-inventory` is folded into `design-tokens` and `component-spec`.** *Superseded by D91.*
 Each takes an inventory step, listing what the code already uses, as part of its rework. No separate skill. Reason given: both already search the code.
 Not chosen: rebuilding it in understand as a skill that reads the existing interface; dropping it.
 Recommendation: followed.
@@ -380,6 +380,12 @@ Date: 2026-12-07.
 
 **D90. Design's taxonomy of decisions is ratified (`design/TAXONOMY.md`, version 1.0).**
 Nine kinds of decision, each to become one skill: U1 Context of use; S1 Task requirements, with measurable acceptance targets as an optional part; S2 Design guidance to apply; P1 Structure; P2 Interaction; P3 Wording; P4 Presentation and operation; E1 Evaluation with people; E2 Readiness judgement (the gate). Derived from the principles and primary sources without opening the skills carried over from the first design (D88). S2 sits in specify, as ISO 25065 and 9241-210 place it, and serves Clear as well as Achievable, so D48 is read as each phase answering mainly for one principle. The owner was shown what the answers add up to and followed the recommendation on all seven questions; the alternatives not chosen are in the taxonomy's section 7.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D91. Everything existing is mapped onto Design's taxonomy: nine skills, six records.**
+Skills: `context-of-use` (U1, from `research-synthesis`), `task-requirements` (S1, kept, with optional acceptance targets), `design-guidance` (S2, from `project-principles` and the voice and tone of `voice-and-tone`), `interface-structure` (P1, from `information-architecture`), `interaction` (P2, from `user-flows`, `state-design` and the behaviour of forms and focus), `wording` (P3, from `ux-writing` and the word list), `presentation-and-operation` (P4, from `visual-layout`, `component-spec`, token values and keyboard access), `user-evaluation` (E1, kept), `design-audit` (E2, kept). Twelve old names retire; a form or a keyboard is a kind of element, not a kind of decision, so `form-design` and `keyboard-and-focus` are split. Records in `caliper/design/`: `context-of-use.md`, `research/` (the evidence it links to), `tasks.md`, `guidance.md`, one `interface.md` (product-wide sections, then one per task), `evaluations/`; `principles.md`, `voice.md` and the per-skill folders go. Design writes only to `caliper/`, never to the project's code (B3): choosing HTML elements and editing strings or token files are Engineering's, and sample copy from emails is Writing's. References are written per kind of interface (screen, voice, command line, print), with physical controls stated as resting on no source read. Setup files each existing design source in the Design record that owns it, and the brief loses its "Existing design sources" section. The owner was shown what the answers add up to and followed the recommendation on all seven questions.
+Not chosen: other names; voice and tone wholly in Wording, or handed to Writing; letting Wording edit strings in code; one specification file per task or per term; findings only inline; one general reference per skill; existing sources listed in the brief.
 Recommendation: followed.
 Date: 2026-12-07.
 

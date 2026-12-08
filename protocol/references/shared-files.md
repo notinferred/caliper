@@ -8,23 +8,18 @@ The records every caliper skill reads and writes in the user's project. They are
 |---|---|---|---|---|
 | `decisions.md` | Each entry by the discipline that made the decision | Dated decisions, with reason and alternatives | Any skill, by appending | No; append only |
 | `product/brief.md` | Product | The product brief: what the product is, which groups it is for and which of their needs come first, key tasks, constraints | The owner, by hand, until caliper has a Product discipline | Yes |
-| `design/context-of-use.md` | Design | Users, tasks, equipment, environment and range of abilities, each marked observed or assumed. The principle Fit is judged on it | The owner, by hand, until a Design skill writes it | Yes |
-| `design/tasks.md` | Design | The tasks the interface must support, each with what counts as done, what it needs, its conditions and recovery after a mistake. The principle Achievable is judged on it | `task-requirements` | Yes |
+| `design/context-of-use.md` | Design | Users, their tasks as done today, equipment, environment and range of abilities, each marked observed or assumed, with the sources it rests on. The principle Fit is judged on it | `context-of-use` | Yes |
+| `design/research/` | Design | Findings files, `<YYYY-MM-DD>-<topic>.md`, each finding tied to verbatim quotes; the evidence the context of use links to | `context-of-use` | Yes; never overwritten, a later synthesis adds a new file |
+| `design/tasks.md` | Design | The tasks the interface must support, each with what counts as done, what it needs, its conditions, recovery after a mistake and, where needed, an acceptance target. The principle Achievable is judged on it | `task-requirements` | Yes |
+| `design/guidance.md` | Design | The standards and conformance level the design meets, the conventions it keeps, the project's priorities in the order they win, and voice and tone | `design-guidance` | Yes |
+| `design/interface.md` | Design | The design solution: product-wide Structure, Vocabulary, Values and Elements, then one section per task with its interaction, words, and presentation and operation. The principle Clear is judged against it | `interface-structure`, `interaction`, `wording`, `presentation-and-operation`, each its own parts | Yes |
 | `design/evaluations/` | Design | One file per trial with people, `<YYYY-MM-DD>-<topic>.md`. The principle Evidenced is judged on them | `user-evaluation` | Yes; what was observed is never rewritten, outcomes are appended, and a later trial adds a new file |
-| `design/research/` | Design | Findings files, `<YYYY-MM-DD>-<topic>.md`, each finding tied to verbatim quotes | `research-synthesis` | Yes; never overwritten, a later synthesis adds a new file |
-| `design/principles.md` | Design | The project's own design principles, in the order they win conflicts | `project-principles` | Yes |
-| `design/voice.md` | Design (to be reopened when Writing is built) | Voice, tone and word list | `voice-and-tone` | Yes |
-| `design/map.md` | Design | The map of the product's sections and its navigation | `information-architecture` | Yes |
-| `design/flows/` | Design | One flow per task, `<task>.md` | `user-flows` | Yes |
-| `design/layouts/` | Design | One layout spec per screen, `<screen>.md` | `visual-layout` | Yes |
-| `design/components/` | Design | One component spec per component, `<component>.md` | `component-spec` | Yes |
-| `design/states/` | Design | One state spec per screen or component | `state-design` | Yes |
-| `design/forms/` | Design | One form spec per form, `<form>.md` | `form-design` | Yes |
-| `design/keyboard/` | Design | One keyboard and focus spec per component or flow | `keyboard-and-focus` | Yes |
 
-`setup` creates the files with templates. The spec folders (`map.md` to `keyboard/`) are created by the skill that first writes to them. 
+**Order and ownership of `design/interface.md`.** The four produce skills follow the taxonomy's dependency order, structure, interaction, wording, then presentation and operation (`design/TAXONOMY.md`, section 3), but any may run first. Whichever skill first writes for a task creates its `## Task:` section with the task's name as `tasks.md` gives it, in `tasks.md`'s order, and each skill writes only its own sections and sub-sections, so no skill overwrites another's decisions.
 
-If the project already keeps this information elsewhere, such as a `DESIGN.md` or a tokens file, the record points to it ("Colours and spacing: see `src/styles/tokens.css`") and does not copy it, so there is one source.
+`setup` creates the files with templates.
+
+If the project already keeps this information elsewhere, such as a style guide or a tokens file, the record that owns it points to it under its "Existing sources" or "Sources" section ("Colours and spacing: see `src/styles/tokens.css`") and does not copy it, so there is one source. Design skills write only to `caliper/`; applying their decisions to the project's code, token files or string files is Engineering's.
 
 ## Read first
 
@@ -36,7 +31,7 @@ A file created by `setup` from a template starts with the line `<!-- caliper:unf
 
 ## Approval rule
 
-A change to any record except `decisions.md` is shown to the user as the exact text to add or replace, and written only after the user says yes. Later work treats the records as decided, so they should hold only what the user has agreed to. A silent change to the brief, the principles or the voice would change all later work.
+A change to any record except `decisions.md` is shown to the user as the exact text to add or replace, and written only after the user says yes. Later work treats the records as decided, so they should hold only what the user has agreed to. A silent change to the brief, the guidance or the interface specification would change all later work.
 
 `decisions.md` is append-only: add a new entry at the end, never edit or delete an earlier one.
 
@@ -48,7 +43,7 @@ Newest at the end. Each entry:
 ## 2026-12-06: Use one accent colour for every primary action
 
 - Discipline: Design
-- Decided by: Head of product, proposed by design-tokens
+- Decided by: Head of product, proposed by presentation-and-operation
 - Reason: Two accent colours made it unclear which button mattered most.
 - Alternatives rejected: a second accent for destructive actions (red is used instead).
 ```
