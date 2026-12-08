@@ -16,7 +16,7 @@ There are no dependencies to install. Node 20 or later; CI runs Node 24. The che
 .claude-plugin/plugin.json       the manifest; its "skills" key lists every folder that holds skills
 design/                          the Design discipline
   README.md                      what Design decides, its phases, framework, gate and skills
-  FRAMEWORK.md                   its principles (a proposal until the owner ratifies it)
+  FRAMEWORK.md                   its principles, ratified
   understand/<skill>/SKILL.md    phase 1: understand the context of use
   specify/README.md              phase 2: specify what the interface must let people do (no skill yet)
   produce/<skill>/SKILL.md       phase 3: produce design solutions

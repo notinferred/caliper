@@ -1,14 +1,14 @@
 # FACE: the Design framework
 
-**Status: proposal, not ratified.** Decided by the owner (7 December 2026): Design has four fixed phases taken from ISO 9241-210's four design activities (understand, specify, produce, evaluate); each phase is paired with one principle that its skills are answerable for; the principles hold for any interface a person operates and are stated about people and their tasks; the gate (the audit skill `design-audit`, which gives the verdict) judges by applying each principle and its reason to the case, never by a list of tests; the verdict words are SHIP, FIX, BLOCK and UNDECIDED. **Proposed here, for the owner to ratify:** the name, the name and wording of each principle, the verdict rule, and the evidence rule.
+**Status: ratified by the owner on 7 December 2026** (DECISIONS.md, D59 to D67): the name, the wording of each principle, what it leaves out, the verdict rule, the conditions in its wording of "blocking", and the evidence rule. Decided by the owner earlier the same day: Design has four fixed phases taken from ISO 9241-210's four design activities (understand, specify, produce, evaluate); each phase is paired with one principle that its skills are answerable for; the principles hold for any interface a person operates and are stated about people and their tasks; the gate (the audit skill `design-audit`, which gives the verdict) judges by applying each principle and its reason to the case, never by a list of tests; the verdict words are SHIP, FIX, BLOCK and UNDECIDED.
 
 A principle is applied to the case in front of you, and its reason decides how. Measurements and checklists may be evidence for a judgement; they are never the judgement.
 
 Evidence marks: **OPENED** means the text was read; **preview** means only a paywalled standard's front matter was readable, so a clause known only by its heading is cited by heading; **SECONDARY** means another page reported it.
 
-## The name (proposed)
+## The name
 
-**FACE**: Fit, Achievable, Clear, Evidenced, one letter per phase in phase order. An interface is the face a product shows to the people who use it. **Plain alternative:** "the Design principles", with the same four names. I recommend FACE: it is easy to remember and none of the four sentences below was changed to fit it. One weakness: the single word "Clear" names only half of the third principle, which also covers control. Its long name is "Clear and in control".
+**FACE**: Fit, Achievable, Clear, Evidenced, one letter per phase in phase order. An interface is the face a product shows to the people who use it. It is easy to remember, and none of the four sentences below was changed to fit it (D59; not chosen: "the Design principles", with the same four names). One weakness: the single word "Clear" names only half of the third principle, which also covers control. Its long name is "Clear and in control".
 
 ## The four principles
 
@@ -87,9 +87,9 @@ Evidence marks: **OPENED** means the text was read; **preview** means only a pay
 
 Not checked: ISO 9241-112 (presentation of information). Only its contents headings turned up, through a search result (detectability, discriminability, interpretability); its text was not read. These appear to fall under Clear.
 
-## The verdict (proposed)
+## The verdict
 
-The gate concludes for each principle: **holds**, **does not hold**, or **cannot decide** (no evidence either way). A "does not hold" is **blocking** when, because of it, a group of people in the stated context cannot complete a core task at all, or can be harmed (injury, loss of money, data or work, exposure of private information), or the work rests on something false (a claimed evaluation that did not happen, a context description that the evidence contradicts). Any other "does not hold" is fixable. A way round counts only if the design itself offers it to the people concerned.
+The gate concludes for each principle: **holds**, **does not hold**, or **cannot decide** (no evidence either way). A "does not hold" is **blocking** when, because of it, a group of people in the stated context cannot complete a core task at all, or can be harmed (injury, loss of money, data or work, exposure of private information), or the work rests on something false (a claimed evaluation that did not happen, a context description that the evidence contradicts). Any other "does not hold" is fixable. A way round counts only if the design itself offers it to the people concerned (D63). With no record of the context of use, Fit does not hold: Fit asks for a written understanding, so its absence is the failure itself (D65).
 
 A principle is judged as a whole. It does not hold if any part of it fails. It holds only when every part that matters in this context has been judged and holds. Otherwise it cannot be decided. A single defect can fail two principles, for example a silent destructive command fails both Achievable and Clear. It is reported under both, and this changes nothing, because the verdict does not count failures.
 
@@ -100,22 +100,8 @@ A principle is judged as a whole. It does not hold if any part of it fails. It h
 
 **Reason.** The principles are not interchangeable, so one failure is not offset by three passes. A known failure can be acted on now, so it outranks a gap in evidence. Only a blocking failure stops release, which keeps BLOCK rare and meaningful. **Alternatives considered:** UNDECIDED before FIX, so that a verdict never looks closer to ready than the evidence supports (safer, but it hides work that could start now); and the points with a threshold of 75 and vetoes used by Aaron He Zhu's marketing skills library (aaron-he-zhu/aaron-marketing-skills), whose pattern caliper follows, rejected because the scores are not calibrated against people and a weighted score lets one principle buy off another.
 
-**Evidence rule (recommended, not ratified).** Every conclusion points to evidence the reader can repeat: a file and line, an element, a screenshot, a recording or transcript, or a stated observation. With no evidence, the conclusion is "cannot decide"; the gate does not guess. An absence can be evidence once the places searched are named. For example, "no context of use in the brief, the README or the design folder" supports "Fit does not hold".
+**Evidence rule** (D64). Every conclusion points to evidence the reader can repeat: a file and line, an element, a screenshot, a recording or transcript, or a stated observation. With no evidence, the conclusion is "cannot decide"; the gate does not guess. An absence can be evidence once the places searched are named. For example, "no context of use in the brief, the README or the design folder" supports "Fit does not hold".
 
 ## What this framework does not establish
 
 The principles are this library's wording, drawn from the sources above; no source states these four. They have not been checked against people: no study shows that designs judged SHIP are used more successfully than those judged FIX. Most of the ISO text behind them was read only in preview, so clause 5 of 9241-110 and clause 7 of 9241-210 are cited by heading. The phases are paired with principles in order, but ISO calls its activities iterative and "applicable… at any stage", so a principle can be worked on, and judged, at any point.
-
-## Questions for the owner
-
-The same points as group 1 of "Waiting on the owner" in [ROADMAP.md](../ROADMAP.md), where each has its options and the recommendation of the lead (the agent that coordinated the work with the owner).
-
-1. The name: FACE, or "the Design principles".
-2. The wording of the four principles: accept, change named sentences, or quote an established set as it stands.
-3. What the framework leaves out: user engagement, multidisciplinary skills, and part of satisfaction.
-4. The verdict rule as a whole: three outcomes per principle, each principle judged as a whole, the order BLOCK, FIX, UNDECIDED, SHIP (with FIX before or after UNDECIDED as a choice inside it), and no points or threshold.
-5. What the wording of "blocking" adds to the owner's earlier decision: a way round counts only if the design offers it; blocking is limited to people in the stated context; a context description the evidence contradicts counts as resting on something false.
-6. The evidence rule: a rule, guidance, or dropped.
-7. With no record of the context of use, whether Fit does not hold or cannot be decided.
-8. Whether audits are saved in the project.
-9. Whether the gate gets sample cases at all.

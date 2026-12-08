@@ -1,6 +1,6 @@
 # caliper
 
-caliper is a Claude Code plugin: skills for making software products, organised by discipline on the pattern of Aaron He Zhu's marketing skills library, aaron-he-zhu/aaron-marketing-skills. Only Design exists, as a skeleton whose framework is a proposal.
+caliper is a Claude Code plugin: skills for making software products, organised by discipline on the pattern of Aaron He Zhu's marketing skills library, aaron-he-zhu/aaron-marketing-skills. Only Design exists, as a skeleton whose framework the owner has ratified.
 
 The first design, a web audit library, is superseded and kept under the git tag `v0.1-web-audit`.
 

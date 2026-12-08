@@ -3,12 +3,12 @@ name: design-audit
 description: "Use when someone asks whether a design or interface is ready to ship, wants a design review or usability audit, or asks whether people can actually use something, for any interface a person operates (screen, voice, command line, kiosk, printed form, physical controls); produces one verdict (SHIP, FIX, BLOCK or UNDECIDED) with a judgement of each of the four Design principles and the evidence behind it. Not for fixing what it finds, which is the produce phase's work; not for whether the right users or features were chosen, that belongs to Product, which is not built yet; not for reviewing the code behind the interface, that belongs to Engineering, which is not built yet."
 ---
 
-The Design discipline's gate. It judges one thing a person operates against the four principles in `FRAMEWORK.md` (Fit, Achievable, Clear, Evidenced) and gives one verdict. Each principle is applied, with its reason, to the case. Measurements are evidence, never the verdict. The gate changes nothing. The framework's wording and its verdict and evidence rules are proposals the owner has not yet ratified.
+The Design discipline's gate. It judges one thing a person operates against the four principles in `FRAMEWORK.md` (Fit, Achievable, Clear, Evidenced) and gives one verdict. Each principle is applied, with its reason, to the case. Measurements are evidence, never the verdict. The gate changes nothing.
 
 ## Contract
 
 - **Reads:** `${CLAUDE_PLUGIN_ROOT}/design/FRAMEWORK.md`; the product brief and any other records in the project's shared `design/` folder, as the setup skill created it (records of the context of use, the tasks and evaluations are not yet defined and setup does not create them, so use whatever the project has); the thing being judged, in whatever form it takes (source, the running interface, screenshots, recordings, transcripts, a scan or photo).
-- **Writes:** nothing; the report is printed. Whether audits are saved in the project is an open question for the owner; until it is settled, save one only when the user asks, where the user agrees.
+- **Writes:** nothing; the report is printed. Save one in the project only when the user asks, where the user agrees (D66).
 - **Done when:** the user has the verdict and the four judgements, each with its evidence and reasoning, and knows what could not be decided and what evidence would settle it.
 - **Next skill:** fix in the produce phase, then run this gate again; for a principle that cannot be decided, the phase that owns it (Fit: understand, Achievable: specify, Clear: produce, Evidenced: evaluate).
 

@@ -169,16 +169,74 @@ Recommendation: not recorded.
 Date: 2026-12-07.
 
 **D51. The verdict words are Aaron's: SHIP, FIX, BLOCK, UNDECIDED.**
-How a verdict follows from four judged principles is open; `design/FRAMEWORK.md` proposes a rule.
+How a verdict follows from four judged principles is decided in D62.
 Not chosen: no alternative recorded.
 Recommendation: not recorded.
 Date: 2026-12-07.
 
 **D52. When a failure is blocking.**
-A failure is blocking when a group of people cannot complete a core task at all, can be harmed, or the work rests on something false. Decided before the change of direction and still standing; `design/FRAMEWORK.md` words it for the four principles, and that wording is part of the proposal. The wording adds three conditions the owner has not seen (ROADMAP.md, group 1).
+A failure is blocking when a group of people cannot complete a core task at all, can be harmed, or the work rests on something false. Decided before the change of direction and still standing; `design/FRAMEWORK.md` words it for the four principles. The three conditions that wording adds were decided in D63.
 Not chosen: not recorded.
 Recommendation: not recorded.
 Date: 2026-12-06.
+
+### The Design framework, ratified
+
+The owner ratified `design/FRAMEWORK.md` on 7 December 2026 by answering the nine points of ROADMAP.md's group 1 one at a time, after being shown what they add up to: a project with no written context of use and no record of people trying the design gets FIX however good its interface is. Every answer followed the lead's recommendation. The owner gave no reasons of his own; the reasons below are the ones put to him with the options.
+
+**D59. The framework is named FACE.**
+Fit, Achievable, Clear, Evidenced, one letter per phase in phase order. Reason given: easy to remember, and no principle's wording was bent to fit the letters.
+Not chosen: "the Design principles", with the same four names.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D60. The four principles are worded as drafted.**
+The sentences in `design/FRAMEWORK.md` stand, each citing the standard it restates. No single source states these four; they are the library's wording.
+Not chosen: changing named sentences; quoting ISO 9241-210's six principles as they stand, which describe the process, not the design, and give no one principle per phase.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D61. User engagement and multidisciplinary skills are left out; satisfaction is covered only in part.**
+Reason given: whether a design invites and motivates people can only be learnt from people, and team skills concern the process, not the design. Unneeded effort falls under Achievable; how people feel is recorded under Evidenced and not judged on its own.
+Not chosen: a fifth principle; naming engagement and satisfaction explicitly under Evidenced.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D62. The verdict rule.**
+Each principle is judged holds, does not hold, or cannot decide, and as a whole: it does not hold if any part fails. The verdict is BLOCK if any failure is blocking, otherwise FIX if any principle does not hold, otherwise UNDECIDED if any cannot be decided, otherwise SHIP. No points, threshold or vetoes. Reason given: the principles are not interchangeable, so a score would let one buy off another, and Aaron's threshold was never calibrated against people; a known failure can be acted on now, so FIX comes before UNDECIDED.
+Not chosen: UNDECIDED before FIX; changing named parts; Aaron's points with a threshold of 75.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D63. Three conditions in the wording of "blocking".**
+Added to D52: (a) a way round counts only if the design itself offers it to the people concerned; (b) blocking concerns a group of people in the stated context; (c) "rests on something false" includes a description of the context that the evidence contradicts. Reasons given: (a) the gate judges the design, and help outside it cannot be checked; (b) it ties blocking to the people the design is for; (c) a false description of the users misleads every later decision as much as any other false claim. Each was put to the owner on its own with its downside: (a) makes BLOCK more frequent; (b) lets a context described too narrowly turn a real exclusion into a fixable failure; (c) needs the gate to judge when evidence contradicts rather than questions.
+Not chosen: rejecting any of the three.
+Recommendation: followed for all three.
+Date: 2026-12-07.
+
+**D64. The evidence rule is a rule.**
+Every conclusion of the gate points to evidence the reader can repeat; with none, the conclusion is "cannot decide". An absence counts once the places searched are named. Reason given: a judgement with nothing to point to cannot be checked by anyone else. Earlier the owner had said "I really don't know".
+Not chosen: guidance the gate may depart from with a reason; no requirement.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D65. With no record of the context of use, Fit does not hold.**
+It is a fixable failure, not "cannot decide". Reason given: Fit asks for a written understanding, so its absence is the failure itself, not a gap in evidence. Most projects today will get FIX for this reason.
+Not chosen: "cannot decide".
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D66. Audits are printed, and saved in the project only when the user asks.**
+Reason given: every saved file must be read and kept current.
+Not chosen: always saving audits in the project.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D67. Whether the gate gets sample cases is decided after it has been tried in real sessions.**
+The real trials (ROADMAP.md, next work) will show whether changes to the gate need comparing against cases with known verdicts. Until then there are none.
+Not chosen: no sample cases at all; building them now.
+Recommendation: followed.
+Date: 2026-12-07.
 
 ### What happened to the first design
 
@@ -223,9 +281,8 @@ Date: 2026-12-07.
 
 ### Open, not decided
 
-Listed in ROADMAP.md, "Waiting on the owner", with options, in five groups:
+Listed in ROADMAP.md, "Waiting on the owner", with options, in four groups (the fifth, the Design framework, was decided in D59 to D67; whether the gate gets sample cases waits on real trials, D67):
 
-1. **The Design framework**: its name; the wording of the four principles (the owner prefers established sources); what it leaves out; the verdict rule as a whole; the three conditions its wording of "blocking" adds; the evidence rule (the owner said "I really don't know"); whether Fit fails or is undecided when there is no record of the context of use; whether audits are saved; whether the gate gets sample cases at all.
 2. **The taxonomy's recommendations the owner has not read**: four border rules; six clarifications; the rest of the order for two-part requests, and applying the moment rule before it; whether people on a trial count as users; one owning discipline per shared record; the placements of maintenance, requirements engineering, configuration management, security and economics; the moments level having no phases.
 3. **The shared records folder and the library's name** (D15 is in force, under review).
 4. **Where moved skills belong**: `research-synthesis`, `design-principles`, `voice-and-tone`; the lead's leaving out of `product-context`, `build-ui` and `design-inventory` (D54); whether a one-line note marking each moved skill as unreworked may be added.
@@ -243,16 +300,16 @@ All approved by the owner on 2026-12-06. The full text is in `DECISIONS.md` at t
 | D2 | Research is the Discover phase, not a layer | Research skills sit in the layer whose decisions they inform | Superseded by D40 (research goes with the decision it informs) and D42 |
 | D3 | Accessibility is a quality with its own cross-layer gate, not a layer | Each accessibility rule owned by one layer; one gate ran them all | Superseded by D44 and D53 (the gate was removed) |
 | D4 | One shared phase vocabulary; empty cells allowed; no fixed skill count | Discover, Define, Apply, Verify for every layer | Shared phases superseded by D32 and D42; no fixed skill count still in force, restated in D32 |
-| D5 | Verdicts come from item severity, with no weighted score | BLOCK on a veto failure, then UNDECIDED, FIX, SHIP | Superseded by D50 and D51; the rule is open |
+| D5 | Verdicts come from item severity, with no weighted score | BLOCK on a veto failure, then UNDECIDED, FIX, SHIP | Superseded by D50, D51 and D62 |
 | D6 | One catalog per layer is the source of benchmark items, and every rule is written out in full | Rule catalogs with generated files | Superseded by D32, D50 and D53 |
-| D7 | Measured and judged are separate, and every finding needs evidence | Scripts decided measurable rules; findings needed evidence pointers | Superseded by D50 and D53; the evidence part survives only as an open recommendation |
+| D7 | Measured and judged are separate, and every finding needs evidence | Scripts decided measurable rules; findings needed evidence pointers | Superseded by D50 and D53; the evidence part survives as D64 |
 | D8 | The protocol layer is plain files in the project, versioned by git | One owner per file; files that set rules changed only after a yes | In force: plain files, git history, owner approval. Script-generated inventories and exceptions superseded by D53 |
 | D9 | Claude Code plugin, flat skills folder | One host; skills in `skills/<name>/` | Host in force (D27); flat folder superseded by D32 |
 | D10 | Benchmarks are named after their layer | Three-letter IDs such as INF | Superseded by D32 and D48 |
 | D11 | Gates are proven with real samples and a hidden answer key | Model-run evaluations with pass rates | Superseded by D50 and D53 |
 | D12 | The four levels are kept | Strategy, design layers, release, protocol | Superseded by D30 |
 | D13 | The Intent rule: read first, record the version, work without it | Every skill read the Intent files first | Superseded by D30 (the product brief); its text still sits in `protocol/references/shared-files.md` and needs rework |
-| D14 | A report is one verdict plus one coverage line | One line on what was checked and what was not | Superseded by D51 and the proposal in `design/FRAMEWORK.md` |
+| D14 | A report is one verdict plus one coverage line | One line on what was checked and what was not | Superseded by D51 and D62 |
 | D15 | The project folder is `design/` at the top level | Visible folder; another can be named in `caliper.json` | In force, under review (ROADMAP.md, group 3) |
 | D16 | No separate memory system | The shared files are the durable state | In force |
 | D17 | One router skill with a quick mode | `/caliper:design` as the only router | Superseded by D32 |

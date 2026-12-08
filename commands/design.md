@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Route this Design request to one skill and start it: $ARGUMENTS
 
-Before the skill runs, tell the user in one line: "Design's skills were written for an earlier design and assume web pages; the gate (design-audit) follows a proposed framework the owner has not ratified."
+Before the skill runs, tell the user in one line: "Design's skills were written for an earlier design and assume web pages; the gate (design-audit) follows the ratified framework but has not yet been tried in real sessions."
 
 1. If the first word is a phase name (`understand`, `specify`, `produce`, `evaluate`), keep to that phase. Otherwise infer the phase from what the request asks for:
    - **understand**: learning how people use the product and what they say (raw research to make sense of).

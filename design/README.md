@@ -17,7 +17,7 @@ Design has four phases, taken from the four design activities of ISO 9241-210 (c
 | Produce design solutions | `produce/` | Makes the design: structure, flows, layout, components, states, forms, keyboard behaviour, tokens, principles, voice and interface words | `information-architecture`, `user-flows`, `visual-layout`, `component-spec`, `state-design`, `form-design`, `keyboard-and-focus`, `design-tokens`, `design-principles`, `voice-and-tone`, `ux-writing` |
 | Evaluate the design | `evaluate/` | Judges whether the design works for the people who use it | `design-audit` (the gate) |
 
-Each phase answers for one principle of the proposed framework: understand for Fit, specify for Achievable, produce for Clear, evaluate for Evidenced. Today only produce has skills that serve its principle, and they were written for web pages. Understand's one skill does a different job (findings for the product brief, not a description of the context of use); specify has no skill, only a [README](specify/README.md); evaluate has the gate, which judges Evidenced but cannot make it true, and no skill yet for trying the design with people.
+Each phase answers for one principle of the framework: understand for Fit, specify for Achievable, produce for Clear, evaluate for Evidenced. Today only produce has skills that serve its principle, and they were written for web pages. Understand's one skill does a different job (findings for the product brief, not a description of the context of use); specify has no skill, only a [README](specify/README.md); evaluate has the gate, which judges Evidenced but cannot make it true, and no skill yet for trying the design with people.
 
 The skills in `understand/` and `produce/` were moved from the superseded web audit design (tag `v0.1-web-audit`) with only the edits needed to stop them pointing at removed things. They still assume web interfaces in places and need rework to fit any interface (ROADMAP.md, next work).
 
@@ -44,7 +44,7 @@ Common to all: they read "the three Intent files" and record their git hashes; f
 
 The framework is in [`FRAMEWORK.md`](FRAMEWORK.md): one named set of general principles, one per phase, each with its reason. The gate, [`evaluate/design-audit/`](evaluate/design-audit/), judges a design by applying those principles and their reasons to the case in front of it, and gives one of the verdicts SHIP, FIX, BLOCK or UNDECIDED.
 
-Both are a proposal the owner has not ratified. Read them there; this page does not restate them.
+The owner ratified the framework on 7 December 2026 (D59 to D67). Read it there; this page does not restate them.
 
 ## How to use it
 
