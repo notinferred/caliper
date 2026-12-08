@@ -46,6 +46,7 @@ Design's four phases are fixed, from the four design activities of ISO 9241-210 
 | Part | Where | Status |
 |---|---|---|
 | What Design decides, its phases, its skills | `design/README.md` | Written |
+| The kinds of decision Design makes, one skill each | `design/TAXONOMY.md` | **Decided** (D90); existing skills being mapped onto it (D89) |
 | Framework: FACE (Fit, Achievable, Clear, Evidenced), one principle per phase, with the verdict and evidence rules | `design/FRAMEWORK.md` | **Decided** (D59 to D67) |
 | Understand phase | `design/understand/`: `research-synthesis` | Moved from the first design with only the edits needed to stop it pointing at removed things; needs rework, to write the context of use (D73) |
 | Specify phase | `design/specify/`: `task-requirements`, `project-principles` | `task-requirements` written new (D85); `project-principles` moved from produce and renamed (D74), needs rework |
