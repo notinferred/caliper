@@ -150,7 +150,7 @@ Date: 2026-12-07.
 
 ### The Design discipline
 
-**D48. Design's phases are paired with principles, one principle per phase.**
+**D48. Design's phases are paired with principles, one principle per phase.** *Read by D90 as each phase answering mainly for one principle.*
 As Aaron pairs his framework's dimensions with his phases: each phase's skills are answerable for making one principle true, and the gate judges all four. Before this the owner, asked which direction felt closest, chose "an established set"; he prefers principles with an established source behind them where one exists.
 Not chosen: an ISO lifecycle with W3C's four accessibility principles; an ISO lifecycle with ISO 9241-110's seven principles. The owner's choice; no reason recorded.
 Recommendation: not recorded.
@@ -248,7 +248,7 @@ Not chosen: keeping `design/`; one folder per discipline at the project root, wh
 Recommendation: followed.
 Date: 2026-12-07.
 
-**D69. Design's records sit flat in `caliper/design/`, each folder named for what it holds.**
+**D69. Design's records sit flat in `caliper/design/`, each folder named for what it holds.** *Reopened by D89.*
 `map.md`, `flows/`, `layouts/`, `components/`, `states/`, `forms/`, `keyboard/`, beside `research/`, `principles.md`, `voice.md` and the records of D70. The first design's layer folders, `structure/`, `interface/` and `interaction/`, are gone. Reason given: a record does not move when its skill changes phase, and two placements are still open.
 Not chosen: one folder per phase (`understand/`, `specify/`, `produce/`, `evaluate/`).
 Recommendation: followed.
@@ -276,19 +276,19 @@ Date: 2026-12-07.
 
 The owner answered ROADMAP.md group 4 on 7 December 2026, after being shown what the recommendations add up to, including that moving `design-principles` to specify gives that phase a skill without serving Achievable. He followed the recommendation on every point except the second, where he chose an option the lead offered after the earlier review's recommendation: move it and rename it.
 
-**D73. `research-synthesis` stays in understand, to be reworked to write the context of use.**
+**D73. `research-synthesis` stays in understand, to be reworked to write the context of use.** *Reopened by D89.*
 Reason given: research goes with the decision it informs, and understand needs a skill that writes `caliper/design/context-of-use.md`.
 Not chosen: moving it to Product when Product is built; one research skill per discipline.
 Recommendation: followed.
 Date: 2026-12-07.
 
-**D74. `design-principles` moves to specify and is renamed `project-principles`.**
+**D74. `design-principles` moves to specify and is renamed `project-principles`.** *Reopened by D89.*
 Its record keeps the name `principles.md`. Reason given: later skills read the principles as constraints, and the new name says they are the project's, not the library's framework (FACE). The phase still has no skill that writes the tasks Achievable is judged on.
 Not chosen: specify under the old name (the earlier review's recommendation); staying in produce, renamed; moving to Product later. Names not chosen: `trade-off-rules`, `design-priorities`.
 Recommendation: not followed in full; the earlier review recommended specify without a rename.
 Date: 2026-12-07.
 
-**D75. `voice-and-tone` stays in Design until Writing is built.**
+**D75. `voice-and-tone` stays in Design until Writing is built.** *Reopened by D89.*
 The question is reopened then. Reason given: only Design exists, and `ux-writing` reads its word list.
 Not chosen: deciding now that it moves to Writing; deciding now to split it.
 Recommendation: followed.
@@ -300,7 +300,7 @@ Not chosen: bringing both back unreworked now; bringing back `product-context` a
 Recommendation: followed.
 Date: 2026-12-07.
 
-**D77. `design-inventory` is folded into `design-tokens` and `component-spec`.**
+**D77. `design-inventory` is folded into `design-tokens` and `component-spec`.** *Reopened by D89.*
 Each takes an inventory step, listing what the code already uses, as part of its rework. No separate skill. Reason given: both already search the code.
 Not chosen: rebuilding it in understand as a skill that reads the existing interface; dropping it.
 Recommendation: followed.
@@ -363,6 +363,23 @@ Date: 2026-12-07.
 **D87. Design's skill for trying the design with people is named `user-evaluation`.**
 It plans trials and writes `caliper/design/evaluations/`, the record Evidenced is judged on. What a trial observed is never rewritten; outcomes are appended as problems are fixed or accepted, because Evidenced asks that what people ran into "has been fixed or recorded", which happens after the trial. Neither the author nor an AI trying the design counts as a substitute for people.
 Not chosen: `usability-test`; `people-trial`.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D88. Existing work is fitted into a structure derived first, and never shapes it.**
+Added to the core rule of D79 in `.claude/CLAUDE.md`. The structure is derived from principles and approved first; then what exists is mapped onto it (keep, merge, split, retire). Reason: the skills carried over from the first design (D54) were treated as given, and group 4 (D73 to D77) and the record folders (D69) decided where each existing piece goes before anyone derived what Design's phases should contain, so web-era divisions survived into a library meant for any interface.
+Not chosen: the same sentence as a separate bullet.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D89. Design's structure is derived for all four phases, then everything existing is mapped onto it.**
+First a taxonomy of what Design decides in each phase, for any interface a person operates, from primary sources; then a map of every existing skill and record folder onto it, put to the owner as one set; then the rework. D69 and D73 to D77 are reopened and re-decided against the map. One agent does the work in order, with the lead checking each stage.
+Not chosen: the produce phase only; reworking the moved skills one by one.
+Recommendation: followed.
+Date: 2026-12-07.
+
+**D90. Design's taxonomy of decisions is ratified (`design/TAXONOMY.md`, version 1.0).**
+Nine kinds of decision, each to become one skill: U1 Context of use; S1 Task requirements, with measurable acceptance targets as an optional part; S2 Design guidance to apply; P1 Structure; P2 Interaction; P3 Wording; P4 Presentation and operation; E1 Evaluation with people; E2 Readiness judgement (the gate). Derived from the principles and primary sources without opening the skills carried over from the first design (D88). S2 sits in specify, as ISO 25065 and 9241-210 place it, and serves Clear as well as Achievable, so D48 is read as each phase answering mainly for one principle. The owner was shown what the answers add up to and followed the recommendation on all seven questions; the alternatives not chosen are in the taxonomy's section 7.
 Recommendation: followed.
 Date: 2026-12-07.
 

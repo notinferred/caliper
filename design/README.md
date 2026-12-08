@@ -40,6 +40,10 @@ Common to all: five describe their reference files' checks as anticipating "the 
 | `voice-and-tone` | produce | Stays in Design until Writing is built (D75); it gathers sample copy from emails, which are Writing's (D47) |
 | `ux-writing` | produce | Edits strings in the source code directly, and its rules are web-specific (`aria-label`, alt text); it covers only the words people act on, and must leave explanatory text to Writing (D41) |
 
+## Taxonomy
+
+[`TAXONOMY.md`](TAXONOMY.md) names the nine kinds of decision Design makes across its four phases, for any interface, each to become one skill (D90). The skills below are being mapped onto it and reworked (D89).
+
 ## Framework and gate
 
 The framework is in [`FRAMEWORK.md`](FRAMEWORK.md): one named set of general principles, one per phase, each with its reason. The gate, [`evaluate/design-audit/`](evaluate/design-audit/), judges a design by applying those principles and their reasons to the case in front of it, and gives one of the verdicts SHIP, FIX, BLOCK or UNDECIDED.
