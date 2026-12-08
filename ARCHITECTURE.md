@@ -50,10 +50,10 @@ Design's four phases are fixed, from the four design activities of ISO 9241-210 
 | Understand phase | `design/understand/`: `research-synthesis` | Moved from the first design with only the edits needed to stop it pointing at removed things; needs rework, to write the context of use (D73) |
 | Specify phase | `design/specify/`: `task-requirements`, `project-principles` | `task-requirements` written new (D85); `project-principles` moved from produce and renamed (D74), needs rework |
 | Produce phase | `design/produce/`: ten skills | Moved in the same way; need rework |
-| Evaluate phase | `design/evaluate/design-audit/`: the gate | Written new; follows the framework; tried only by hand on two invented cases. No skill yet for trying the design with people |
+| Evaluate phase | `design/evaluate/`: `user-evaluation`, and `design-audit`, the gate | Both written new; the gate follows the framework and was tried only by hand on two invented cases |
 | Entry command | `commands/design.md` (`/caliper:design [phase] <request>`) | Written |
 
-Each phase answers for one principle: understand for Fit, specify for Achievable, produce for Clear, evaluate for Evidenced. Specify's `task-requirements` serves Achievable, and produce's skills serve Clear, written for web pages; understand's skill does a different job, and evaluate has only the gate, which judges Evidenced but cannot make it true.
+Each phase answers for one principle: understand for Fit, specify for Achievable, produce for Clear, evaluate for Evidenced. Specify's `task-requirements` serves Achievable, and produce's skills serve Clear, written for web pages; understand's skill does a different job, and evaluate's `user-evaluation` serves Evidenced, while its gate judges all four.
 
 The moved skills still assume web pages in places: HTML elements, CSS pixels, WCAG thresholds as checks, and folder names from the first design. `design/README.md` lists each skill and what is wrong with it. Nothing has been run end to end on a real project.
 
@@ -70,7 +70,7 @@ The records live in the user's project, in one visible folder, `caliper/`, with 
 | Record | Owning discipline | Written by today |
 |---|---|---|
 | `product/brief.md` (the product brief) | Product | The owner, by hand |
-| `design/context-of-use.md`, `design/tasks.md`, `design/evaluations/` (what Fit, Achievable and Evidenced are judged on) | Design | `task-requirements` for `tasks.md`; the others by the owner, by hand, until skills exist (ROADMAP.md, next work) |
+| `design/context-of-use.md`, `design/tasks.md`, `design/evaluations/` (what Fit, Achievable and Evidenced are judged on) | Design | `task-requirements` for `tasks.md`; `user-evaluation` for `evaluations/`; the context of use by the owner, by hand, until `research-synthesis` is reworked (D73) |
 | `design/principles.md`, `design/voice.md` | Design (voice reopened when Writing is built, D75) | `project-principles`, `voice-and-tone` |
 | `design/research/` | Design | `research-synthesis` |
 | `design/map.md`, `flows/`, `layouts/`, `components/`, `states/`, `forms/`, `keyboard/` | Design | The produce skills |

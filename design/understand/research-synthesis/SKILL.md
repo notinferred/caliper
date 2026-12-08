@@ -1,6 +1,6 @@
 ---
 name: research-synthesis
-description: "Use when someone has interview notes or transcripts, usability session notes, support tickets, survey comments or other raw research and asks to synthesise it, pull out findings or themes, or asks what people said, what users told us or what came out of the interviews; produces a findings file in caliper/design/research in which every finding is tied to verbatim quotes and where each came from, written after the user says yes. Not for writing the product brief from findings, which belongs to the Product discipline (not built yet; the owner fills in the product brief by hand)."
+description: "Use when someone has interview notes or transcripts, usability session notes, support tickets, survey comments or other raw research and asks to synthesise it, pull out findings or themes, or asks what people said, what users told us or what came out of the interviews; produces a findings file in caliper/design/research in which every finding is tied to verbatim quotes and where each came from, written after the user says yes. Not for writing the product brief from findings, which belongs to the Product discipline (not built yet; the owner fills in the product brief by hand); not for writing up sessions in which people tried the design's tasks, use user-evaluation."
 ---
 
 **Not reworked yet:** this skill was carried over from caliper's first design and still assumes web pages in places; `design/README.md` lists what is wrong with it.
