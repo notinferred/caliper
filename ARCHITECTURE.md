@@ -18,7 +18,7 @@ The library is split by one question: **which kind of decision does this discipl
 
 | Level | What sits there | Status |
 |---|---|---|
-| Strategy | Product (DIS-01): the decisions every other discipline inherits and does not re-decide | Decided; not built |
+| Strategy | Product (DIS-01): the decisions every other discipline inherits and does not re-decide | Decided; framework ratified (D92, `product/FRAMEWORK.md`), no skills yet |
 | Disciplines | Design (DIS-02), Architecture (DIS-03), Engineering (DIS-04), Writing (DIS-05), Operations (DIS-06) | Decided; only Design exists, as a skeleton |
 | Moments | Orders the disciplines' work for one dated occasion that needs two or more of them; decides nothing | Decided; not built |
 | Shared records | Plain files in the user's project; each record has one owner | Decided (D82) |

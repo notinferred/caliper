@@ -41,7 +41,7 @@ Version 0.3, 7 December 2026. Version 0.3 records the owner's decisions on every
 
 - **Label:** Product (practitioners: product management).
 - **Definition:** Decides what the product is for: which users and problems it serves, what it must achieve, what is in and out of scope, and in what order it is delivered.
-- **Covers:** Product vision and goals; choice of target users, markets and the problems to solve; positioning, business model and pricing; which user needs the product will meet and their priority; scope, roadmap and the content of each release; success measures, what product analytics records, and whether the product is meeting them; what the offering consists of as sold (editions, packages).
+- **Covers:** Product vision and goals; choice of target users, markets and the problems to solve; positioning, business model and pricing; which user needs the product will meet and their priority; scope, roadmap and the content of each release; success measures, what product analytics records, and whether the product is meeting them; which qualities matter for the product and the level expected, as commitments the owning discipline then meets (D92); what the offering consists of as sold (editions, packages).
 - **Does not cover:** How the chosen users carry out their tasks and what the interface must let them do (DIS-02); how the system is divided (DIS-03); how anything is built, run or explained (DIS-04, DIS-06, DIS-05); how the work is scheduled and staffed (NONE).
 - **Evidence:** ISPMA puts intended users and UX design scope in the product definition; the Scrum Guide makes the Product Owner accountable for the product's value; SWEBOK puts business analysis and project management outside software engineering (all OPENED).
 - **Relations:** Strategy level; all others inherit from it. Hands target users to DIS-02, system goals to DIS-03, release content to DIS-06 and MOMENT. Borders DIS-02 (B1), DIS-03 (B6).
@@ -153,7 +153,7 @@ Three from SWEBOK, the fourth from 12207; the grouping is the taxonomy's. Source
 
 ### Do the phases repeat?
 
-Partly, as the phases stand (only Design's are fixed). Design (understand, specify, produce, evaluate) and Product (understand, define, plan, measure) share one pattern: understand, define, make, check. The others do not. Engineering, Writing and Operations end with keeping something alive. Architecture checks in the middle and ends by governing others' work. One shared set would fit Design and Product but hide the upkeep phases elsewhere. Most sources call their phases iterative, not sequential.
+Partly, as the phases stand (only Design's and Product's are fixed; Product's by D92). Design (understand, specify, produce, evaluate) and Product (understand, define, plan, measure) share one pattern: understand, define, make, check. The others do not. Engineering, Writing and Operations end with keeping something alive. Architecture checks in the middle and ends by governing others' work. One shared set would fit Design and Product but hide the upkeep phases elsewhere. Most sources call their phases iterative, not sequential.
 
 ## 4. Borders
 

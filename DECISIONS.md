@@ -389,6 +389,11 @@ Not chosen: other names; voice and tone wholly in Wording, or handed to Writing;
 Recommendation: followed.
 Date: 2026-12-07.
 
+**D92. Product's framework is ratified (`product/FRAMEWORK.md`, version 1.0).**
+Four principles, each phase answering mainly for one: Grounded (understand), Worthwhile (define), Coherent (plan), Measured (measure, which holds the gate). The phases replace the provisional ones (understand the market, define the product, plan delivery, measure and steer): "market" dropped because not every product is sold, "delivery" because it invites scheduling and staffing (outside the library) and deploying (Operations). Worthwhile says "provide and sustain", so non-commercial products can pass. The gate keeps Design's verdict order and evidence rule (D62 to D65); BLOCK covers nothing whole for the main group, harm or a breached obligation, and a direction resting on something false; with no written statement of whom the product is for, Grounded does not hold (FIX); before release, Measured is judged on stated measures; SHIP means the direction is sound enough for the other disciplines to build on, not that a release may go out. Product states which qualities matter and the level expected (TAXONOMY.md, DIS-01). Business architecture and make-or-buy decisions go to Architecture when it is built, with Product supplying business rules and reasons as constraints. The framework's name is left open. Derived from the ISPMA syllabus and glossary, the preview of ISO/IEC/IEEE 29148, and three peer-reviewed studies the owner chose to have read before ratifying. The owner was shown what the answers add up to; the alternatives not chosen are in the framework's section 9.
+Recommendation: followed.
+Date: 2026-12-08.
+
 ### How the library is built
 
 **D79. Build from principles; trial at the end.**
