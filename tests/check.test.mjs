@@ -127,7 +127,7 @@ test('checkAutoCommand requires every discipline once, marked skeleton or built 
 });
 
 test('checkSkillMentions flags caliper:<name> for a skill that does not exist', () => {
-  assert.deepEqual(checkSkillMentions('commands/x.md', 'run `caliper:setup`, then `caliper:intent-audit`', new Set(['setup'])), ['commands/x.md: names caliper:intent-audit, which is not a skill']);
+  assert.deepEqual(checkSkillMentions('commands/x.md', 'run `caliper:setup`, then `caliper:no-such-skill`', new Set(['setup'])), ['commands/x.md: names caliper:no-such-skill, which is not a skill']);
 });
 
 test('checkManifest requires exactly the phase folders that hold skills, plus protocol', () => {

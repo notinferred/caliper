@@ -10,7 +10,7 @@ Two terms used throughout. **The lead** is the agent that coordinated the work w
 - The taxonomy of six disciplines is at version 0.3. Every rule and placement is the owner's decision (D80 to D84 for the last ones); only the phase groupings of the disciplines not yet built remain provisional.
 - Design is the only discipline with skills. Its framework of principles (FACE, in `design/FRAMEWORK.md`) was ratified by the owner on 7 December 2026 (D59 to D67), and its gate (`design-audit`, the audit skill that judges a design and gives the verdict) follows it.
 - A project's shared records live in `caliper/`; Design's six (context of use with its research findings, tasks, guidance, the interface specification, evaluations) are in `caliper/design/` (D68 to D72, D91). Design has nine skills, one per kind of decision in `design/TAXONOMY.md` (D90, D91); the skills carried over from the first design were mapped onto it and retired or reworked. Design writes only to `caliper/`, never to a project's code.
-- On 7 December 2026 two checks were done: an independent review, by one reviewer checking the repository against the owner's decisions, and a cold-start test, by one reader with no context. Their findings were applied. What has never been done: a trial of the gate in a real session, and an end-to-end run on a project of the owner's.
+- On 7 December 2026 an independent review and a cold-start test (one reader with no context) were run on the library before Design's rework, and an independent review of the rework itself; their findings were applied. No cold-start test has been run since the rework. What has never been done: a trial of the gate in a real session, and an end-to-end run on a project of the owner's.
 
 ## Waiting on the owner
 
@@ -37,7 +37,7 @@ Each group can be decided on its own. Inside each, the points are listed with op
 
 **Group 5. Your own practice.** Decided on 7 December 2026 (D86): the owner's practice is not gathered as evidence for the taxonomy, which follows its standards and his decisions. Running the router on real requests belongs to the Refine stage (D79).
 
-## Next: finish Design
+## Done: Design
 
 In order. Each item needs the owner where it says so.
 
@@ -48,7 +48,7 @@ In order. Each item needs the owner where it says so.
 5. **A skill for trying the design with people.** Done on 7 December 2026: `user-evaluation` plans trials and writes `caliper/design/evaluations/` (D87). ISO 9241-210 clause 7.5 and ISO 9241-220 HCP.3.5 were read only as headings, so its steps are the library's own.
 6. **Derive Design's structure and rework everything onto it.** Done on 7 December 2026: the taxonomy (D90, `design/TAXONOMY.md`), the map (D91), and the rework: nine skills, one per kind of decision, and six records.
 
-## Then: Product
+## Next: Product
 
 Before building any new discipline, read `studies/aaron-marketing-skills-study.md`: it records how each part of Aaron's library is built (phases, skill files, benchmarks, auditors, shared records, checks), which is the pattern every discipline here follows.
 
@@ -58,7 +58,7 @@ Before building any new discipline, read `studies/aaron-marketing-skills-study.m
 
 **What exists.** The product brief template, `protocol/templates/product/brief.md`. In the tag, `skills/product-context/SKILL.md`, which wrote the brief from answers and research; a starting point to read, not to restore (D76). Sources: the ISPMA Software Product Management syllabus and glossary were read in their relevant text; ISO/IEC/IEEE 29148 (requirements engineering) in preview only (just its contents, scope and terms were readable); SWEBOK's requirements area in part. Details: `taxonomy/evidence/evidence-design-product.md`.
 
-**To research before its phases are fixed.** Its four phases are provisional; no source states four phases of product work. Research what its principles should rest on, where ISPMA's and 29148's processes divide the work, and how the Product and Design border works with Design's specify phase. Agree with the owner what the research delivers before it starts.
+**Progress.** 1. The framework: done on 8 December 2026 (D92, `product/FRAMEWORK.md`): four principles, the phases understand, define, plan, measure, and the gate; its name is still open. 2. Next: a taxonomy of the kinds of decision Product makes, derived from the framework and primary sources (D88), for the owner's approval. 3. Then map what exists (the brief template, the tag's `product-context`) onto it and build the skills, with the brief gaining what D92 adds (quality levels; each task's problem).
 
 **Done when.** Product has fixed phases, a ratified framework, a gate, an entry command, a row marked built in `commands/auto.md`, and writes the product brief that Design reads.
 
@@ -85,8 +85,6 @@ Trying the library on real projects comes once the disciplines are built, to ref
 
 - **README**: add an install line and a real description once the install has been tried; settle the name (group 3) first.
 - **Plugin icon**: `claude plugin validate` warns that there is none; the warning is expected. It wants a square PNG (512 to 2048 pixels a side, under 2 MB) at `.claude-plugin/icon.png`. Settle the name before submitting the plugin, since the icon is fixed on first submission.
-- **`evals/results/`**: a local folder of the first design's results, ignored by git. Safe to delete; then remove its line from `.gitignore`.
-- **`tests/check.test.mjs`** uses `caliper:intent-audit` as its example of a skill that does not exist; replace the name when the file is next touched.
 
 ## How to work here
 
